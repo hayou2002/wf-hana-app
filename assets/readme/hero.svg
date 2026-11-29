@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="wf-hana-app 工作流：八阶段从想法到上架，卡片路线与界面改造路线分岔">
+  <rect width="1200" height="420" fill="#f7f4ee"/>
+
+  <!-- 左侧：标题区 -->
+  <g font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif">
+    <text x="72" y="96" font-size="13" letter-spacing="3.2" fill="#7b766b">WF-HANA-APP</text>
+    <text x="72" y="176" font-size="60" font-weight="600" fill="#292823" letter-spacing="2">Hana 扩展应用开发</text>
+    <text x="72" y="220" font-size="19" fill="#5f5a51">从一句想法，到别人能在商店装上。</text>
+
+    <line x1="72" y1="262" x2="600" y2="262" stroke="#e0d9cb" stroke-width="1"/>
+
+    <g font-size="15" fill="#292823">
+      <text x="72" y="300" font-weight="600">8</text>
+      <text x="72" y="322" font-size="12.5" fill="#7b766b">个阶段</text>
+      <text x="170" y="300" font-weight="600">2</text>
+      <text x="170" y="322" font-size="12.5" fill="#7b766b">条路线</text>
+      <text x="268" y="300" font-weight="600">3</text>
+      <text x="268" y="322" font-size="12.5" fill="#7b766b">个阶段停点</text>
+      <text x="390" y="300" font-weight="600">0</text>
+      <text x="390" y="322" font-size="12.5" fill="#7b766b">行宿主改动</text>
+    </g>
+
+    <g font-family="'Cascadia Mono', 'SF Mono', Consolas, monospace" font-size="12" fill="#8a857a">
+      <text x="72" y="372">想法 · 骨架 · 卡片 · 补丁 · 打包 · 上架</text>
+    </g>
+  </g>
+
+  <!-- 右侧：阶段流水线 -->
+  <g transform="translate(660 48)" font-family="'Segoe UI','Microsoft YaHei UI',sans-serif">
+    <rect x="0" y="0" width="470" height="324" rx="14" fill="#fffdf9" stroke="#e5dfd3"/>
+
+    <circle cx="28" cy="32" r="5" fill="#3d7a5e"/>
+    <text x="44" y="37" font-size="14.5" font-weight="600" fill="#292823">开发流水线</text>
+    <text x="442" y="37" text-anchor="end" font-size="11.5" fill="#7b766b">8 阶段</text>
+    <line x1="0" y1="54" x2="470" y2="54" stroke="#efe9dd"/>
+
+    <!-- 上排：1-4 -->
+    <g font-size="11.5">
+      <g transform="translate(28 78)">
+        <rect x="0" y="0" width="98" height="46" rx="8" fill="#f1f5f1" stroke="#d9e6db"/>
+        <text x="10" y="19" font-size="10" fill="#7b766b">01</text>
+        <text x="10" y="35" font-weight="600" fill="#292823">想清楚</text>
+      </g>
+      <g transform="translate(136 78)">
+        <rect x="0" y="0" width="98" height="46" rx="8" fill="#f1f5f1" stroke="#d9e6db"/>
+        <text x="10" y="19" font-size="10" fill="#7b766b">02</text>
+        <text x="10" y="35" font-weight="600" fill="#292823">搭骨架</text>
+      </g>
+      <g transform="translate(244 78)">
+        <rect x="0" y="0" width="98" height="46" rx="8" fill="#f1f5f1" stroke="#d9e6db"/>
+        <text x="10" y="19" font-size="10" fill="#7b766b">03</text>
+        <text x="10" y="35" font-weight="600" fill="#292823">定设计</text>
+      </g>
+      <g transform="translate(352 78)">
+        <rect x="0" y="0" width="90" height="46" rx="8" fill="#f1f5f1" stroke="#d9e6db"/>
+        <text x="10" y="19" font-size="10" fill="#7b766b">04</text>
+        <text x="10" y="35" font-weight="600" fill="#292823">写业务</text>
+      </g>
+    </g>
+
+    <!-- 分岔：一条横线把上排与两条路线连起来 -->
+    <g transform="translate(28 140)">
+      <path d="M49 0 V18 M142 0 V18" stroke="#d8d2c6" stroke-width="1.2" fill="none"/>
+      <path d="M49 18 H142" stroke="#d8d2c6" stroke-width="1.2" fill="none"/>
+      <path d="M95 18 V26" stroke="#d8d2c6" stroke-width="1.2" fill="none"/>
+      <text x="0" y="44" font-size="10.5" fill="#a9a39a">按「离开对话界面还能不能用」判断</text>
+    </g>
+
+    <!-- 卡片路线 -->
+    <g transform="translate(28 172)">
+      <rect x="0" y="0" width="200" height="66" rx="9" fill="#fbfaf7" stroke="#e8e2d6"/>
+      <text x="12" y="20" font-size="10.5" fill="#7b766b">卡片路线</text>
+      <text x="12" y="38" font-size="12" font-weight="600" fill="#292823">05 打包 → 06 发版</text>
+      <text x="12" y="55" font-size="10.5" fill="#a9a39a">到阶段 6 结束</text>
+    </g>
+
+    <!-- 界面改造路线 -->
+    <g transform="translate(242 172)">
+      <rect x="0" y="0" width="200" height="66" rx="9" fill="#f4f7f4" stroke="#cfe0d2"/>
+      <text x="12" y="20" font-size="10.5" fill="#3d7a5e">界面改造路线</text>
+      <text x="12" y="38" font-size="12" font-weight="600" fill="#292823">05 打补丁 → 06 打包 → 07 上架</text>
+      <text x="12" y="55" font-size="10.5" fill="#a9a39a">到阶段 8 结束</text>
+    </g>
+
+    <!-- 底部：复用组件 -->
+    <line x1="0" y1="252" x2="470" y2="252" stroke="#efe9dd"/>
+    <g font-size="11.5" fill="#5f5a51">
+      <text x="28" y="276" font-size="10.5" letter-spacing="1.2" fill="#a9a39a">复用组件</text>
+      <g transform="translate(28 292)">
+        <circle cx="4" cy="0" r="3.5" fill="#3d7a5e"/>
+        <text x="14" y="4">智能补丁</text>
+      </g>
+      <g transform="translate(130 292)">
+        <circle cx="4" cy="0" r="3.5" fill="#3d7a5e"/>
+        <text x="14" y="4">卡片样式</text>
+      </g>
+      <g transform="translate(232 292)">
+        <circle cx="4" cy="0" r="3.5" fill="#3d7a5e"/>
+        <text x="14" y="4">注入自检</text>
+      </g>
+      <g transform="translate(334 292)">
+        <circle cx="4" cy="0" r="3.5" fill="#3d7a5e"/>
+        <text x="14" y="4">通用打包</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,94 @@
+{
+  "workflow": "wf-hana-app",
+  "title": "Hana 扩展应用开发",
+  "route": "Hana 扩展应用开发、卡片界面、给 Hana 加按钮、打包上架",
+  "status": "active",
+  "created": "2026-11-29",
+  "updated": "2026-11-29",
+  "sources": [
+    {
+      "name": "hana-app-creator",
+      "mode": "reference",
+      "source": {
+        "kind": "library",
+        "label": "magpie 库",
+        "root": "library",
+        "rel": "hana-app-creator"
+      },
+      "recorded": "2026-11-29",
+      "uses": "阶段1/2",
+      "digest": "sha256:1307d79cdbddae242282dbe85e6ecf5574bedb3cf654e52644ae842f28ade7c2",
+      "files": {
+        "agents/openai.yaml": "sha256:240c3c3d2734c50fa7a13efc71feaa4ed43a5867ff7bded63ee82e5260da45ae",
+        "assets/icon.png": "sha256:6af726d6b7724726ae67dfb8e905e17fdb054cd92bb3a9a52b8ca2ef8e7a30fc",
+        "assets/sdk/hana-app-sdk.tgz": "sha256:3798c21f0a79051e5ceac02c3fcbef43295ee85d5fcb4e0e29cd9bd45a909afd",
+        "assets/sdk/hana-plugin-components-0.0.0.tgz": "sha256:4bd6e5a77e54a66de98dfe14a7d6e5e8a409df5fb81016bfa4475655a7517169",
+        "assets/sdk/hana-plugin-protocol-0.0.0.tgz": "sha256:b23927f0523647b5f9c4e21df7fa860842364ff9a982f5b3c1e600d4c04c8935",
+        "assets/sdk/hana-plugin-sdk-0.0.0.tgz": "sha256:33de3cab52013ffce4081e19340e9ad0f284810ef62bf531e4789276722fdbb9",
+        "assets/sdk/source-manifest.json": "sha256:6e774ba084f5c570542dd8bab38fd3be7a5098b253a078f04b5e8b2b4879c2d1",
+        "references/builder.md": "sha256:9b88bb1742d6bd860b03b75632731b2312df8f900b8ede2f1dd6b563d7c11050",
+        "scripts/author_tools.mjs": "sha256:e8f38c2347bb5fa557184bb66ddebd3d22d9be8e3606620145b4161799f1bb29",
+        "scripts/build_index.mjs": "sha256:0d78fa3b5ec87c751349a2db35caff365510284a645f53241f31f64821cdec0c",
+        "scripts/check_env.mjs": "sha256:1364dc38c1a096d1f52b2ce6c5d63c3778f8c89063aa645d98d75db1c066b0bb",
+        "scripts/create_hana_app.py": "sha256:19f34a07586b9ec124a1a2da59b8b8792861501e3c76a79dcbbdcdc28682c5b7",
+        "scripts/pack_app.mjs": "sha256:913f316f5e4744702aa6b6f7badb6bb869e4810daf08a1336e21b987436f37c2",
+        "scripts/validate_app.mjs": "sha256:5a819e815cf877659a827a0aeee363ef8cca1fbce59b96bbffbbd5c8a92cca1c",
+        "SKILL.md": "sha256:2035cf0d896742a81f446f4228aba42b7a08caa1460990e48f5e83ab1ea714a8"
+      }
+    },
+    {
+      "name": "wf-design",
+      "mode": "reference",
+      "source": {
+        "kind": "library",
+        "label": "magpie 库",
+        "root": "shared",
+        "rel": "wf-design"
+      },
+      "recorded": "2026-11-29",
+      "uses": "阶段 3：卡片界面需要视觉判断时走设计流程",
+      "digest": "sha256:e0b15b1448be54bb6e4961d7dd13f8da3ee35daae858c9723ea871840bd03e21",
+      "file_count": 78
+    },
+    {
+      "name": "wf-github-ops",
+      "mode": "reference",
+      "source": {
+        "kind": "library",
+        "label": "magpie 库",
+        "root": "shared",
+        "rel": "wf-github-ops"
+      },
+      "recorded": "2026-11-29",
+      "uses": "阶段 7：上传仓库、发 Release、维护远端",
+      "digest": "sha256:0fe96f5e7245fb4cd138fe1e685ebacb5cfb473d3a79f75d88d3125599bd71c8",
+      "files": {
+        ".gitignore": "sha256:13de9c41741a0f623fd6e74934e7372c3a8c6f0544cfe1a71112c85c6edd5405",
+        "assets/readme/hero.svg": "sha256:f7202d1b740fca895c1ffe86120b0d9db526da6cffe70b3f59ea1a93cdc578a8",
+        "LICENSE": "sha256:f435b27ecc295bf62191ae26ea5eeb292c7cf864a15a52406fb38ff83c4c0c22",
+        "README.md": "sha256:282ac226b72598ab697acc375d182bae601f1508a7cde0cb2c39df38b718a685",
+        "references/environment.md": "sha256:ff5f981a90d38dc90a19bc697493720e9678248196a49250beb2cc555f523294",
+        "references/habits.md": "sha256:853a8b69955da828b9bd5432c59637d10062415255382267344faddc1738888e",
+        "references/playbook.md": "sha256:ba2f94b4b51df07df7dc05e50f516a279b8fb99ff0476072623f6f3bca974ebe",
+        "scripts/repo_scan.py": "sha256:f366214db8e8990f44dddf37cdca862cdc455f3e0df9f0e0c50237b910622176",
+        "SKILL.md": "sha256:daeac75a03d84bd5f0dfeec41be7ef212d6c350b5188e80547ca198197ed1848",
+        "sources.json": "sha256:f8b2a05327735df641483e73d754ae7e203e82f64bc6627b741e02b1b84f860e"
+      }
+    }
+  ],
+  "env_digest": "d92f8764428be275aa9d58d042cd12bd7f3f1fe328059207aede70164afd41c2",
+  "system": [
+    {
+      "name": "Node.js",
+      "purpose": "跑补丁注入、打包、自检与单元测试",
+      "install": "winget install --id OpenJS.NodeJS.LTS -e",
+      "check": "node --version"
+    },
+    {
+      "name": "Hana 桌面版",
+      "purpose": "安装、运行与验证扩展 App",
+      "install": "从官方渠道安装 Hana",
+      "check": "确认 <HANA_HOME>/artifacts/renderer 存在"
+    }
+  ]
+}

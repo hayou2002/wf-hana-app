@@ -1,0 +1,66 @@
+# wf-hana-app
+
+![wf-hana-app 工作流：八阶段从想法到上架，卡片路线与界面改造路线分岔](assets/readme/hero.svg)
+
+做 Hana 扩展应用时先走这条。从「想给 Hana 加个东西」到「别人能在商店装上」，
+一条完整的路；工作流本身决定先做哪一步、这一步算不算完、什么时候必须停下来问。
+
+它是选路层，不重复具体技能的内容。写 SDK 细节交给 `hana-app-creator`，
+做视觉交给 `wf-design`，发版交给 `wf-github-ops`。
+
+## 两条路线
+
+扩展分成卡片路线和界面改造路线两种形态。判断标准、阶段归属和各自的结束位置，
+以 [SKILL.md 的「两条路线，先判断走哪条」](SKILL.md#两条路线先判断走哪条) 为准，
+这里不重复。
+
+一句话：功能离开对话界面也能用，走卡片路线；必须嵌进聊天界面才走界面改造路线。
+
+## 八个阶段
+
+1. 想清楚要做什么
+2. 搭骨架，先能装上打开
+3. 定设计契约
+4. 写后端与卡片
+5. 改宿主界面（仅界面改造路线）
+6. 打包并验证能装能用
+7. 上传仓库并发版
+8. 上商店（可选）
+
+每阶段用哪个技能、产出什么、在哪里停，见
+[SKILL.md 的阶段表](SKILL.md#阶段)。
+
+每个阶段的接手、交出、判据和停点写在
+[`references/playbook.md`](references/playbook.md)，停点与红线以
+[`SKILL.md`](SKILL.md) 和 [`references/habits.md`](references/habits.md) 为准。
+
+## 不绑定具体 App
+
+流程里没有写死任何 App 的目录、端口、模型或仓库名。下次做完全不同的扩展，
+用的是同一套阶段和判断。具体的值留在各 App 自己的文档里。
+
+## 共用组件
+
+重复造轮子之前先看 [hana-toolkit](https://github.com/hayou2002/hana-toolkit)，
+里面有卡片样式、前端工具、智能补丁、注入自检和打包器。对应关系见
+[SKILL.md 的「共用组件」](SKILL.md#共用组件) 一节。
+
+## 安装
+
+```bash
+npx skills add hayou2002/wf-hana-app
+```
+
+也可以直接把整个目录放进你的技能目录（如 `~/.agents/skills/`）。
+
+## 依赖
+
+引用 `hana-app-creator`、`wf-design`、`wf-github-ops` 三个技能。没装也能用，
+只是对应阶段要你自己找工具。工作流自己的组件库依赖 Node.js 20+。
+
+## 同系列
+
+- [wf-github-ops](https://github.com/hayou2002/wf-github-ops)：本地 Git 整理与 GitHub 上传
+- [wf-design](https://github.com/hayou2002/wf-design)：网页、界面、交互与视觉设计
+- [wf-maker](https://github.com/hayou2002/wf-maker)：创建工作流 Skill
+- [hana-toolkit](https://github.com/hayou2002/hana-toolkit)：Hana 扩展共用组件库
