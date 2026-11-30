@@ -3,7 +3,7 @@ name: wf-hana-app
 description: "开发 Hana 扩展应用时先走这条：从想清楚做什么、搭骨架、写卡片与后端，到改宿主界面、打包、发版、上商店。触发场景：做个 Hana 扩展、给 Hana 加个卡片/小喇叭/麦克风按钮、把本地脚本做成 Hana App、Hana 插件打包上架。不用于只改已有 App 的一行文案或一个样式。"
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.1.2"
 ---
 
 # Hana 扩展应用开发
@@ -47,7 +47,7 @@ metadata:
 | --- | --- | --- | --- |
 | 1 | 想清楚要做什么 | `hana-app-creator` | 一句话目标 + 能力清单 |
 | 2 | 搭骨架，先能装上打开 | `hana-app-creator` | 可安装的空壳 App |
-| 3 | 定设计契约 | `wf-design` + 卡片设计规范 | 界面结构与窄画布方案 |
+| 3 | 定设计契约与承载形式 | `wf-design` + 卡片设计规范 | 界面结构、A1/B1/E/浮窗选择与窄画布方案 |
 | 4 | 写后端与卡片 | 直接写，用卡片工具库 | 能跑通的完整功能 |
 | 5 | 改宿主界面（仅界面改造路线） | 智能补丁组件 | 对话界面里的按钮/开关 |
 | 6 | 打包并验证能装能用 | 打包与自检工具 | 可安装 zip + 验证记录 |
@@ -77,10 +77,16 @@ metadata:
 | --- | --- |
 | 管理卡片的样子 | `ui/hana-card.css` + `ui/DESIGN.md` |
 | 调 App 路由、按钮忙碌态、提示条 | `ui/hana-card.js` |
+| 列表或画廊重渲染时保留节点与 iframe | `ui/keyed-list.js` |
+| 缩略预览的缩放、居中与 fallback | `ui/preview-gallery.css` |
+| 同类卡片/缩略图叠层，边缘不发毛 | `ui/clean-stack.js` + `ui/clean-stack.css` |
+| 只读扫描外部目录的 JSON 行子进程 | `lib/json-worker-client.mjs` + `lib/json-worker-host.mjs` |
 | 往 Hana 界面插按钮 | `patch/` |
 | 检查补丁还在不在 | `tools/verify-inject.mjs` |
 | 看 Hana 现在的界面结构 | `tools/probe-renderer.mjs` |
-| 打安装包 | `tools/pack-app.mjs` |
+| 打安装包并预检文件清单 | `tools/pack-app.mjs`，先跑 `--list --json` |
+
+更完整的库、组件、脚本和已验证经验见 `toast/HANA/docs/REUSABLE-PARTS.md`。
 
 ## 详细步骤
 
