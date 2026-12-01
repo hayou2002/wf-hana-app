@@ -10,7 +10,9 @@ metadata:
 
 从「想给 Hana 加个东西」到「别人能在商店装上」，一条完整的路。
 
-工作流本身不写 SDK 细节，也不写某一类 App 的专用做法。它决定**先做哪一步、这一步算不算完、什么时候必须停下来问**；具体怎么写交给对应技能和共用组件库。
+工作流本身不写 SDK 用法细节，也不写某一类 App 的专用做法。它决定**先做哪一步、
+这一步算不算完、什么时候必须停下来问**；能力入口查
+[SDK 能力表](references/sdk-capability-table.md)，具体怎么写交给对应技能和共用组件库。
 
 ## 什么时候用
 
@@ -93,6 +95,9 @@ metadata:
 
 更完整的库、组件、脚本和已验证经验见 `toast/HANA/docs/REUSABLE-PARTS.md`。
 
-## 详细步骤
+## 资源导航
 
-每个阶段的接手、交出、判据、停点，以及具体命令，见 [playbook.md](references/playbook.md)。
+- [playbook.md](references/playbook.md)：每个阶段的接手、交出、判据、停点与具体命令
+- [habits.md](references/habits.md)：补丁、隔离、验证、发布与 Git 检查点
+- [environment.md](references/environment.md)：依赖与环境
+- [sdk-capability-table.md](references/sdk-capability-table.md)：公开 SDK 能力、常用搜索词与补丁缺口
