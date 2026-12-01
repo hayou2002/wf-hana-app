@@ -3,7 +3,7 @@
 > 开发时先在这里搜能力名或 API 名：有公开入口就直接用；表里没有、或公开入口
 > 不够用，就用补丁补足。具体用法回 `hana-app-creator`，本表只做索引。
 >
-> 快照：Hana 1.6.6（2026-12-01），依据随宿主分发的 `APPS.md` 与 App 侧
+> 快照：Hana 1.6.7（2026-12-01），依据随宿主分发的 `APPS.md` 与 App 侧
 > `sdk/` 公开类型。Hana 升级后先复核，再按新版本改表。
 
 ## 公开能力
@@ -13,6 +13,9 @@
 | 卡片界面 | `manifest.contributes.cards` + `ui/*.html` | App 主界面；卡片内可录音、展示结果、配置 |
 | App 路由 | `ctx.routes.register()` | App 自己的后端 API、任务、配置、转写 |
 | App 存储 | `sdk.storage.global` / `storage.agent()` | 保存方案、密钥、设置 |
+| App 自带技能目录 | `skills/<id>/SKILL.md`（随包） | 宿主自动注册为 `app:<appId>`，对普通列表隐藏。**Windows 下会为该目录挂监听，升级时目录改名报 `EPERM`，停用也不释放**；默认改用独立技能包 |
+| App 可写范围 | 沙箱只放行 `app-data/<appId>` | 不能写 `~/.hanako/skills`，也就不能静默装技能；首次使用提示用户安装，别伪造安装成功 |
+| 扩展市场登记 | `liliMozi/hana-marketplace` 的 `registry.json` / `approvals.json` + 官方 `.entry.json` | 审核制，不是 SDK API；Release 必须带 entry 与同名 zip |
 | 出站请求 | `sdk.network.fetch` + `manifest.network.allowedHosts` | 调云端 ASR / TTS；域名写进清单 |
 | 子进程 | `ctx.process.resolveExecutable` + `app/process.spawn` | 用户点按后播放音频、运行本地工具 |
 | App 自建本机服务 | App 自己起 HTTP / WebSocket | 只给卡片和 App 后端用；鉴权与来源由 App 自己做 |
@@ -39,6 +42,7 @@
 | 写当前输入框草稿 | 没有公开 composer API | 渲染层补丁，或等宿主扩展点 |
 | 自定义 ASR Provider | 公开 adapter 类型不含 `speechRecognition`；`addModel` 只补目录 | `provider-plugins/` 或补丁，或等宿主扩展点 |
 | 修改宿主渲染层 | 不属于公开 SDK | 补丁 |
+| 让 App 静默安装技能或扩展 | 没有安装 API，且沙箱只写 `app-data` | 首次使用提示 + 用户走 Hana 技能安装入口 |
 
 ## 常用搜索词
 

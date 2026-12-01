@@ -19,7 +19,20 @@
 ## SDK 能力表
 
 开发时先查 [`references/sdk-capability-table.md`](references/sdk-capability-table.md)：
-有公开入口就直接用；表里没有或不够用，就用补丁补足。
+有公开入口就直接用；表里没有或不够用，再考虑自建子进程或补丁，并写清生命周期。
+
+## 技能与更新
+
+技能不放进 App 包。Windows 下宿主会监听 App 自带的 `skills/`，升级时目录改名报
+`EPERM`，停用也不会释放；技能单独发 `.skill` 包，App 里只做首次使用提示。
+细节见 [`references/habits.md`](references/habits.md) 与
+`toast/HANA/docs/APP-UPDATE-SAFETY.md`。
+
+## 上商店
+
+市场是审核制：Release 同时上传官方打包器生成的 `.entry.json` 与同名 zip，
+再向 `liliMozi/hana-marketplace` 提交登记 PR。字段与常见失败见
+[`references/playbook.md`](references/playbook.md) 阶段 8。
 
 ## 八个阶段
 

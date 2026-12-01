@@ -78,6 +78,7 @@
 - 装进 Hana 后状态是「已加载」，不是报错。
 - 卡片能打开，不白屏。
 - 卡片上的 App 名称、图标、一句话说明都是这个 App 自己的，不是模板残留。
+- 根级应用图标、A/B 页面图标、封面与输入栏图标各自有文件，没有落到回退图标。
 
 **怎么做**：
 
@@ -86,6 +87,16 @@
 
 装完先只做一件事：打开卡片，看它是不是空的但正常。这一步不要写业务逻辑，
 骨架有问题时业务代码越多越难查。
+
+图标先按槽位检查，不要拿一个应用图标到处复用：
+
+```bash
+node toast/HANA/tools/check-app-icons.mjs --app <app-dir>
+```
+
+A 区页签和 B 区页面入口共用 `contributes.cards[].pageIcon`，解析根是 `ui/`；
+根级 `icon`、`face.image` 和 `inputStatus.icon` 是另外的槽位。字段对照见
+`toast/HANA/docs/ICON-SLOTS.md`。
 
 App 的 id 就是它的身份，后面注入标记、状态文件、仓库名都从它派生。
 定下来之后不要再改。
@@ -279,6 +290,9 @@ node toast/HANA/tools/pack-app.mjs --app <app-dir> --out <dist-dir>
 
 打包前同时核对：
 
+- 先跑 `node toast/HANA/tools/check-app-icons.mjs --app <app-dir>`，确认
+  `icon`、`pageIcon`、`face.image`、`inputStatus.icon` 与 `messageActions.icon`
+  的声明文件都存在；
 - `manifest.json`、`package.json`、页面资源版本号和 README 中的版本一致；
 - 清单声明的 `pageIcon` 在 UI 根目录可解析，例如 `assets/foo.svg` 对应
   `ui/assets/foo.svg`；
@@ -291,6 +305,23 @@ node toast/HANA/tools/pack-app.mjs --app <app-dir> --out <dist-dir> --keep-node-
 ```
 
 打包成功后**必须真装一次**。打包成功只说明压缩没报错，不说明能装能用。
+
+**要上商店时，改用官方打包器。** 市场只认它生成的条目与哈希：
+
+```bash
+node <HANA_SERVER>/scripts/extension-pack.mjs \
+  --kind app --dir <path-to-app> --publisher "<Publisher>" --out <dist-dir>
+```
+
+要点：
+
+- 目录名必须等于 App id，否则打包器拒绝（可先复制到 `<tmp>/<app-id>/`）。
+- 产物是 `<kind>-<id>-<version>.zip` 和同名 `.entry.json`；登记的 `sha256`
+  抄 entry 里的 `archive.sha256`，不要自己算。
+- 打包前确认 App 目录里没有 `skills/`。有就先拆成独立技能包：Windows 下
+  宿主监听该目录，会让 App 升级时报 `EPERM ... rename`。
+- 官方打包器与 `pack-app.mjs` 的 zip 内容可能不同；上商店以官方产物为准，
+  本地安装测试也用同一份。
 
 替换注入脚本后，验收必须**完全退出 Hana 再重开**；只重开卡片中心不会加载新脚本。
 
@@ -328,6 +359,8 @@ node toast/HANA/tools/verify-inject.mjs --check <app-id>=data-hana-<app-id>-ui
   用“本机读取、源文件只读、本地偏好”说明。
 - 已存在的同名发布包不覆盖。要重发就升版本号。
 - Release tag、附件名和清单版本一致；附件上传后重新下载并核对 SHA-256。
+- 要上商店时，Release 必须同时包含 `.entry.json` 和对应 zip，且不是
+  draft / prerelease；市场按 `approvals.json` 里的 tag 读取，不认 latest。
 - 版本号从 `0.0.1` 起，之后按「加功能升第二位、修问题升第三位」。
 - 上传前查一遍：本机绝对路径、账号、端口、token 都不能出现。
 
@@ -349,14 +382,25 @@ node toast/HANA/tools/verify-inject.mjs --check <app-id>=data-hana-<app-id>-ui
 
 **怎么做**：
 
-商店的登记信息通常是一个仓库里的 JSON 清单加审批记录。要点只有三条：
+Hana 全球市场是审核制，投稿 = 向 `liliMozi/hana-marketplace` 提 PR，
+不是上传到某个后台。完整字段见 `toast/HANA/docs/MARKET.md`，步骤：
 
-1. **哈希必须对得上。** 商店里写的 `sha256` 要和 Release 附件完全一致，
-   重打包会变，所以先发版再登记。
-2. **一个 App 一条登记。** 不要把两个 App 塞进同一个条目。
-3. **没有合并权限时，做完 PR 就停。** 把 PR 链接给用户，不要反复重试合并。
+1. 在 App 仓库的正式 Release 里放 `.entry.json` + 同名 zip（阶段 6 的官方产物）。
+2. Fork `liliMozi/hana-marketplace`，同一个 PR 改两个文件：
+   - `registry.json`：`{ kind, id, repository: "owner/repo", publisher }`
+   - `approvals.json`：`{ kind, id, tag, sha256, readme }`
+3. `tag` 指向那个 Release；`sha256` 抄 entry 的 `archive.sha256`；
+   `readme` 是商店里展示的审核版介绍，纯 Markdown，不加载远程图片。
+4. PR 正文写：基本信息、图标、界面截图或说明、自测报告（Hana 版本、系统、
+   测试了哪几件事、未测试项）、每项权限的用途、外部服务。
+5. 等 `validate-pr` 通过；不要手工改 `index.v2.json`，也不要改市场工作流。
 
-上架前把权限申请写清楚：每个权限配一句为什么需要，不要留空。
+几条经验：
+
+- 一个 PR 只登记一个扩展。
+- 分支落后于最新 main 会冲突：rebase 后重放两条记录再推。注意清空分支会让
+  GitHub 自动关闭 PR，必要时重开一个。
+- 没有合并权限时，做完 PR 就停，把链接给用户。
 
 **停点**：提交 PR 或登记后停下来，把链接给用户，等上游合并。
 

@@ -3,7 +3,7 @@ name: wf-hana-app
 description: "开发 Hana 扩展应用时先走这条：从想清楚做什么、搭骨架、写卡片与后端，到改宿主界面、打包、发版、上商店。触发场景：做个 Hana 扩展、给 Hana 加个卡片/小喇叭/麦克风按钮、把本地脚本做成 Hana App、Hana 插件打包上架。不用于只改已有 App 的一行文案或一个样式。"
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.2.2"
 ---
 
 # Hana 扩展应用开发
@@ -46,7 +46,11 @@ metadata:
 ## 开发时先查能力表
 
 开发时先查 [SDK 能力表](references/sdk-capability-table.md)：有公开入口就直接用；
-表里没有或不够用，就用补丁补足。
+表里没有或不够用，再考虑自建子进程或补丁，并在方案里写清为什么原生不够、生命周期谁负责。
+
+原生优先不是口号：App 自带 `skills/`、`contributes`、`sdk.tools` 都是原生入口；
+但原生入口也有边界。比如自带 `skills/` 在 Windows 上会锁住 App 目录，导致更新失败，
+所以技能默认独立成包，App 包不带 `skills/`。
 
 ## 阶段
 
@@ -57,9 +61,9 @@ metadata:
 | 3 | 定设计契约与承载形式 | `wf-design` + 卡片设计规范 | 界面结构、A1/B1/E/浮窗选择与窄画布方案 |
 | 4 | 写后端与卡片 | 直接写，用卡片工具库 | 能跑通的完整功能 |
 | 5 | 改宿主界面（仅界面改造路线） | 智能补丁组件 | 对话界面里的按钮/开关 |
-| 6 | 打包并验证能装能用 | 打包与自检工具 | 可安装 zip + 验证记录 |
+| 6 | 打包并验证能装能用 | 打包与自检工具 | 可安装 zip + 验证记录（商店包另带 `.entry.json`） |
 | 7 | 上传仓库并发版 | `wf-github-ops` | GitHub 仓库 + Release |
-| 8 | 上商店（可选） | 按商店流程 | 商店条目或 PR |
+| 8 | 上商店（可选） | `docs/MARKET.md` | `hana-marketplace` 登记 PR |
 
 阶段 1、2、3 结束都要停下来给用户看，确认后再往下。阶段 6 必须真装一次，不能只看打包成功。
 
@@ -70,6 +74,7 @@ metadata:
 1. **补丁只插入，不改写宿主代码。** 改宿主 JS 会在 Hana 升级后白屏。
 2. **一个扩展一套自己的标识。** 注入标记、脚本名、状态文件、端口都不能和别的扩展共用。
 3. **没真装过就不算做完。** 打包成功、测试通过都不等于用户那边能用。
+4. **技能不塞进 App 包。** Windows 下宿主会监听 App 自带的 `skills/`，升级时目录改名报 `EPERM`；技能单独成包，App 才能正常覆盖更新。
 
 ## 依赖与环境
 
@@ -91,7 +96,10 @@ metadata:
 | 往 Hana 界面插按钮 | `patch/` |
 | 检查补丁还在不在 | `tools/verify-inject.mjs` |
 | 看 Hana 现在的界面结构 | `tools/probe-renderer.mjs` |
+| 检查应用图标、A/B 页面图标、封面和输入栏图标 | `tools/check-app-icons.mjs` + `docs/ICON-SLOTS.md` |
 | 打安装包并预检文件清单 | `tools/pack-app.mjs`，先跑 `--list --json` |
+| 打商店包、生成 `.entry.json` | 宿主 `scripts/extension-pack.mjs` + `toast/HANA/docs/MARKET.md` |
+| 避免 App 更新被锁、技能分发与子进程生命周期 | `toast/HANA/docs/APP-UPDATE-SAFETY.md` |
 
 更完整的库、组件、脚本和已验证经验见 `toast/HANA/docs/REUSABLE-PARTS.md`。
 
