@@ -4,7 +4,7 @@
   "route": "Hana 扩展应用开发、卡片界面、给 Hana 加按钮、打包上架",
   "status": "active",
   "created": "2026-11-29",
-  "updated": "2026-11-29",
+  "updated": "2026-12-01",
   "sources": [
     {
       "name": "hana-app-creator",

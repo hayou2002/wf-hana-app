@@ -16,6 +16,11 @@
 
 一句话：功能离开对话界面也能用，走卡片路线；必须嵌进聊天界面才走界面改造路线。
 
+## SDK 能力表
+
+开发时先查 [`references/sdk-capability-table.md`](references/sdk-capability-table.md)：
+有公开入口就直接用；表里没有或不够用，就用补丁补足。
+
 ## 八个阶段
 
 1. 想清楚要做什么

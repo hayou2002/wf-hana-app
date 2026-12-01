@@ -154,6 +154,9 @@ App 的 id 就是它的身份，后面注入标记、状态文件、仓库名都
 
 后端按 Hana App 的约定写路由。卡片前端用共用工具，不要自己再写一遍：
 
+写功能前先在 [SDK 能力表](sdk-capability-table.md) 搜一次能力名或 API 名：
+有公开入口就直接用；没有或不够用，就用补丁补足，不要因为表里没有就停住。
+
 ```js
 import { createCardKit } from "./hana-card.js";
 import { hana } from "./assets/sdk.js";

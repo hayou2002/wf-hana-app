@@ -3,7 +3,7 @@ name: wf-hana-app
 description: "开发 Hana 扩展应用时先走这条：从想清楚做什么、搭骨架、写卡片与后端，到改宿主界面、打包、发版、上商店。触发场景：做个 Hana 扩展、给 Hana 加个卡片/小喇叭/麦克风按钮、把本地脚本做成 Hana App、Hana 插件打包上架。不用于只改已有 App 的一行文案或一个样式。"
 license: MIT
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
 ---
 
 # Hana 扩展应用开发
@@ -40,6 +40,11 @@ metadata:
 | 要把按钮/开关嵌进 Hana 对话界面 | 界面改造路线 | 阶段 8 |
 
 判断方法：如果功能离开 Hana 对话界面也能用，就是卡片路线。只有「用户必须在聊天时顺手点到」才需要改界面。
+
+## 开发时先查能力表
+
+开发时先查 [SDK 能力表](references/sdk-capability-table.md)：有公开入口就直接用；
+表里没有或不够用，就用补丁补足。
 
 ## 阶段
 
