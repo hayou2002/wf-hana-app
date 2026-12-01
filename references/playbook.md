@@ -316,6 +316,11 @@ node <HANA_SERVER>/scripts/extension-pack.mjs \
 要点：
 
 - 目录名必须等于 App id，否则打包器拒绝（可先复制到 `<tmp>/<app-id>/`）。
+- **市场版本必须是三段式语义版本**。`0.0.1.5` 这类四段版本本机能装，
+  但市场同步器会报 `entry version ... is not a semantic version`；上架前先改成
+  `0.0.2` 这类三段版本并重新打包。
+- 官方打包器递归收目录里的全部文件，不读 `.gitignore`。先复制运行所需的文件到
+  干净目录，不要把 `.git`、`dist`、`test-output`、测试和旧发布包带进去。
 - 产物是 `<kind>-<id>-<version>.zip` 和同名 `.entry.json`；登记的 `sha256`
   抄 entry 里的 `archive.sha256`，不要自己算。
 - 打包前确认 App 目录里没有 `skills/`。有就先拆成独立技能包：Windows 下
@@ -362,6 +367,8 @@ node toast/HANA/tools/verify-inject.mjs --check <app-id>=data-hana-<app-id>-ui
 - 要上商店时，Release 必须同时包含 `.entry.json` 和对应 zip，且不是
   draft / prerelease；市场按 `approvals.json` 里的 tag 读取，不认 latest。
 - 版本号从 `0.0.1` 起，之后按「加功能升第二位、修问题升第三位」。
+- 用 REST 自动发 Release 时，如果 tag 已由 `git push` 推上去，
+  `target_commitish` 要填完整 40 位 commit SHA；短 SHA 会返回 422。
 - 上传前查一遍：本机绝对路径、账号、端口、token 都不能出现。
 
 **停点**：推送前把要传的文件清单给用户看一眼。
@@ -386,7 +393,16 @@ Hana 全球市场是审核制，投稿 = 向 `liliMozi/hana-marketplace` 提 PR�
 不是上传到某个后台。完整字段见 `toast/HANA/docs/MARKET.md`，步骤：
 
 1. 在 App 仓库的正式 Release 里放 `.entry.json` + 同名 zip（阶段 6 的官方产物）。
-2. Fork `liliMozi/hana-marketplace`，同一个 PR 改两个文件：
+2. Fork `liliMozi/hana-marketplace`，但**每次都以市场最新 `main` 为基线**，
+   不要复用旧 fork 的 `main`：
+
+   ```bash
+   git remote add upstream https://github.com/liliMozi/hana-marketplace.git
+   git fetch upstream main
+   git checkout -B enroll/<app-id>-<version> upstream/main
+   ```
+
+   然后在刚取到的最新文件末尾追加两条记录（同一个 PR 只改两个文件）：
    - `registry.json`：`{ kind, id, repository: "owner/repo", publisher }`
    - `approvals.json`：`{ kind, id, tag, sha256, readme }`
 3. `tag` 指向那个 Release；`sha256` 抄 entry 的 `archive.sha256`；
@@ -398,8 +414,15 @@ Hana 全球市场是审核制，投稿 = 向 `liliMozi/hana-marketplace` 提 PR�
 几条经验：
 
 - 一个 PR 只登记一个扩展。
-- 分支落后于最新 main 会冲突：rebase 后重放两条记录再推。注意清空分支会让
-  GitHub 自动关闭 PR，必要时重开一个。
+- 本地先跑市场仓库的 `extension-market-sync.mjs --check`。要带只读
+  `GITHUB_TOKEN`，否则容易被 GitHub API 限流成 403；输出 `index would change`
+  且没有具体失败项才算通过。
+- 卡片中心/应用栈类增强的种子必须跟宿主 id 一致；静止用整数像素位移保持锐利，
+  只在 hover 时套原生旋转。现成实现见 `toast/HANA/lib/card-center-seed.mjs`。
+- 市场条目每天都在追加，不要写死条目数、行号或 base SHA。PR 显示
+  `mergeable_state: dirty` 时，重新 fetch 最新 `upstream/main`，在最新文件末尾
+  重放两条记录，再 `--force-with-lease` 推同一个分支。
+- 注意清空分支会让 GitHub 自动关闭 PR，必要时重开一个。
 - 没有合并权限时，做完 PR 就停，把链接给用户。
 
 **停点**：提交 PR 或登记后停下来，把链接给用户，等上游合并。

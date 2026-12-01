@@ -3,7 +3,7 @@ name: wf-hana-app
 description: "开发 Hana 扩展应用时先走这条：从想清楚做什么、搭骨架、写卡片与后端，到改宿主界面、打包、发版、上商店。触发场景：做个 Hana 扩展、给 Hana 加个卡片/小喇叭/麦克风按钮、把本地脚本做成 Hana App、Hana 插件打包上架。不用于只改已有 App 的一行文案或一个样式。"
 license: MIT
 metadata:
-  version: "0.2.2"
+  version: "0.2.3"
 ---
 
 # Hana 扩展应用开发
@@ -92,6 +92,7 @@ metadata:
 | 列表或画廊重渲染时保留节点与 iframe | `ui/keyed-list.js` |
 | 缩略预览的缩放、居中与 fallback | `ui/preview-gallery.css` |
 | 同类卡片/缩略图叠层，边缘不发毛 | `ui/clean-stack.js` + `ui/clean-stack.css` |
+| 卡片中心/应用栈种子与原生悬停 | `lib/card-center-seed.mjs` |
 | 只读扫描外部目录的 JSON 行子进程 | `lib/json-worker-client.mjs` + `lib/json-worker-host.mjs` |
 | 往 Hana 界面插按钮 | `patch/` |
 | 检查补丁还在不在 | `tools/verify-inject.mjs` |

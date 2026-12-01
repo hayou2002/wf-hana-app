@@ -33,6 +33,9 @@
 市场是审核制：Release 同时上传官方打包器生成的 `.entry.json` 与同名 zip，
 再向 `liliMozi/hana-marketplace` 提交登记 PR。字段与常见失败见
 [`references/playbook.md`](references/playbook.md) 阶段 8。
+市场版本只收三段式语义版本；四段版本本机能装，但会被同步器拒绝。
+提交分支每次都从市场最新 `upstream/main` 重放两条登记记录，不基于旧 fork 的
+`main`，也不写死条目数或 base SHA。
 
 ## 八个阶段
 
@@ -60,7 +63,7 @@
 ## 共用组件
 
 重复造轮子之前先看 [hana-toolkit](https://github.com/hayou2002/hana-toolkit)，
-里面有卡片样式、前端工具、预览画廊、干净叠卡、只读子进程协议、智能补丁、注入自检和打包预检。对应关系见
+里面有卡片样式、前端工具、预览画廊、干净叠卡、卡片中心种子、只读子进程协议、智能补丁、注入自检和打包预检。对应关系见
 [SKILL.md 的「共用组件」](SKILL.md#共用组件) 一节。
 
 ## 安装
