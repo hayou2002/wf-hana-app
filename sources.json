@@ -4,7 +4,7 @@
   "route": "Hana 扩展应用开发、卡片界面、给 Hana 加按钮、打包上架",
   "status": "active",
   "created": "2026-11-29",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "sources": [
     {
       "name": "hana-app-creator",
@@ -15,7 +15,7 @@
         "root": "library",
         "rel": "hana-app-creator"
       },
-      "recorded": "2026-11-29",
+      "recorded": "2026-12-02",
       "uses": "阶段1/2",
       "digest": "sha256:1307d79cdbddae242282dbe85e6ecf5574bedb3cf654e52644ae842f28ade7c2",
       "files": {
@@ -45,9 +45,9 @@
         "root": "shared",
         "rel": "wf-design"
       },
-      "recorded": "2026-11-29",
+      "recorded": "2026-12-02",
       "uses": "阶段 3：卡片界面需要视觉判断时走设计流程",
-      "digest": "sha256:e0b15b1448be54bb6e4961d7dd13f8da3ee35daae858c9723ea871840bd03e21",
+      "digest": "sha256:81521078e8570f04101cdc10aa0857cc1247d1df2f9bcbcf8156832d60d10139",
       "file_count": 78
     },
     {
@@ -59,24 +59,25 @@
         "root": "shared",
         "rel": "wf-github-ops"
       },
-      "recorded": "2026-11-29",
+      "recorded": "2026-12-02",
       "uses": "阶段 7：上传仓库、发 Release、维护远端",
-      "digest": "sha256:0fe96f5e7245fb4cd138fe1e685ebacb5cfb473d3a79f75d88d3125599bd71c8",
+      "digest": "sha256:79713c8e3e3fa9e75924e39af29fa0024353f5969ad7802b31c338b2bac3789b",
       "files": {
         ".gitignore": "sha256:13de9c41741a0f623fd6e74934e7372c3a8c6f0544cfe1a71112c85c6edd5405",
         "assets/readme/hero.svg": "sha256:f7202d1b740fca895c1ffe86120b0d9db526da6cffe70b3f59ea1a93cdc578a8",
         "LICENSE": "sha256:f435b27ecc295bf62191ae26ea5eeb292c7cf864a15a52406fb38ff83c4c0c22",
         "README.md": "sha256:282ac226b72598ab697acc375d182bae601f1508a7cde0cb2c39df38b718a685",
-        "references/environment.md": "sha256:ff5f981a90d38dc90a19bc697493720e9678248196a49250beb2cc555f523294",
-        "references/habits.md": "sha256:853a8b69955da828b9bd5432c59637d10062415255382267344faddc1738888e",
-        "references/playbook.md": "sha256:ba2f94b4b51df07df7dc05e50f516a279b8fb99ff0476072623f6f3bca974ebe",
+        "references/environment.md": "sha256:67102b496d2dfb607c6a835f6acc018e8c86fb049eb398fe97bff7bde01ff895",
+        "references/habits.md": "sha256:574688769ceb9d1ea239f16b5c40d9b2b88ac9c2183ededfa96a43e7e5f23563",
+        "references/hero-style.md": "sha256:668b81d9968476cb712fb8f5ce508a5d7337bc9ba9f83ddf5ec94d0223e73c04",
+        "references/playbook.md": "sha256:3a89a45790b2c026561565c8d23d22d2e538c16a7e5449f256051e86c466084b",
         "scripts/repo_scan.py": "sha256:f366214db8e8990f44dddf37cdca862cdc455f3e0df9f0e0c50237b910622176",
-        "SKILL.md": "sha256:daeac75a03d84bd5f0dfeec41be7ef212d6c350b5188e80547ca198197ed1848",
-        "sources.json": "sha256:f8b2a05327735df641483e73d754ae7e203e82f64bc6627b741e02b1b84f860e"
+        "SKILL.md": "sha256:f4adaf28f851dbab8e6829a946d6cba3fc030622bde944bf70c711ba195c1a38",
+        "sources.json": "sha256:c126ac4377d561b37eb38cd59c90613956111d5b79a52ace37ec19dc6e423600"
       }
     }
   ],
-  "env_digest": "d92f8764428be275aa9d58d042cd12bd7f3f1fe328059207aede70164afd41c2",
+  "env_digest": "3a01e1264c0be169ff1185cc3cdaf08039fa0dbfa60b1598ee71334d6ca04f28",
   "system": [
     {
       "name": "Node.js",
@@ -89,6 +90,44 @@
       "purpose": "安装、运行与验证扩展 App",
       "install": "从官方渠道安装 Hana",
       "check": "确认 <HANA_HOME>/artifacts/renderer 存在"
+    }
+  ],
+  "scripts": [
+    {
+      "name": "check_env",
+      "purpose": "复用 hana-app-creator 的环境检查，确认 Node、Hana 与 SDK 资产",
+      "kind": "detector",
+      "lang": "node",
+      "entry": "scripts/check_env.mjs",
+      "test": "",
+      "target": "hana-app-creator",
+      "owner": "hana-app-creator",
+      "contract": "legacy",
+      "last_verified": "2026-12-02"
+    },
+    {
+      "name": "pack_app",
+      "purpose": "复用 hana-app-creator 的打包脚本，生成可安装 zip",
+      "kind": "helper",
+      "lang": "node",
+      "entry": "scripts/pack_app.mjs",
+      "test": "",
+      "target": "hana-app-creator",
+      "owner": "hana-app-creator",
+      "contract": "legacy",
+      "last_verified": "2026-12-02"
+    },
+    {
+      "name": "validate_app",
+      "purpose": "复用 hana-app-creator 的 App 结构校验",
+      "kind": "detector",
+      "lang": "node",
+      "entry": "scripts/validate_app.mjs",
+      "test": "",
+      "target": "hana-app-creator",
+      "owner": "hana-app-creator",
+      "contract": "legacy",
+      "last_verified": "2026-12-02"
     }
   ]
 }

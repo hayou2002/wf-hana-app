@@ -3,7 +3,7 @@ name: wf-hana-app
 description: "开发 Hana 扩展应用时先走这条：从想清楚做什么、搭骨架、写卡片与后端，到改宿主界面、打包、发版、上商店。触发场景：做个 Hana 扩展、给 Hana 加个卡片/小喇叭/麦克风按钮、把本地脚本做成 Hana App、Hana 插件打包上架。不用于只改已有 App 的一行文案或一个样式。"
 license: MIT
 metadata:
-  version: "0.2.3"
+  version: "0.2.5"
 ---
 
 # Hana 扩展应用开发
@@ -11,8 +11,9 @@ metadata:
 从「想给 Hana 加个东西」到「别人能在商店装上」，一条完整的路。
 
 工作流本身不写 SDK 用法细节，也不写某一类 App 的专用做法。它决定**先做哪一步、
-这一步算不算完、什么时候必须停下来问**；能力入口查
-[SDK 能力表](references/sdk-capability-table.md)，具体怎么写交给对应技能和共用组件库。
+这一步算不算完、什么时候必须停下来问**。
+
+能力入口查 [SDK 能力表](references/sdk-capability-table.md)，具体怎么写交给对应技能和共用组件库。
 
 ## 什么时候用
 
@@ -60,6 +61,11 @@ metadata:
 | 2 | 搭骨架，先能装上打开 | `hana-app-creator` | 可安装的空壳 App |
 | 3 | 定设计契约与承载形式 | `wf-design` + 卡片设计规范 | 界面结构、A1/B1/E/浮窗选择与窄画布方案 |
 | 4 | 写后端与卡片 | 直接写，用卡片工具库 | 能跑通的完整功能 |
+
+界面改造路线在阶段 5 多一步，其余阶段两条路线共用。
+
+| 阶段 | 做什么 | 用哪个技能 | 产出 |
+| --- | --- | --- | --- |
 | 5 | 改宿主界面（仅界面改造路线） | 智能补丁组件 | 对话界面里的按钮/开关 |
 | 6 | 打包并验证能装能用 | 打包与自检工具 | 可安装 zip + 验证记录（商店包另带 `.entry.json`） |
 | 7 | 上传仓库并发版 | `wf-github-ops` | GitHub 仓库 + Release |
@@ -84,7 +90,7 @@ metadata:
 
 ## 我的习惯与红线
 
-见 [habits.md](references/habits.md)。最要紧的三条：
+见 [habits.md](references/habits.md)。最要紧的四条：
 
 1. **补丁只插入，不改写宿主代码。** 改宿主 JS 会在 Hana 升级后白屏。
 2. **一个扩展一套自己的标识。** 注入标记、脚本名、状态文件、端口都不能和别的扩展共用。
@@ -100,6 +106,8 @@ metadata:
 重复造轮子之前先看这里。这套组件已经抽出来单独维护，源码在 `toast/HANA`，
 远端在 <https://github.com/hayou2002/hana-toolkit>。
 
+**界面与卡片组件**
+
 | 需要什么 | 用什么 |
 | --- | --- |
 | 管理卡片的样子 | `ui/hana-card.css` + `ui/DESIGN.md` |
@@ -109,12 +117,17 @@ metadata:
 | 同类卡片/缩略图叠层，边缘不发毛 | `ui/clean-stack.js` + `ui/clean-stack.css` |
 | 卡片中心/应用栈种子与原生悬停 | `lib/card-center-seed.mjs` |
 | 只读扫描外部目录的 JSON 行子进程 | `lib/json-worker-client.mjs` + `lib/json-worker-host.mjs` |
+
+**工具与发布**
+
+| 需要什么 | 用什么 |
+| --- | --- |
 | 往 Hana 界面插按钮 | `patch/` |
 | 检查补丁还在不在 | `tools/verify-inject.mjs` |
 | 看 Hana 现在的界面结构 | `tools/probe-renderer.mjs` |
 | 检查应用图标、A/B 页面图标、封面和输入栏图标 | `tools/check-app-icons.mjs` + `docs/ICON-SLOTS.md` |
 | 打安装包并预检文件清单 | `tools/pack-app.mjs`，先跑 `--list --json` |
-| 打商店包、生成 `.entry.json` | 宿主 `scripts/extension-pack.mjs` + `toast/HANA/docs/MARKET.md` |
+| 打商店包、生成 `.entry.json` | 宿主自带打包脚本 + `toast/HANA/docs/MARKET.md` |
 | 避免 App 更新被锁、技能分发与子进程生命周期 | `toast/HANA/docs/APP-UPDATE-SAFETY.md` |
 | 开发结束后回沉经验、脚本与组件 | `toast/HANA/docs/HARVEST.md` |
 

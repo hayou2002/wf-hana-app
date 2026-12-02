@@ -43,7 +43,7 @@
 提交分支每次都从市场最新 `upstream/main` 重放两条登记记录，不基于旧 fork 的
 `main`，也不写死条目数或 base SHA。
 
-## 八个阶段
+## 九个阶段
 
 1. 想清楚要做什么
 2. 搭骨架，先能装上打开
@@ -53,6 +53,7 @@
 6. 打包并验证能装能用
 7. 上传仓库并发版
 8. 上商店（可选）
+9. 回沉复用资产（每轮必做）
 
 每阶段用哪个技能、产出什么、在哪里停，见
 [SKILL.md 的阶段表](SKILL.md#阶段)。
@@ -90,4 +91,5 @@ npx skills add hayou2002/wf-hana-app
 - [wf-github-ops](https://github.com/hayou2002/wf-github-ops)：本地 Git 整理与 GitHub 上传
 - [wf-design](https://github.com/hayou2002/wf-design)：网页、界面、交互与视觉设计
 - [wf-maker](https://github.com/hayou2002/wf-maker)：创建工作流 Skill
+- [wf-hana-to-dsh](https://github.com/hayou2002/wf-hana-to-dsh)：把 Hana App 移植成 DSH 插件
 - [hana-toolkit](https://github.com/hayou2002/hana-toolkit)：Hana 扩展共用组件库
