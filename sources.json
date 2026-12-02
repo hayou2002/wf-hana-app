@@ -47,7 +47,7 @@
       },
       "recorded": "2026-12-02",
       "uses": "阶段 3：卡片界面需要视觉判断时走设计流程",
-      "digest": "sha256:81521078e8570f04101cdc10aa0857cc1247d1df2f9bcbcf8156832d60d10139",
+      "digest": "sha256:4881d284a9a3ff701bd0fc6544956d28b46c12a63c05ff7d9d21382929e5966b",
       "file_count": 78
     },
     {
@@ -61,19 +61,19 @@
       },
       "recorded": "2026-12-02",
       "uses": "阶段 7：上传仓库、发 Release、维护远端",
-      "digest": "sha256:79713c8e3e3fa9e75924e39af29fa0024353f5969ad7802b31c338b2bac3789b",
+      "digest": "sha256:7b6dacbc25cb0e3b84715e9a19700315b864eaf94986b612d74ac6008b7226e7",
       "files": {
         ".gitignore": "sha256:13de9c41741a0f623fd6e74934e7372c3a8c6f0544cfe1a71112c85c6edd5405",
         "assets/readme/hero.svg": "sha256:f7202d1b740fca895c1ffe86120b0d9db526da6cffe70b3f59ea1a93cdc578a8",
         "LICENSE": "sha256:f435b27ecc295bf62191ae26ea5eeb292c7cf864a15a52406fb38ff83c4c0c22",
-        "README.md": "sha256:282ac226b72598ab697acc375d182bae601f1508a7cde0cb2c39df38b718a685",
+        "README.md": "sha256:fcda093aee819cca4919cc4ea33c7cb57ad4c4d13317dfba7e335a937c8e5e19",
         "references/environment.md": "sha256:67102b496d2dfb607c6a835f6acc018e8c86fb049eb398fe97bff7bde01ff895",
         "references/habits.md": "sha256:574688769ceb9d1ea239f16b5c40d9b2b88ac9c2183ededfa96a43e7e5f23563",
         "references/hero-style.md": "sha256:668b81d9968476cb712fb8f5ce508a5d7337bc9ba9f83ddf5ec94d0223e73c04",
         "references/playbook.md": "sha256:3a89a45790b2c026561565c8d23d22d2e538c16a7e5449f256051e86c466084b",
         "scripts/repo_scan.py": "sha256:f366214db8e8990f44dddf37cdca862cdc455f3e0df9f0e0c50237b910622176",
         "SKILL.md": "sha256:f4adaf28f851dbab8e6829a946d6cba3fc030622bde944bf70c711ba195c1a38",
-        "sources.json": "sha256:c126ac4377d561b37eb38cd59c90613956111d5b79a52ace37ec19dc6e423600"
+        "sources.json": "sha256:04737da9d135719f4d1480b55ac62424dcbcdb5754ec469a284d5c8bb24bd3d8"
       }
     }
   ],
