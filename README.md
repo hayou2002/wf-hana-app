@@ -1,6 +1,6 @@
 # wf-hana-app
 
-![wf-hana-app 工作流：八阶段从想法到上架，卡片路线与界面改造路线分岔](assets/readme/hero.svg)
+![wf-hana-app 工作流：九阶段从想法到上架，卡片路线与界面改造路线分岔](assets/readme/hero.svg)
 
 做 Hana 扩展应用时先走这条。从「想给 Hana 加个东西」到「别人能在商店装上」，
 一条完整的路；工作流本身决定先做哪一步、这一步算不算完、什么时候必须停下来问。

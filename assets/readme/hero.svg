@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="wf-hana-app 工作流：八阶段从想法到上架，卡片路线与界面改造路线分岔">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="wf-hana-app 工作流：九阶段从想法到上架，卡片路线与界面改造路线分岔">
   <rect width="1200" height="420" fill="#f7f4ee"/>
 
   <!-- 左侧：标题区 -->
@@ -10,7 +10,7 @@
     <line x1="72" y1="262" x2="600" y2="262" stroke="#e0d9cb" stroke-width="1"/>
 
     <g font-size="15" fill="#292823">
-      <text x="72" y="300" font-weight="600">8</text>
+      <text x="72" y="300" font-weight="600">9</text>
       <text x="72" y="322" font-size="12.5" fill="#7b766b">个阶段</text>
       <text x="170" y="300" font-weight="600">2</text>
       <text x="170" y="322" font-size="12.5" fill="#7b766b">条路线</text>
@@ -31,7 +31,7 @@
 
     <circle cx="28" cy="32" r="5" fill="#3d7a5e"/>
     <text x="44" y="37" font-size="14.5" font-weight="600" fill="#292823">开发流水线</text>
-    <text x="442" y="37" text-anchor="end" font-size="11.5" fill="#7b766b">8 阶段</text>
+    <text x="442" y="37" text-anchor="end" font-size="11.5" fill="#7b766b">9 阶段</text>
     <line x1="0" y1="54" x2="470" y2="54" stroke="#efe9dd"/>
 
     <!-- 上排：1-4 -->
@@ -71,7 +71,7 @@
       <rect x="0" y="0" width="200" height="66" rx="9" fill="#fbfaf7" stroke="#e8e2d6"/>
       <text x="12" y="20" font-size="10.5" fill="#7b766b">卡片路线</text>
       <text x="12" y="38" font-size="12" font-weight="600" fill="#292823">05 打包 → 06 发版</text>
-      <text x="12" y="55" font-size="10.5" fill="#a9a39a">到阶段 6 结束</text>
+      <text x="12" y="55" font-size="10.5" fill="#a9a39a">最后 09 回沉复用资产</text>
     </g>
 
     <!-- 界面改造路线 -->
@@ -79,7 +79,7 @@
       <rect x="0" y="0" width="200" height="66" rx="9" fill="#f4f7f4" stroke="#cfe0d2"/>
       <text x="12" y="20" font-size="10.5" fill="#3d7a5e">界面改造路线</text>
       <text x="12" y="38" font-size="12" font-weight="600" fill="#292823">05 打补丁 → 06 打包 → 07 上架</text>
-      <text x="12" y="55" font-size="10.5" fill="#a9a39a">到阶段 8 结束</text>
+      <text x="12" y="55" font-size="10.5" fill="#a9a39a">最后 09 回沉复用资产</text>
     </g>
 
     <!-- 底部：复用组件 -->
