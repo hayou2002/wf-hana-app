@@ -61,7 +61,7 @@
       },
       "recorded": "2026-12-04",
       "uses": "阶段 3：卡片界面需要视觉判断时走设计流程",
-      "digest": "sha256:fc2e465b25391aedf68942d470eb712fdf7e566b5319be39b407175ba4a60b37",
+      "digest": "sha256:6b06dc7b29c1473f34f7394789a6a74729712cb1a4689bd349566cf53ac3584e",
       "file_count": 76
     },
     {
@@ -78,18 +78,17 @@
       },
       "recorded": "2026-12-04",
       "uses": "阶段 7：上传仓库、发 Release、维护远端",
-      "digest": "sha256:ccfeace77165ee0caa5a7b91fce2b6a89e8b57c8736eaf41433569edc7e9fe33",
+      "digest": "sha256:9c50c0a6ef5f2278640ea211d9899d01d899e453e6104f4ea4b8d8db6683a40d",
       "files": {
-        "assets/readme/hero.svg": "sha256:1fc705066d24a5861dbb141ccba7f9089842cfe04815fba9cdb27131de504947",
-        "references/constraints.md": "sha256:6220626d2343e5fc47966ce3066b3d9747b32c9a940cebf37766a8466cc50b41",
+        "assets/readme/hero.svg": "sha256:c4017ab8a3169c75efe78a09103921272cb41899e1e2e5fd486dea36c33d8c1f",
+        "references/constraints.md": "sha256:00b0525400a3703d3718c9ebafe2771aaed5373e4fb5c13269c2713594bd7d60",
         "references/environment.md": "sha256:9cef8a2c2281e2af0f102413316b9d56af141891da67ab73aebea7166fe8cdf4",
-        "references/habits.md": "sha256:574688769ceb9d1ea239f16b5c40d9b2b88ac9c2183ededfa96a43e7e5f23563",
-        "references/hero-style.md": "sha256:668b81d9968476cb712fb8f5ce508a5d7337bc9ba9f83ddf5ec94d0223e73c04",
+        "references/habits.md": "sha256:bf59f1388c3cdda1f941e5d401fc1097ee304f8198cc453144bf49d02bad2560",
         "references/playbook.md": "sha256:3c2434d1f6f62264da6057a826a96d3ba445d988d55af5893bfff874833970aa",
         "scripts/gh_api.py": "sha256:ed9c74e8bb856ecda2fba80ed8ed7867825037306c4588a7460e6841fd2bea0c",
         "scripts/gh_cli.py": "sha256:6cc199090e88d8ba82f4c9a874f853a3b075d57fbf90cc161e01f2c581e7d50e",
         "scripts/repo_scan.py": "sha256:f366214db8e8990f44dddf37cdca862cdc455f3e0df9f0e0c50237b910622176",
-        "SKILL.md": "sha256:e14511ab0842c03b5fb283fff5d04473e413c6ac1cc51babed2a43122d66738c"
+        "SKILL.md": "sha256:f69172e97a1c88ac0ca0ec3194b6c858221b9d2b575434649f17134cffea3ef6"
       }
     }
   ],
