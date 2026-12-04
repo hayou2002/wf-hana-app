@@ -1,5 +1,7 @@
 # wf-hana-app
 
+> 当前版本：`0.0.1`（2026-12-04）
+
 ![wf-hana-app 工作流：九阶段从想法到上架，卡片路线与界面改造路线分岔](assets/readme/hero.svg)
 
 做 Hana 扩展应用时先走这条。从「想给 Hana 加个东西」到「别人能在商店装上」，
@@ -91,5 +93,5 @@ npx skills add hayou2002/wf-hana-app
 - [wf-github-ops](https://github.com/hayou2002/wf-github-ops)：本地 Git 整理与 GitHub 上传
 - [wf-design](https://github.com/hayou2002/wf-design)：网页、界面、交互与视觉设计
 - [wf-maker](https://github.com/hayou2002/wf-maker)：创建工作流 Skill
-- [wf-hana-to-dsh](https://github.com/hayou2002/wf-hana-to-dsh)：把 Hana App 移植成 DSH 插件
+- [wf-dsh-to-hana](https://github.com/hayou2002/wf-dsh-to-hana)：把 DSH 插件移植成 Hana 扩展应用
 - [hana-toolkit](https://github.com/hayou2002/hana-toolkit)：Hana 扩展共用组件库

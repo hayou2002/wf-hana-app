@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hana App Creator"
+  short_description: "Plan Hana apps with UI, Session, Agent, model, and media APIs"
+  default_prompt: "Help me create a Hana app. Start with the right beginner or developer flow, then choose the needed app capabilities."

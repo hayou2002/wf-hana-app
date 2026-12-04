@@ -12,7 +12,7 @@
 - [阶段 6 · 打包并验证能装能用](#阶段-6--打包并验证能装能用)
 - [阶段 7 · 上传仓库并发版](#阶段-7--上传仓库并发版)
 - [阶段 8 · 上商店（可选）](#阶段-8--上商店可选)
-- [做完之后](#做完之后)
+阶段 4/5/6 详细命令见 `references/stages/`，回沉见 [aftercare.md](aftercare.md)。
 
 ## 名词速查
 
@@ -161,43 +161,7 @@ App 的 id 就是它的身份，后面注入标记、状态文件、仓库名都
 - 密钥不出现在前端代码、日志、卡片界面上。
 - 关掉重开 Hana，配置还在。
 
-**怎么做**：
-
-后端按 Hana App 的约定写路由。卡片前端用共用工具，不要自己再写一遍：
-
-写功能前先在 [SDK 能力表](sdk-capability-table.md) 搜一次能力名或 API 名：
-有公开入口就直接用；没有或不够用，就用补丁补足，不要因为表里没有就停住。
-
-```js
-import { createCardKit } from "./hana-card.js";
-import { hana } from "./assets/sdk.js";
-
-const kit = createCardKit({
-  route: "/api/apps/<你的-app-id>/routes",
-  hana,
-  errorText: "无法连接到 <你的 App 名>",
-});
-```
-
-它给到：`get/post/put/del` 调路由（自动把业务错误抛成 Error）、
-`setBusy` 按钮忙碌态、`notify` 顶部提示、`setHint` 字段校验、`formatBytes` 等格式化。
-
-三条容易返工的规则：
-
-1. `hana.api.fetch(path)` 里的 path 是**相对 App 路由**的，写 `/state`，
-   不要带 `/api/apps/...` 前缀。
-2. 后端返回业务失败时用 `{ ok: false, error }`，不要用 HTTP 200 假装成功。
-3. 卡片上任何异步按钮都要有忙碌态和失败提示，否则用户会连点。
-
-密钥存在 App 自己的数据目录，不进前端、不进日志、不进仓库。
-
-如果 App 要扫描大量外部文件或生成很多 HTML 预览：
-
-- 把扫描和解析放进只读子进程，目录结果与解析结果在子进程内缓存；
-- 一个模板只读一次，解析、健康检查和体积统计共用同一份内容；
-- 列表重渲染按稳定 id 复用 DOM，已加载的 iframe 不要跟着重建；
-- 同一预览的并发请求合并，详情预览按内容键去重；
-- 缩略图预取范围按首屏调整，并给浏览器侧预览缓存设上限。
+**怎么做**：详细步骤见 [stages/4-backend-card.md](stages/4-backend-card.md)。
 
 **停点**：功能能跑通后给用户试用一次，确认行为对再进入打包。
 
@@ -216,49 +180,7 @@ const kit = createCardKit({
 - Hana 重启后按钮还在。
 - Hana 升级到新版本后，重跑一次注入能恢复。
 
-**怎么做**：
-
-先看清当前界面长什么样，再决定挂在哪：
-
-```bash
-node toast/HANA/tools/probe-renderer.mjs
-```
-
-它会列出渲染器版本、哪个 HTML 是聊天页、以及可用的锚点
-（顶栏动作岛、消息操作行、会话根、用户气泡、输入编辑器等）。
-
-然后注入：
-
-```bash
-node toast/HANA/patch/inject-script.mjs \
-  --app <HANA_HOME>/apps/<app-id> \
-  --source patch/<你的脚本>.js \
-  --script-name <app-id>-ui.js \
-  --marker data-hana-<app-id>-ui \
-  --version 1 \
-  --state <HANA_HOME>/app-data/<app-id>/patch.json
-```
-
-硬规则，违反会白屏：
-
-1. **只插入，不改写。** 不要修改 Hana 自己的 JS 和 HTML。
-2. **按锚点找位置，不按文件名。** 不要匹配 `CardShell-XXXX.js` 这种带 hash 的名字。
-3. **观察 DOM 的代码必须有幂等保护。** 写入前判断状态是否已经正确，直接返回；
-   观察器回调合并到一帧；补丁自身出错只记日志。
-4. **宿主重渲染会换节点。** 按 `data-message-id` 这类稳定标识记状态，不要按对象引用。
-
-脚本写完后先自检：
-
-```bash
-node toast/HANA/tools/verify-inject.mjs --check <app-id>=data-hana-<app-id>-ui
-```
-
-如果增强的是卡片中心这类宿主列表：
-
-- 总览页用当前网格映射分组；应用内页只保留已有分组和稳定成员 key，不要拿
-  「只剩一个应用」的网格重算全部导航。
-- 返回按钮、应用图标、标题和数量优先克隆原生页头节点，保留原生类名；不要手写近似样式。
-- 同类卡片叠层用 `toast/HANA/ui/clean-stack.js`，整数像素位移，不旋转卡片。
+**怎么做**：详细步骤见 [stages/5-host-ui.md](stages/5-host-ui.md)。
 
 **停点**：按钮在真实对话里点一次，用户确认「能看到、点了有反应」再往下。
 
@@ -277,64 +199,7 @@ node toast/HANA/tools/verify-inject.mjs --check <app-id>=data-hana-<app-id>-ui
 - 版本号和 `manifest.json` 一致。
 - 记录里写了验证了哪几件事，不是只写「已验证」。
 
-**怎么做**：
-
-```bash
-node toast/HANA/tools/pack-app.mjs --app <app-dir> --list --json
-node toast/HANA/tools/pack-app.mjs --app <app-dir> --out <dist-dir>
-```
-
-`--list --json` 不写盘，先看会进 zip 的文件、数量和是否有 `.preview-audit`、
-测试目录或旧发布产物。再用正式打包命令：它会排除运行期不需要的目录、
-检查工作副本是否干净、拒绝覆盖已存在的同名包（避免线上资产被悄悄改掉）。
-
-打包前同时核对：
-
-- 先跑 `node toast/HANA/tools/check-app-icons.mjs --app <app-dir>`，确认
-  `icon`、`pageIcon`、`face.image`、`inputStatus.icon` 与 `messageActions.icon`
-  的声明文件都存在；
-- `manifest.json`、`package.json`、页面资源版本号和 README 中的版本一致；
-- 清单声明的 `pageIcon` 在 UI 根目录可解析，例如 `assets/foo.svg` 对应
-  `ui/assets/foo.svg`；
-- 首个公开版本是 `v0.0.1`，后续加功能升第二位、修问题升第三位。
-
-带本地服务的 App 需要额外带依赖：
-
-```bash
-node toast/HANA/tools/pack-app.mjs --app <app-dir> --out <dist-dir> --keep-node-modules service
-```
-
-打包成功后**必须真装一次**。打包成功只说明压缩没报错，不说明能装能用。
-
-**要上商店时，改用官方打包器。** 市场只认它生成的条目与哈希：
-
-```bash
-node <HANA_SERVER>/scripts/extension-pack.mjs \
-  --kind app --dir <path-to-app> --publisher "<Publisher>" --out <dist-dir>
-```
-
-要点：
-
-- 目录名必须等于 App id，否则打包器拒绝（可先复制到 `<tmp>/<app-id>/`）。
-- **市场版本必须是三段式语义版本**。`0.0.1.5` 这类四段版本本机能装，
-  但市场同步器会报 `entry version ... is not a semantic version`；上架前先改成
-  `0.0.2` 这类三段版本并重新打包。
-- 官方打包器递归收目录里的全部文件，不读 `.gitignore`。先复制运行所需的文件到
-  干净目录，不要把 `.git`、`dist`、`test-output`、测试和旧发布包带进去。
-- 产物是 `<kind>-<id>-<version>.zip` 和同名 `.entry.json`；登记的 `sha256`
-  抄 entry 里的 `archive.sha256`，不要自己算。
-- 打包前确认 App 目录里没有 `skills/`。有就先拆成独立技能包：Windows 下
-  宿主监听该目录，会让 App 升级时报 `EPERM ... rename`。
-- 官方打包器与 `pack-app.mjs` 的 zip 内容可能不同；上商店以官方产物为准，
-  本地安装测试也用同一份。
-
-替换注入脚本后，验收必须**完全退出 Hana 再重开**；只重开卡片中心不会加载新脚本。
-
-装完再跑一次自检，确认补丁也在（界面改造路线才有这一步）：
-
-```bash
-node toast/HANA/tools/verify-inject.mjs --check <app-id>=data-hana-<app-id>-ui
-```
+**怎么做**：详细步骤见 [stages/6-package.md](stages/6-package.md)。
 
 **停点**：装好之后请用户实际点一遍核心功能，确认后再发版。
 
@@ -431,84 +296,4 @@ Hana 全球市场是审核制，投稿 = 向 `liliMozi/hana-marketplace` 提 PR�
 
 ## 做完之后
 
-做完 ≠ 收工。总结、更新、发版之后按顺序回沉，不要跳过：
-
-### 1. 先收 App 自己的尾
-
-- 本地 `dist` 只留当前版本，旧包移进归档；`dist-market` 不提交。
-- 一次性调试脚本移出仓库，或加进 `.gitignore`。
-- 更新 App 的 README：装什么、怎么配、有什么限制、怎么更新。
-
-### 2. 盘点可回沉项
-
-看这一轮的改动，按类找候选：
-
-| 候选 | 典型信号 |
-| --- | --- |
-| 库 / 工具函数 | 两个 App 都在写同一段读写、重试、鉴权、解析 |
-| UI 组件 | 同一套卡片外壳、列表、预览、叠层出现了第二份 |
-| 脚本 | 反复手敲的打包、校验、清理、探测命令 |
-| 文档 / 排查方法 | 同一个报错查了两次，或结论只留在会话里 |
-| 流程判断 | 这次的顺序、停点、验收标准和以前不一样 |
-
-### 3. 判断与泛化
-
-满足任一条才进库：**跨 App 可能再用**、**同类问题第二次出现**、**能参数化后复用**。
-
-进库前必须：
-
-- 去掉 App 名、固定路径、端口、账号与用户数据；
-- 把差异变成参数，写清使用边界与不适用场景；
-- 不把“还没验证的猜想”写成规则。
-
-不沉淀：一次性业务数据、具体用户内容、只对某个 App 成立的配置。
-
-### 4. 落位到 `toast/HANA`
-
-| 类型 | 位置 |
-| --- | --- |
-| 可复用逻辑 | `lib/`，配 `.test.mjs` |
-| UI 组件与样式 | `ui/`，配测试或示例 |
-| 命令与检查 | `tools/`，先跑 `--list --json` 或 dry-run |
-| 经验与流程 | `docs/REUSABLE-PARTS.md`、`docs/DEV-NOTES.md` |
-| 新的专用流程 | `docs/` 下新文档，并从工作流链接过去 |
-
-### 5. 验证
-
-```bash
-cd toast/HANA
-npm test
-```
-
-新增脚本/组件要补测试；只改文档也要确认命令、路径、版本号没写错。
-
-### 6. 记账与版本
-
-- `docs/REUSABLE-PARTS.md` 加一行：能力 / 位置 / 适合解决什么 / 使用边界。
-- `docs/DEV-NOTES.md` 追加编号条目：现象、根因、修法、验证。
-- 工具箱有实质变化就升 `package.json` 版本；只改错别字不升。
-
-### 7. 反哺工作流
-
-如果这次改变了「先做什么、怎么判断、哪里停」，同步改：
-
-- `SKILL.md` 的阶段表与红线；
-- `references/playbook.md` 的判据与停点；
-- `references/habits.md` 的踩坑结论；
-- `references/sdk-capability-table.md` 的能力与缺口。
-
-只写进会话或 App README，不算反哺。
-
-### 8. 提交并回读
-
-```bash
-git -C toast/HANA status --short
-git -C <wf-hana-app> status --short
-```
-
-两个仓库分别提交、推送，再 `ls-remote` 回读确认远端就是本地 HEAD。
-
-### 9. 没有可回沉项也要留痕
-
-在 `docs/DEV-NOTES.md` 记一句“本轮无可回沉”，并说明检查过哪些类别；
-不要因为没东西可写就跳过这一步。
+回沉、沉淀、验证、记账与提交清单见 [aftercare.md](aftercare.md)。

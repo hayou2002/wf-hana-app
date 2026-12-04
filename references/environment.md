@@ -2,15 +2,15 @@
 
 > 由 wf-maker 生成，请勿手改；要改就改 `sources.json` 后重跑 `wf.py env`。
 
-更新时间：2026-12-02
+更新时间：2026-12-04
 
 ## 技能依赖
 
 | 技能 | 版本 | 关系 | 来源 | 安装方式 |
 | --- | --- | --- | --- | --- |
-| hana-app-creator | — | 引用 | 本机目录 | 随本机技能目录同步（无上游仓库） |
-| wf-design | 0.7.3 | 引用 | 本机目录 | 随本机技能目录同步（无上游仓库） |
-| wf-github-ops | 0.3.1 | 引用 | 本机目录 | 随本机技能目录同步（无上游仓库） |
+| hana-app-creator | — | 内置 | 本机目录 | 随本机技能目录同步（无上游仓库） |
+| wf-design | 0.0.1 | 引用 | GitHub hayou2002/wf-design | npx skills add hayou2002/wf-design |
+| wf-github-ops | 0.0.1 | 引用 | GitHub hayou2002/wf-github-ops | npx skills add hayou2002/wf-github-ops |
 
 ## 系统依赖
 
@@ -30,6 +30,10 @@
 本清单不记录任何密钥值。需要你自行准备的项目：
 
 - 暂无登记；如果用到了需要密钥的步骤，用 `wf.py link <工作流> <技能> --credentials "需要什么、放在哪"` 补上。
+
+## 内置副本
+
+- `vendor/hana-app-creator`（入口 ENTRY.md）：排除 0 个凭据文件，改写 0 处本机绝对路径
 
 ## 恢复步骤
 

@@ -4,19 +4,19 @@
   "route": "Hana 扩展应用开发、卡片界面、给 Hana 加按钮、打包上架",
   "status": "active",
   "created": "2026-11-29",
-  "updated": "2026-12-02",
+  "updated": "2026-12-04",
   "sources": [
     {
       "name": "hana-app-creator",
-      "mode": "reference",
+      "mode": "bundle",
       "source": {
         "kind": "library",
         "label": "magpie 库",
         "root": "library",
         "rel": "hana-app-creator"
       },
-      "recorded": "2026-12-02",
-      "uses": "阶段1/2",
+      "recorded": "2026-12-04",
+      "uses": "阶段 1/2：脚手架、SDK 与打包校验",
       "digest": "sha256:1307d79cdbddae242282dbe85e6ecf5574bedb3cf654e52644ae842f28ade7c2",
       "files": {
         "agents/openai.yaml": "sha256:240c3c3d2734c50fa7a13efc71feaa4ed43a5867ff7bded63ee82e5260da45ae",
@@ -34,50 +34,66 @@
         "scripts/pack_app.mjs": "sha256:913f316f5e4744702aa6b6f7badb6bb869e4810daf08a1336e21b987436f37c2",
         "scripts/validate_app.mjs": "sha256:5a819e815cf877659a827a0aeee363ef8cca1fbce59b96bbffbbd5c8a92cca1c",
         "SKILL.md": "sha256:2035cf0d896742a81f446f4228aba42b7a08caa1460990e48f5e83ab1ea714a8"
+      },
+      "bundle": {
+        "dir": "vendor/hana-app-creator",
+        "entry": "ENTRY.md",
+        "digest": "sha256:e9ece7489d9ada6bdd8fcd7189bcc8cb0d62e9df62c06ce6d6e5f898acdd630d",
+        "file_count": 15,
+        "excluded": [],
+        "renames": {
+          "SKILL.md": "ENTRY.md"
+        },
+        "rewrites": 0
       }
     },
     {
       "name": "wf-design",
       "mode": "reference",
       "source": {
-        "kind": "library",
+        "kind": "github",
+        "repo": "hayou2002/wf-design",
+        "subpath": "",
+        "commit": "",
         "label": "magpie 库",
-        "root": "shared",
+        "root": "library",
         "rel": "wf-design"
       },
-      "recorded": "2026-12-02",
+      "recorded": "2026-12-04",
       "uses": "阶段 3：卡片界面需要视觉判断时走设计流程",
-      "digest": "sha256:4881d284a9a3ff701bd0fc6544956d28b46c12a63c05ff7d9d21382929e5966b",
-      "file_count": 78
+      "digest": "sha256:fc2e465b25391aedf68942d470eb712fdf7e566b5319be39b407175ba4a60b37",
+      "file_count": 76
     },
     {
       "name": "wf-github-ops",
       "mode": "reference",
       "source": {
-        "kind": "library",
+        "kind": "github",
+        "repo": "hayou2002/wf-github-ops",
+        "subpath": "",
+        "commit": "",
         "label": "magpie 库",
-        "root": "shared",
+        "root": "library",
         "rel": "wf-github-ops"
       },
-      "recorded": "2026-12-02",
+      "recorded": "2026-12-04",
       "uses": "阶段 7：上传仓库、发 Release、维护远端",
-      "digest": "sha256:7b6dacbc25cb0e3b84715e9a19700315b864eaf94986b612d74ac6008b7226e7",
+      "digest": "sha256:ccfeace77165ee0caa5a7b91fce2b6a89e8b57c8736eaf41433569edc7e9fe33",
       "files": {
-        ".gitignore": "sha256:13de9c41741a0f623fd6e74934e7372c3a8c6f0544cfe1a71112c85c6edd5405",
-        "assets/readme/hero.svg": "sha256:f7202d1b740fca895c1ffe86120b0d9db526da6cffe70b3f59ea1a93cdc578a8",
-        "LICENSE": "sha256:f435b27ecc295bf62191ae26ea5eeb292c7cf864a15a52406fb38ff83c4c0c22",
-        "README.md": "sha256:fcda093aee819cca4919cc4ea33c7cb57ad4c4d13317dfba7e335a937c8e5e19",
-        "references/environment.md": "sha256:67102b496d2dfb607c6a835f6acc018e8c86fb049eb398fe97bff7bde01ff895",
+        "assets/readme/hero.svg": "sha256:1fc705066d24a5861dbb141ccba7f9089842cfe04815fba9cdb27131de504947",
+        "references/constraints.md": "sha256:6220626d2343e5fc47966ce3066b3d9747b32c9a940cebf37766a8466cc50b41",
+        "references/environment.md": "sha256:9cef8a2c2281e2af0f102413316b9d56af141891da67ab73aebea7166fe8cdf4",
         "references/habits.md": "sha256:574688769ceb9d1ea239f16b5c40d9b2b88ac9c2183ededfa96a43e7e5f23563",
         "references/hero-style.md": "sha256:668b81d9968476cb712fb8f5ce508a5d7337bc9ba9f83ddf5ec94d0223e73c04",
-        "references/playbook.md": "sha256:3a89a45790b2c026561565c8d23d22d2e538c16a7e5449f256051e86c466084b",
+        "references/playbook.md": "sha256:3c2434d1f6f62264da6057a826a96d3ba445d988d55af5893bfff874833970aa",
+        "scripts/gh_api.py": "sha256:ed9c74e8bb856ecda2fba80ed8ed7867825037306c4588a7460e6841fd2bea0c",
+        "scripts/gh_cli.py": "sha256:6cc199090e88d8ba82f4c9a874f853a3b075d57fbf90cc161e01f2c581e7d50e",
         "scripts/repo_scan.py": "sha256:f366214db8e8990f44dddf37cdca862cdc455f3e0df9f0e0c50237b910622176",
-        "SKILL.md": "sha256:f4adaf28f851dbab8e6829a946d6cba3fc030622bde944bf70c711ba195c1a38",
-        "sources.json": "sha256:04737da9d135719f4d1480b55ac62424dcbcdb5754ec469a284d5c8bb24bd3d8"
+        "SKILL.md": "sha256:e14511ab0842c03b5fb283fff5d04473e413c6ac1cc51babed2a43122d66738c"
       }
     }
   ],
-  "env_digest": "3a01e1264c0be169ff1185cc3cdaf08039fa0dbfa60b1598ee71334d6ca04f28",
+  "env_digest": "0ea83a2165ea19bd4300f023d81729f6b9cdc138769d4cd20ade4fcc07f634fa",
   "system": [
     {
       "name": "Node.js",
@@ -129,5 +145,40 @@
       "contract": "legacy",
       "last_verified": "2026-12-02"
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "2026-12-04",
+      "version": "0.2.6",
+      "reason": "内置 hana-app-creator；拆分 playbook 与 habits；刷新 wf-design 基线"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "0.2.6",
+      "reason": "审阅盖章：核对 hana-app-creator 自包含与 wf-design 0.9.0 接口"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "0.2.6",
+      "reason": "审阅盖章：复验 bundle 自包含与最终体量"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "0.2.6",
+      "reason": "审阅盖章：2026-12-04 仅刷新基线：依赖 wf-design/wf-github-ops 已重链，内容未改，不升版"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "0.0.1",
+      "reason": "版本体系统一重置：所有工作流从 0.0.1 起算"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "0.0.1",
+      "reason": "审阅盖章：2026-12-04 版本体系统一重置为 0.0.1；内容审阅沿用本轮结论"
+    }
+  ],
+  "schema": 2,
+  "maker": "0.0.1",
+  "reviewed": "2026-12-04"
 }

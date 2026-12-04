@@ -1,0 +1,60 @@
+# 阶段 6 · 打包并验证能装能用（详细步骤）
+
+接手、交出、判据、停点见 [playbook.md](../playbook.md)。
+
+```bash
+node toast/HANA/tools/pack-app.mjs --app <app-dir> --list --json
+node toast/HANA/tools/pack-app.mjs --app <app-dir> --out <dist-dir>
+```
+
+`--list --json` 不写盘，先看会进 zip 的文件、数量和是否有 `.preview-audit`、
+测试目录或旧发布产物。再用正式打包命令：它会排除运行期不需要的目录、
+检查工作副本是否干净、拒绝覆盖已存在的同名包（避免线上资产被悄悄改掉）。
+
+打包前同时核对：
+
+- 先跑 `node toast/HANA/tools/check-app-icons.mjs --app <app-dir>`，确认
+  `icon`、`pageIcon`、`face.image`、`inputStatus.icon` 与 `messageActions.icon`
+  的声明文件都存在；
+- `manifest.json`、`package.json`、页面资源版本号和 README 中的版本一致；
+- 清单声明的 `pageIcon` 在 UI 根目录可解析，例如 `assets/foo.svg` 对应
+  `ui/assets/foo.svg`；
+- 首个公开版本是 `v0.0.1`，后续加功能升第二位、修问题升第三位。
+
+带本地服务的 App 需要额外带依赖：
+
+```bash
+node toast/HANA/tools/pack-app.mjs --app <app-dir> --out <dist-dir> --keep-node-modules service
+```
+
+打包成功后**必须真装一次**。打包成功只说明压缩没报错，不说明能装能用。
+
+**要上商店时，改用官方打包器。** 市场只认它生成的条目与哈希：
+
+```bash
+node <HANA_SERVER>/scripts/extension-pack.mjs \
+  --kind app --dir <path-to-app> --publisher "<Publisher>" --out <dist-dir>
+```
+
+要点：
+
+- 目录名必须等于 App id，否则打包器拒绝（可先复制到 `<tmp>/<app-id>/`）。
+- **市场版本必须是三段式语义版本**。`0.0.1.5` 这类四段版本本机能装，
+  但市场同步器会报 `entry version ... is not a semantic version`；上架前先改成
+  `0.0.2` 这类三段版本并重新打包。
+- 官方打包器递归收目录里的全部文件，不读 `.gitignore`。先复制运行所需的文件到
+  干净目录，不要把 `.git`、`dist`、`test-output`、测试和旧发布包带进去。
+- 产物是 `<kind>-<id>-<version>.zip` 和同名 `.entry.json`；登记的 `sha256`
+  抄 entry 里的 `archive.sha256`，不要自己算。
+- 打包前确认 App 目录里没有 `skills/`。有就先拆成独立技能包：Windows 下
+  宿主监听该目录，会让 App 升级时报 `EPERM ... rename`。
+- 官方打包器与 `pack-app.mjs` 的 zip 内容可能不同；上商店以官方产物为准，
+  本地安装测试也用同一份。
+
+替换注入脚本后，验收必须**完全退出 Hana 再重开**；只重开卡片中心不会加载新脚本。
+
+装完再跑一次自检，确认补丁也在（界面改造路线才有这一步）：
+
+```bash
+node toast/HANA/tools/verify-inject.mjs --check <app-id>=data-hana-<app-id>-ui
+```
