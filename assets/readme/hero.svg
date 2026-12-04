@@ -1,39 +1,107 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-labelledby="hero-title hero-desc">
-  <title id="hero-title">wf-hana-app 工作流示意</title>
-  <desc id="hero-desc">从一句想法到能装进 Hana 的扩展应用；卡片路线与宿主界面路线分开走</desc>
-  <defs>
-    <clipPath id="frame"><rect width="1200" height="460" rx="28"/></clipPath>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#D8D0C1" opacity="0.42"/></pattern>
-  </defs>
-  <g clip-path="url(#frame)">
-    <rect width="1200" height="460" fill="#F6F2E9"/>
-    <rect width="1200" height="460" fill="url(#dots)"/>
-    <path d="M0 404 C 180 374, 340 430, 540 406 S 900 372, 1200 412 L1200 460 L0 460 Z" fill="#EEE7DA" opacity="0.72"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="wf-hana-app 工作流：九阶段从想法到上架，卡片路线与界面改造路线分岔">
+  <rect width="1200" height="420" fill="#f7f4ee"/>
 
-    <rect x="62" y="56" width="236" height="32" rx="16" fill="#E7ECE5"/>
-    <circle cx="80" cy="72" r="4.5" fill="#2F5D50"/>
-    <text x="94" y="77" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" letter-spacing="1.5" fill="#2F5D50">WORKFLOW · HANA APP</text>
+  <!-- 左侧：标题区 -->
+  <g font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif">
+    <text x="72" y="96" font-size="13" letter-spacing="3.2" fill="#7b766b">WF-HANA-APP</text>
+    <text x="72" y="176" font-size="60" font-weight="600" fill="#292823" letter-spacing="2">Hana 扩展应用开发</text>
+    <text x="72" y="220" font-size="19" fill="#5f5a51">从一句想法，到别人能在商店装上。</text>
 
-    <text x="60" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="62" font-weight="760" letter-spacing="-1.6" fill="#2B2822">wf-hana-app</text>
-    <text x="62" y="209" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="27" font-weight="520" fill="#47423B">从一句想法到能装进 Hana 的扩展应用</text>
-    <text x="62" y="246" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="27" font-weight="520" fill="#47423B">卡片路线与宿主界面路线分开走</text>
-    <text x="62" y="286" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#777064">每轮回沉可复用资产</text>
-    <rect x="62" y="316" width="158" height="44" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="80" cy="338" r="4" fill="#2F5D50"/><text x="92" y="343" font-size="14" font-weight="600" fill="#47423B">真装真用</text><rect x="232" y="316" width="158" height="44" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="250" cy="338" r="4" fill="#2F5D50"/><text x="262" y="343" font-size="14" font-weight="600" fill="#47423B">九阶段</text><rect x="402" y="316" width="158" height="44" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="420" cy="338" r="4" fill="#2F5D50"/><text x="432" y="343" font-size="14" font-weight="600" fill="#47423B">资产回沉</text>
-    <text x="62" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#8A8377">v0.0.1 · 2026-12-04 · 先计划 · 再执行 · 有证据才交付</text>
+    <line x1="72" y1="262" x2="600" y2="262" stroke="#e0d9cb" stroke-width="1"/>
 
-    <rect x="666" y="38" width="490" height="384" rx="20" fill="#F1ECE2" stroke="#DAD2C5"/>
-    <rect x="667" y="39" width="488" height="53" rx="19" fill="#FFFDF8"/>
-    <rect x="667" y="74" width="488" height="18" fill="#FFFDF8"/>
-    <rect x="690" y="50" width="30" height="30" rx="9" fill="#2F5D50"/>
-    <path d="M699 58h12v14h-12z M702 61h6 M702 65h6 M702 69h4" stroke="#FFFDF8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-    <text x="732" y="71" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#2B2822">wf-hana-app</text>
-    <circle cx="1040" cy="65" r="3" fill="#2F5D50"/>
-    <text x="1050" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#777064">v0.0.1</text>
+    <g font-size="15" fill="#292823">
+      <text x="72" y="300" font-weight="600">9</text>
+      <text x="72" y="322" font-size="12.5" fill="#7b766b">个阶段</text>
+      <text x="170" y="300" font-weight="600">2</text>
+      <text x="170" y="322" font-size="12.5" fill="#7b766b">条路线</text>
+      <text x="268" y="300" font-weight="600">3</text>
+      <text x="268" y="322" font-size="12.5" fill="#7b766b">个阶段停点</text>
+      <text x="390" y="300" font-weight="600">0</text>
+      <text x="390" y="322" font-size="12.5" fill="#7b766b">行宿主改动</text>
+    </g>
 
-    <rect x="690" y="104" width="442" height="32" rx="16" fill="#FFFDF8" stroke="#DAD2C5"/>
-    <text x="708" y="125" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#8A8377">当前阶段</text>
-    <text x="778" y="125" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#2F5D50">搭骨架</text>
-    <rect x="690" y="152" width="442" height="44" rx="10" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="714" cy="174" r="12" fill="#E7ECE5"/><text x="714" y="179" font-size="12" font-weight="700" text-anchor="middle" fill="#2F5D50">1</text><text x="738" y="179" font-size="15" font-weight="600" fill="#47423B">想清楚</text><text x="1116" y="179" font-size="12" text-anchor="end" fill="#8A8377">步骤</text><rect x="690" y="202" width="442" height="44" rx="10" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="714" cy="224" r="12" fill="#E7ECE5"/><text x="714" y="229" font-size="12" font-weight="700" text-anchor="middle" fill="#2F5D50">2</text><text x="738" y="229" font-size="15" font-weight="600" fill="#47423B">搭骨架</text><text x="1116" y="229" font-size="12" text-anchor="end" fill="#8A8377">步骤</text><rect x="690" y="252" width="442" height="44" rx="10" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="714" cy="274" r="12" fill="#E7ECE5"/><text x="714" y="279" font-size="12" font-weight="700" text-anchor="middle" fill="#2F5D50">3</text><text x="738" y="279" font-size="15" font-weight="600" fill="#47423B">设计契约</text><text x="1116" y="279" font-size="12" text-anchor="end" fill="#8A8377">步骤</text><rect x="690" y="302" width="442" height="44" rx="10" fill="#FFFDF8" stroke="#DDD5C8"/><circle cx="714" cy="324" r="12" fill="#E7ECE5"/><text x="714" y="329" font-size="12" font-weight="700" text-anchor="middle" fill="#2F5D50">4</text><text x="738" y="329" font-size="15" font-weight="600" fill="#47423B">实现卡片</text><text x="1116" y="329" font-size="12" text-anchor="end" fill="#8A8377">步骤</text><rect x="690" y="352" width="442" height="44" rx="10" fill="#FBF3DD" stroke="#D9A441"/><circle cx="714" cy="374" r="12" fill="#F3E9C8"/><text x="714" y="379" font-size="12" font-weight="700" text-anchor="middle" fill="#8A4D0C">5</text><text x="738" y="379" font-size="15" font-weight="600" fill="#47423B">打包上架</text><text x="1116" y="379" font-size="12" text-anchor="end" fill="#8A8377">交付</text>
-    <text x="690" y="410" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#8A8377">workflow · constrained · file-governed</text>
+    <g font-family="'Cascadia Mono', 'SF Mono', Consolas, monospace" font-size="12" fill="#8a857a">
+      <text x="72" y="372">想法 · 骨架 · 卡片 · 补丁 · 打包 · 上架</text>
+    </g>
+  </g>
+
+  <!-- 右侧：阶段流水线 -->
+  <g transform="translate(660 48)" font-family="'Segoe UI','Microsoft YaHei UI',sans-serif">
+    <rect x="0" y="0" width="470" height="324" rx="14" fill="#fffdf9" stroke="#e5dfd3"/>
+
+    <circle cx="28" cy="32" r="5" fill="#3d7a5e"/>
+    <text x="44" y="37" font-size="14.5" font-weight="600" fill="#292823">开发流水线</text>
+    <text x="442" y="37" text-anchor="end" font-size="11.5" fill="#7b766b">9 阶段</text>
+    <line x1="0" y1="54" x2="470" y2="54" stroke="#efe9dd"/>
+
+    <!-- 上排：1-4 -->
+    <g font-size="11.5">
+      <g transform="translate(28 78)">
+        <rect x="0" y="0" width="98" height="46" rx="8" fill="#f1f5f1" stroke="#d9e6db"/>
+        <text x="10" y="19" font-size="10" fill="#7b766b">01</text>
+        <text x="10" y="35" font-weight="600" fill="#292823">想清楚</text>
+      </g>
+      <g transform="translate(136 78)">
+        <rect x="0" y="0" width="98" height="46" rx="8" fill="#f1f5f1" stroke="#d9e6db"/>
+        <text x="10" y="19" font-size="10" fill="#7b766b">02</text>
+        <text x="10" y="35" font-weight="600" fill="#292823">搭骨架</text>
+      </g>
+      <g transform="translate(244 78)">
+        <rect x="0" y="0" width="98" height="46" rx="8" fill="#f1f5f1" stroke="#d9e6db"/>
+        <text x="10" y="19" font-size="10" fill="#7b766b">03</text>
+        <text x="10" y="35" font-weight="600" fill="#292823">定设计</text>
+      </g>
+      <g transform="translate(352 78)">
+        <rect x="0" y="0" width="90" height="46" rx="8" fill="#f1f5f1" stroke="#d9e6db"/>
+        <text x="10" y="19" font-size="10" fill="#7b766b">04</text>
+        <text x="10" y="35" font-weight="600" fill="#292823">写业务</text>
+      </g>
+    </g>
+
+    <!-- 分岔：一条横线把上排与两条路线连起来 -->
+    <g transform="translate(28 140)">
+      <path d="M49 0 V18 M142 0 V18" stroke="#d8d2c6" stroke-width="1.2" fill="none"/>
+      <path d="M49 18 H142" stroke="#d8d2c6" stroke-width="1.2" fill="none"/>
+      <path d="M95 18 V26" stroke="#d8d2c6" stroke-width="1.2" fill="none"/>
+      <text x="0" y="44" font-size="10.5" fill="#a9a39a">按「离开对话界面还能不能用」判断</text>
+    </g>
+
+    <!-- 卡片路线 -->
+    <g transform="translate(28 172)">
+      <rect x="0" y="0" width="200" height="66" rx="9" fill="#fbfaf7" stroke="#e8e2d6"/>
+      <text x="12" y="20" font-size="10.5" fill="#7b766b">卡片路线</text>
+      <text x="12" y="38" font-size="12" font-weight="600" fill="#292823">05 打包 → 06 发版</text>
+      <text x="12" y="55" font-size="10.5" fill="#a9a39a">最后 09 回沉复用资产</text>
+    </g>
+
+    <!-- 界面改造路线 -->
+    <g transform="translate(242 172)">
+      <rect x="0" y="0" width="200" height="66" rx="9" fill="#f4f7f4" stroke="#cfe0d2"/>
+      <text x="12" y="20" font-size="10.5" fill="#3d7a5e">界面改造路线</text>
+      <text x="12" y="38" font-size="12" font-weight="600" fill="#292823">05 打补丁 → 06 打包 → 07 上架</text>
+      <text x="12" y="55" font-size="10.5" fill="#a9a39a">最后 09 回沉复用资产</text>
+    </g>
+
+    <!-- 底部：复用组件 -->
+    <line x1="0" y1="252" x2="470" y2="252" stroke="#efe9dd"/>
+    <g font-size="11.5" fill="#5f5a51">
+      <text x="28" y="276" font-size="10.5" letter-spacing="1.2" fill="#a9a39a">复用组件</text>
+      <g transform="translate(28 292)">
+        <circle cx="4" cy="0" r="3.5" fill="#3d7a5e"/>
+        <text x="14" y="4">智能补丁</text>
+      </g>
+      <g transform="translate(130 292)">
+        <circle cx="4" cy="0" r="3.5" fill="#3d7a5e"/>
+        <text x="14" y="4">卡片样式</text>
+      </g>
+      <g transform="translate(232 292)">
+        <circle cx="4" cy="0" r="3.5" fill="#3d7a5e"/>
+        <text x="14" y="4">注入自检</text>
+      </g>
+      <g transform="translate(334 292)">
+        <circle cx="4" cy="0" r="3.5" fill="#3d7a5e"/>
+        <text x="14" y="4">通用打包</text>
+      </g>
+    </g>
   </g>
 </svg>
