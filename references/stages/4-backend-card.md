@@ -34,6 +34,8 @@ const kit = createCardKit({
    不要带 `/api/apps/...` 前缀。
 2. 后端返回业务失败时用 `{ ok: false, error }`，不要用 HTTP 200 假装成功。
 3. 卡片上任何异步按钮都要有忙碌态和失败提示，否则用户会连点。
+4. 浮层或下拉菜单用页面级 `scroll` 关闭时，监听里先排除 `menu.contains(event.target)`，
+   并给菜单加 `overscroll-behavior: contain`；否则用户滚菜单会被当成外部滚动，菜单立刻关闭。
 
 密钥存在 App 自己的数据目录，不进前端、不进日志、不进仓库。
 

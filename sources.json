@@ -300,9 +300,19 @@
       "date": "2026-12-06",
       "version": "0.0.8",
       "reason": "内置 hana-toolkit 到 vendor/hana-toolkit；工作流改为自包含，外部路径全部换成内置路径"
+    },
+    {
+      "date": "2026-12-06",
+      "version": "0.0.9",
+      "reason": "0.0.9：补充运行页缓存验证、Git HEAD 干净副本打包、浮层滚动关闭与 manifest 资源跟踪规则"
+    },
+    {
+      "date": "2026-12-06",
+      "version": "0.0.9",
+      "reason": "审阅盖章：0.0.9 审阅：运行页缓存、Git HEAD 干净副本打包、浮层滚动关闭与 manifest 资源跟踪"
     }
   ],
   "schema": 2,
-  "maker": "0.0.1",
+  "maker": "0.0.3",
   "reviewed": "2026-12-06"
 }

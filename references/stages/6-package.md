@@ -4,8 +4,8 @@
 
 **交出**：一个可安装的 zip，加一份验证记录（装在哪、什么版本、验证了哪几件事）。
 
-**判据**：zip 干净；装进 Hana 能加载、能打开卡片；版本号和 `manifest.json` 一致；
-记录写了具体验证项，不是只写「已验证」。
+**判据**：zip 干净；装进 Hana 能加载、能打开卡片；运行页确认加载的是新版本；
+版本号和 `manifest.json` 一致；记录写了具体验证项，不是只写「已验证」。
 
 **停点**：请用户实际点一遍核心功能，确认后再发版。
 
@@ -22,10 +22,12 @@ node <技能目录>/vendor/hana-toolkit/tools/pack-app.mjs --app <app-dir> --out
 
 - 先跑 `node <技能目录>/vendor/hana-toolkit/tools/check-app-icons.mjs --app <app-dir>`，确认
   `icon`、`pageIcon`、`face.image`、`inputStatus.icon` 与 `messageActions.icon`
-  的声明文件都存在；
+  的声明文件都存在，并且已经被 Git 跟踪；
 - `manifest.json`、`package.json`、页面资源版本号和 README 中的版本一致；
 - 清单声明的 `pageIcon` 在 UI 根目录可解析，例如 `assets/foo.svg` 对应
   `ui/assets/foo.svg`；
+- 发布包从 `git archive HEAD` 或干净 worktree 打；不要依赖本地未跟踪文件，
+  它们不会进 Release，也会让干净副本打包失败；
 - 首个公开版本是 `v0.0.1`，后续加功能升第二位、修问题升第三位。
 
 带本地服务的 App 需要额外带依赖：
@@ -60,7 +62,8 @@ node <HANA_SERVER>/scripts/extension-pack.mjs \
 - 官方打包器与 `pack-app.mjs` 的 zip 内容可能不同；上商店以官方产物为准，
   本地安装测试也用同一份。
 
-替换注入脚本后，验收必须**完全退出 Hana 再重开**；只重开卡片中心不会加载新脚本。
+替换 App 资源或注入脚本后，验收必须**完全退出 Hana 再重开**；只重开卡片中心、
+普通刷新页面都可能继续用旧缓存。先看服务端资源或运行页版本，再让用户确认。
 
 装完再跑一次自检，确认补丁也在（界面改造路线才有这一步）：
 
