@@ -3,7 +3,7 @@ name: wf-hana-app
 description: "开发 Hana 扩展应用时先走这条：从想清楚做什么、搭骨架、写卡片与后端，到改宿主界面、打包、发版、上商店。触发场景：做个 Hana 扩展、给 Hana 加个卡片/小喇叭/麦克风按钮、把本地脚本做成 Hana App、Hana 插件打包上架。不用于只改已有 App 的一行文案或一个样式。"
 license: MIT
 metadata:
-  version: "0.0.1"
+  version: "0.0.2"
 ---
 
 # Hana 扩展应用开发
@@ -66,7 +66,7 @@ metadata:
 
 | 阶段 | 做什么 | 用哪个技能 | 产出 |
 | --- | --- | --- | --- |
-| 5 | 改宿主界面（仅界面改造路线） | 智能补丁组件 | 对话界面里的按钮/开关 |
+| 5 | 改宿主界面（仅界面改造路线） | 智能补丁：`patch/index.mjs` + `patch/smart-patch.js` | 对话界面里的按钮/开关 |
 | 6 | 打包并验证能装能用 | 打包与自检工具 | 可安装 zip + 验证记录（商店包另带 `.entry.json`） |
 | 7 | 上传仓库并发版 | `wf-github-ops` | GitHub 仓库 + Release |
 | 8 | 上商店（可选） | `docs/MARKET.md` | `hana-marketplace` 登记 PR |
@@ -97,6 +97,11 @@ metadata:
 3. **没真装过就不算做完。** 打包成功、测试通过都不等于用户那边能用。
 4. **技能不塞进 App 包。** Windows 下宿主会监听 App 自带的 `skills/`，升级时目录改名报 `EPERM`；技能单独成包，App 才能正常覆盖更新。
 
+补丁碰到宿主输入框按钮时，再读 `toast/HANA/docs/SMART-PATCH.md`：先分 `voice / send / stop` 角色，
+只隐藏 `voice`；一个可见性只留一个设置项；补丁要能通过 `status()` 报出双话筒和失效。
+同一状态内的计时/实时字数不要交给 `ensure()` 重绘；宿主流式模型列表按 `protocolId` 判定，
+要进列表就用 `openai-realtime-transcription` 或 `volcengine-sauc-streaming` 并实现对应 WebSocket。
+
 ## 依赖与环境
 
 见 [environment.md](references/environment.md)。核心依赖是 Node 20+ 和本机的 Hana 安装目录。
@@ -122,7 +127,10 @@ metadata:
 
 | 需要什么 | 用什么 |
 | --- | --- |
-| 往 Hana 界面插按钮 | `patch/` |
+| 往 Hana 界面插按钮（注入） | `patch/index.mjs` + `patch/inject-script.mjs` |
+| 输入框旁挂按钮、隐藏原生话筒、模式切换 | `patch/smart-patch.js` + `docs/SMART-PATCH.md` |
+| 运行时与业务脚本合成单文件 | `patch/bundle-script.mjs` |
+| 注入版本按内容自动更新 | `patch/version.mjs` |
 | 检查补丁还在不在 | `tools/verify-inject.mjs` |
 | 看 Hana 现在的界面结构 | `tools/probe-renderer.mjs` |
 | 检查应用图标、A/B 页面图标、封面和输入栏图标 | `tools/check-app-icons.mjs` + `docs/ICON-SLOTS.md` |
