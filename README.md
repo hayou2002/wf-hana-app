@@ -1,6 +1,6 @@
 # wf-hana-app
 
-> 当前版本：`0.0.1`（2026-12-04）
+> 当前版本：`0.0.8`（2026-12-06）
 
 ![wf-hana-app 工作流：九阶段从想法到上架，卡片路线与界面改造路线分岔](assets/readme/hero.svg)
 
@@ -18,6 +18,12 @@
 
 一句话：功能离开对话界面也能用，走卡片路线；必须嵌进聊天界面才走界面改造路线。
 
+## 入口与界面
+
+默认搭配：卡片中心放入口卡片，详细操作走 E 区功能面板（`functionPanel`）。
+不要再往 `contributes.settings` 加同功能设置页。纯自动工具可以没有入口，
+只读展示用卡片本身，必须嵌进聊天才走界面改造。方案阶段就和功能一起推荐。
+
 ## SDK 能力表
 
 开发时先查 [`references/sdk-capability-table.md`](references/sdk-capability-table.md)：
@@ -28,18 +34,18 @@
 技能不放进 App 包。Windows 下宿主会监听 App 自带的 `skills/`，升级时目录改名报
 `EPERM`，停用也不会释放；技能单独发 `.skill` 包，App 里只做首次使用提示。
 细节见 [`references/habits.md`](references/habits.md) 与
-`toast/HANA/docs/APP-UPDATE-SAFETY.md`。
+`vendor/hana-toolkit/docs/APP-UPDATE-SAFETY.md`。
 
 ## 上商店
 
 市场是审核制：Release 同时上传官方打包器生成的 `.entry.json` 与同名 zip，
 再向 `liliMozi/hana-marketplace` 提交登记 PR。字段与常见失败见
-[`references/playbook.md`](references/playbook.md) 阶段 8。
+[`vendor/hana-toolkit/docs/MARKET.md`](vendor/hana-toolkit/docs/MARKET.md)。
 
 ## 开发之后
 
 每轮结束走阶段 9：按
-[`toast/HANA/docs/HARVEST.md`](https://github.com/hayou2002/hana-toolkit/blob/main/docs/HARVEST.md)
+[`vendor/hana-toolkit/docs/HARVEST.md`](vendor/hana-toolkit/docs/HARVEST.md)
 盘点这一轮的可复用项，泛化后放进工具箱，并反哺本工作流。
 市场版本只收三段式语义版本；四段版本本机能装，但会被同步器拒绝。
 提交分支每次都从市场最新 `upstream/main` 重放两条登记记录，不基于旧 fork 的
@@ -57,10 +63,12 @@
 8. 上商店（可选）
 9. 回沉复用资产（每轮必做）
 
+移植或复刻外部项目时，在阶段 4 后加走 4a：先映射宿主等价能力，再内置上游版本检测与升级。
+
 每阶段用哪个技能、产出什么、在哪里停，见
 [SKILL.md 的阶段表](SKILL.md#阶段)。
 
-每个阶段的接手、交出、判据和停点写在
+每阶段的一句话判据与细节跳转写在
 [`references/playbook.md`](references/playbook.md)，停点与红线以
 [`SKILL.md`](SKILL.md) 和 [`references/habits.md`](references/habits.md) 为准。
 
@@ -71,9 +79,14 @@
 
 ## 共用组件
 
-重复造轮子之前先看 [hana-toolkit](https://github.com/hayou2002/hana-toolkit)，
+重复造轮子之前先看内置的 [`vendor/hana-toolkit`](vendor/hana-toolkit/README.md)，
 里面有卡片样式、前端工具、预览画廊、干净叠卡、卡片中心种子、只读子进程协议、智能补丁、注入自检和打包预检。对应关系见
 [SKILL.md 的「共用组件」](SKILL.md#共用组件) 一节。
+
+移植或复刻外部项目时，阶段 4a 要求同时交付宿主能力映射、上游基线、检查/更新路由和自动重放；
+例如 `run_code` / `tools.*` 先找 Hana `codemode`。上游专属内省换成宿主等价段；面板区分
+“本地基线”和“已同步上游”，网络失败时能从基线离线重建覆盖层。内容自动、机制人工、App 代码单独发版。边界与验收见
+[`vendor/hana-toolkit/docs/UPSTREAM-SYNC.md`](vendor/hana-toolkit/docs/UPSTREAM-SYNC.md)。
 
 ## 安装
 
@@ -94,4 +107,4 @@ npx skills add hayou2002/wf-hana-app
 - [wf-design](https://github.com/hayou2002/wf-design)：网页、界面、交互与视觉设计
 - [wf-maker](https://github.com/hayou2002/wf-maker)：创建工作流 Skill
 - [wf-dsh-to-hana](https://github.com/hayou2002/wf-dsh-to-hana)：把 DSH 插件移植成 Hana 扩展应用
-- [hana-toolkit](https://github.com/hayou2002/hana-toolkit)：Hana 扩展共用组件库
+- 内置 `vendor/hana-toolkit`：Hana 扩展共用组件库（上游 <https://github.com/hayou2002/hana-toolkit>）

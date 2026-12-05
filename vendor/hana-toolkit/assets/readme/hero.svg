@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="HANA 应用工具箱：补丁、卡片样式、打包与自检">
+  <title>HANA 应用工具箱：补丁、卡片样式、打包与自检</title>
+  <rect width="1200" height="420" fill="#f7f4ee"/>
+
+  <!-- 左侧：标题区 -->
+  <g font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif">
+    <text x="72" y="96" font-size="13" letter-spacing="3.2" fill="#7b766b">HANA TOOLKIT</text>
+    <text x="72" y="176" font-size="64" font-weight="600" fill="#292823" letter-spacing="2">HANA 应用工具箱</text>
+    <text x="72" y="220" font-size="20" fill="#5f5a51">补丁、卡片样式、打包自检，做一次用到底。</text>
+
+    <line x1="72" y1="262" x2="620" y2="262" stroke="#e0d9cb" stroke-width="1"/>
+
+    <g font-size="15" fill="#292823">
+      <text x="72" y="300" font-size="15" font-weight="600">只插入</text>
+      <text x="72" y="322" font-size="12.5" fill="#7b766b">不改宿主文件</text>
+      <text x="230" y="300" font-size="15" font-weight="600">按锚点</text>
+      <text x="230" y="322" font-size="12.5" fill="#7b766b">不认文件名</text>
+      <text x="360" y="300" font-size="15" font-weight="600">一套</text>
+      <text x="360" y="322" font-size="12.5" fill="#7b766b">复用组件</text>
+    </g>
+
+    <g font-family="'Cascadia Mono', 'SF Mono', Consolas, monospace" font-size="12" fill="#8a857a">
+      <text x="72" y="372">patch · ui · tools</text>
+      <text x="240" y="372" fill="#a9a39a">插一行脚本，界面自己长出来</text>
+    </g>
+  </g>
+
+  <!-- 右侧：注入示意 -->
+  <g transform="translate(648 56)">
+    <rect x="0" y="0" width="480" height="308" rx="14" fill="#fffdf9" stroke="#e5dfd3"/>
+
+    <!-- 卡片头部 -->
+    <circle cx="30" cy="34" r="5" fill="#3d7a5e"/>
+    <text x="46" y="39" font-family="'Segoe UI','Microsoft YaHei UI',sans-serif" font-size="15" font-weight="600" fill="#292823">智能补丁</text>
+    <text x="446" y="39" text-anchor="end" font-family="'Segoe UI','Microsoft YaHei UI',sans-serif" font-size="11.5" fill="#3d7a5e">已注入</text>
+    <line x1="0" y1="58" x2="480" y2="58" stroke="#efe9dd"/>
+
+    <!-- 代码块 -->
+    <rect x="28" y="78" width="424" height="104" rx="10" fill="#f4f1ea" stroke="#e8e2d6"/>
+    <g font-family="'Cascadia Mono','SF Mono',Consolas,monospace" font-size="12.5" fill="#5f5a51">
+      <text x="44" y="104" fill="#9a9488">&lt;script</text>
+      <text x="44" y="126" fill="#3d7a5e">  src="./my-app-ui.js?v=3"</text>
+      <text x="44" y="148" fill="#3d7a5e">  data-hana-my-app-ui&gt;</text>
+      <text x="44" y="170" fill="#9a9488">&lt;/script&gt;</text>
+    </g>
+
+    <!-- 锚点清单 -->
+    <g font-family="'Segoe UI','Microsoft YaHei UI',sans-serif" font-size="12.5" fill="#5f5a51">
+      <text x="28" y="214" font-size="11.5" letter-spacing="1.6" fill="#a9a39a">挂载锚点</text>
+
+      <g transform="translate(28 232)">
+        <circle cx="5" cy="0" r="4.5" fill="#3d7a5e"/>
+        <text x="18" y="4.5">顶栏右侧动作岛</text>
+      </g>
+      <g transform="translate(28 258)">
+        <circle cx="5" cy="0" r="4.5" fill="#3d7a5e"/>
+        <text x="18" y="4.5">消息操作行</text>
+      </g>
+      <g transform="translate(28 284)">
+        <circle cx="5" cy="0" r="4.5" fill="#c9c2b4"/>
+        <text x="18" y="4.5" fill="#a9a39a">输入区（按需）</text>
+      </g>
+
+      <g font-family="'Cascadia Mono','SF Mono',Consolas,monospace" font-size="11.5" fill="#8a857a">
+        <text x="452" y="214" text-anchor="end">按锚点定位</text>
+        <text x="452" y="236" text-anchor="end">不认文件名</text>
+      </g>
+    </g>
+  </g>
+</svg>

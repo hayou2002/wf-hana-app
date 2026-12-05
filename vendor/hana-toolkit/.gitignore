@@ -1,0 +1,10 @@
+node_modules/
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# 本机临时探测输出
+_probe/
+*.local.json

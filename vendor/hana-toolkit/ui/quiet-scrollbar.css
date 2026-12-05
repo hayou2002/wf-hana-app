@@ -1,0 +1,38 @@
+/**
+ * 细滚动条：4px，静止透明，滚动时出现，停止后由 quiet-scrollbar.js 移除类名。
+ * 颜色跟随 Hana 的 --vi-text；没有主题变量时退回 currentColor。
+ */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: transparent;
+}
+
+.is-scrolling,
+.is-scrolling * {
+  scrollbar-color: color-mix(in srgb, var(--vi-text, currentColor) 18%, transparent) transparent;
+}
+
+.is-scrolling::-webkit-scrollbar-thumb,
+.is-scrolling *::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--vi-text, currentColor) 18%, transparent);
+}
+
+.is-scrolling::-webkit-scrollbar-thumb:hover,
+.is-scrolling *::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--vi-text, currentColor) 30%, transparent);
+}

@@ -1,0 +1,101 @@
+/**
+ * 通用缩略预览画布。
+ *
+ * 页面提供 page width 与 fix frame height，卡片壳根据宽度算缩放：
+ *   --hana-preview-scale = 实际卡片宽度 / 页面宽度
+ */
+
+.hana-preview-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(210px, 16vw, 280px), 1fr));
+  gap: 14px;
+}
+
+.hana-preview-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--vi-border, #e5dfd3);
+  border-radius: 14px;
+  background: var(--vi-surface, #fffdf9);
+}
+
+.hana-preview-box {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--vi-border, #e5dfd3);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--vi-text, #292823) 3%, transparent), transparent),
+    var(--vi-surface, #fffdf9);
+}
+
+.hana-preview-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hana-preview-frame {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: block;
+  width: var(--hana-preview-page-width, 760px);
+  height: var(--hana-preview-frame-height, 800px);
+  border: 0;
+  transform: translateX(-50%) scale(var(--hana-preview-scale, 0.2));
+  transform-origin: top center;
+  pointer-events: none;
+}
+
+.hana-preview-box.is-center-y .hana-preview-frame {
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--hana-preview-scale, 0.2));
+  transform-origin: center center;
+}
+
+.hana-preview-fallback {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: var(--vi-muted, #7b766b);
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.hana-preview-meta {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+}
+
+.hana-preview-title {
+  overflow: hidden;
+  color: var(--vi-text, #292823);
+  font-size: 13.5px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hana-preview-caption {
+  color: var(--vi-muted, #7b766b);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+@media (max-width: 520px) {
+  .hana-preview-gallery {
+    gap: 10px;
+  }
+}

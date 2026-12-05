@@ -1,0 +1,14 @@
+{
+  "name": "hana-toolkit",
+  "version": "0.0.11",
+  "private": true,
+  "type": "module",
+  "description": "Hana v2 扩展共用工具箱：智能补丁、管理卡片样式、上游跟随、注入自检与打包工具",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test lib/*.test.mjs patch/test/*.test.mjs ui/*.test.mjs tools/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

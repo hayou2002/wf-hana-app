@@ -4,7 +4,7 @@
   "route": "Hana 扩展应用开发、卡片界面、给 Hana 加按钮、打包上架",
   "status": "active",
   "created": "2026-11-29",
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "sources": [
     {
       "name": "hana-app-creator",
@@ -48,6 +48,94 @@
       }
     },
     {
+      "name": "hana-toolkit",
+      "mode": "bundle",
+      "source": {
+        "kind": "bundle",
+        "label": "????",
+        "upstream": "hayou2002/hana-toolkit",
+        "commit": "0654d7daca1b887ed350885357c90a71b8d228ec"
+      },
+      "recorded": "2026-12-06",
+      "uses": "阶段 4/5/6/9：卡片、补丁、打包、回沉与上游跟随",
+      "digest": "sha256:f7e17fd11aa576e67fd4a46e86462fbfe8ad42d5df3540fe9c89e99b4f5fef55",
+      "files": {
+        "assets/readme/hero.svg": "sha256:239f10cba2e25c11975229d3703c5dd2c4e398c71f7292d45c2ee3f0d2894064",
+        "docs/APP-UPDATE-SAFETY.md": "sha256:32167c513486c29ebf87efe372a5d2a3a048d2c956d479c49c0f86cbd16d0c99",
+        "docs/assets/layout-model.svg": "sha256:627403d127049614b56c6421c4b3ab547ab754ea212bce81fcd3ab66c1d4a341",
+        "docs/DEV-NOTES.md": "sha256:6c60ac89c25f8ac0ec239a01d053151f9d832bf71fbaf15aae765a3444f573b5",
+        "docs/HARVEST.md": "sha256:d18a89ba46bfd61ab41880ec5dca723c77bb6162ee2a13d1099ec821b6412002",
+        "docs/ICON-SLOTS.md": "sha256:e5cccd7f57a775e8eb75f1f153d88b67102e374334addf656f3a5d34c4a41782",
+        "docs/LAYOUT-MODEL.md": "sha256:6f04dff3f1077bf99c4ca48c3386c61610d5b12bda048c37ece02902f124ee50",
+        "docs/MARKET.md": "sha256:607340f5920eb92c856db58af9d5d9743d51f2dd2161574caff4f843663c3e78",
+        "docs/REUSABLE-PARTS.md": "sha256:2537555e567df0648349e5d56ea3f50118e524bf0aaa02d58c9abd9770a3a423",
+        "docs/RUNTIME-NOTES.md": "sha256:e63ce12da0da0b2411df86dd72246a43d4250eec4e0b4c93893eb66da8db537d",
+        "docs/SMART-PATCH.md": "sha256:78278c3ee0f990374f33b5bf8b0b8635f094734163cf4f362ffd3ef3c56f03bb",
+        "docs/STREAMING-ASR.md": "sha256:2db1ff8c2e357008622b6f3a45a59917fea35917bb6a632e30236bc05e21aa0a",
+        "docs/STREAMING-TTS.md": "sha256:2954c9171f15875342485654b273cd1ab5bcd48686ae5ddaa35343a4da78b267",
+        "docs/UI-NOTES.md": "sha256:5c6a4653802330751297c2a4a1283a46b063cce1a8ae064927eee1f6d49d81b9",
+        "docs/UPSTREAM-SYNC.md": "sha256:9b654d7cf971218888df838425830e3efdf3f6939d3e51eb8e33987b15ff1b7d",
+        "lib/card-center-seed.mjs": "sha256:f4c14a8d987ac7f4588ae5c7569886aae858a2e4a19ce06947bbae11cb75fd75",
+        "lib/card-center-seed.test.mjs": "sha256:5fed3c80e07facc4ea802aa1944cb5df2176517ddc9c5afce23878d39cfa9f58",
+        "lib/json-worker-client.mjs": "sha256:326469b13956df93204e44220ba93fe33da975750992ea5c4fa18f95afeba02b",
+        "lib/json-worker-host.mjs": "sha256:8626752c12144a1cb1cede5cd8360f8dfc9e3fa03a004da7793bb07e81c7bff6",
+        "lib/json-worker.test.mjs": "sha256:153062407a6f7a11b888c5b816954f5a5b43ea51c7adbd56c2c6e4c23166c6de",
+        "lib/merge-by-id.mjs": "sha256:ac3b3f76aed84060719b3cc00118f913fbca12ed62f6d50b9810935c9aac0db7",
+        "lib/merge-by-id.test.mjs": "sha256:0a23525bd8f790ba0938073372cf6281b23779060eddef75a869e106beaa40c3",
+        "lib/state-cache.mjs": "sha256:d7ac3202a3a37b7497e474b3443dc70faad979ccd6fa0c756129cd59da2c1b5b",
+        "lib/state-cache.test.mjs": "sha256:782cf1c09e30ffce40b39cc9875971d34f98376d8e9681a9c23d0f1959cf4da0",
+        "lib/upstream-sync.mjs": "sha256:831323e31d146a8d1c366f65bf4f952029d783ffdcfe9f0897329cf47e044013",
+        "lib/upstream-sync.test.mjs": "sha256:5e987fca82a09136ffb3a1559c59a845089cab20afa0a4fa4de7f87226eee53c",
+        "package.json": "sha256:af4fd614d1665b3126f50e3b981ff9950e018105f5adb8aebe772687e8de3e6a",
+        "patch/args.mjs": "sha256:72becba80f9d30861e0e0c8a232a73bb7aeb46f853e67f81aad294db809ae156",
+        "patch/bundle-script.mjs": "sha256:519fd81ff5942ea09ea5c8d58f6b08ea0c1f86866704fbee83d560cc23fcd33d",
+        "patch/index.mjs": "sha256:71bac6e618e5a4be5d926551c1e6beba3a26e8f0c7dde538e2ff0af496a77267",
+        "patch/inject-script.mjs": "sha256:cbae624e83623a9637c7b07729bbd9df20f423e491e9284fcd48bf1ddafff2c9",
+        "patch/README.md": "sha256:b753c68d2b55c080855102fa32fd02eb74ea7b0dfd50816fff7eadf2d7a25233",
+        "patch/smart-patch.js": "sha256:8f9a2aec140f493c0f2f3491f1574cd3da27e73b6cb733cd255e0ec6a675c3b1",
+        "patch/test/args.test.mjs": "sha256:37820d53278ca7df46367e6ea0b1bd9ad473c53f2bea3ee0e994a0d93d0b956a",
+        "patch/test/fake-dom.mjs": "sha256:1d0dbaa418d3acc30c63283fc19b5a4092516473a5fff3f34238a5cb4a9a09d4",
+        "patch/test/hana-patch.test.mjs": "sha256:f65a2f3331121344fc78bc53eaf7026287f813388c9aaa3a0fcd4204de37dbb9",
+        "patch/test/smart-patch.test.mjs": "sha256:06673342db944d6d1621746f0281b6830bfa1223b4d2dbe24fe676b340f9515a",
+        "patch/test/sync.test.mjs": "sha256:b86a4a95714f24480bc1d0d2af3792a384eebedecb9e10ac8f9f44df16a69ba6",
+        "patch/test/version-bundle.test.mjs": "sha256:c451cd3f7007355e17bfae412e027aed4ab6c3ae0b90353fd58fafe6528033c0",
+        "patch/version.mjs": "sha256:a47e2152ebeefedf9475c807225b450ddc5820b68f6cf72e168014aa6947d50a",
+        "tools/check-app-icons.mjs": "sha256:99ec902c619dc3bac076450aa59b9f5f7d51f359e6475da7b59b7ee305aa306c",
+        "tools/check-app-icons.test.mjs": "sha256:b57238d372f2295281bd8ee7ce59d8e93693b657843db0d7fc44171913a41bc2",
+        "tools/pack-app.mjs": "sha256:b287299dac24735d39cd3939b06020f6446e1034fe6c70095a8b25908bbefe69",
+        "tools/pack-app.test.mjs": "sha256:b5300628f54ddad3466ecd04ab46e454dd19e7e6b31ed0df3df9e22fa82ce58e",
+        "tools/probe-renderer.mjs": "sha256:457d4ede7b2903136dba27b651f908f106a180c10a9f78d6f49ddb03f7a3d614",
+        "tools/verify-inject.mjs": "sha256:7fc76a391c9c98694546b1e74beaa640c017a0058e22f81a6ef88cbac75a83d9",
+        "ui/clean-stack.css": "sha256:058178bec6abdd7a9b0c38d39e240f0b78e3151f7f7354cadd80a0a09cc79aad",
+        "ui/clean-stack.js": "sha256:dd26e8dc8a6af866d355831ce6ac6a1e77cc19579cf8a4f03b25461c935437db",
+        "ui/clean-stack.test.mjs": "sha256:40e25d4133aaa14fbd74eb78552d9538a080136f77fe7aace123020723309e2f",
+        "ui/DESIGN.md": "sha256:8e5ad44daa4c1a05fc80155fa6c55d20c25d9e9148e8c2f17288ce88c469022f",
+        "ui/detail-layout/detail-layout.css": "sha256:b2cef5413d0bb96190a13c6ac532bade4143cdc40b88b8d19a3dce692514ce30",
+        "ui/detail-layout/detail-layout.js": "sha256:056c3d0d5d85d6bb114ee9c44b8915de5550f663c0795c8ae3333fbbb38106ff",
+        "ui/detail-layout/example.html": "sha256:adf1df98f4beb85052ac6a9c0ef315e512f706718d979c3415d0d700da444607",
+        "ui/detail-layout/README.md": "sha256:fbd5084dd497b367bc77e1ad8ff5ba86de1b9ae2e261f401d057ab13742082ed",
+        "ui/hana-card.css": "sha256:82d7287e0b5454992fc66dd80ef1bbbb3188632ba7cf3ae539974c557a5fb877",
+        "ui/hana-card.js": "sha256:14a112dc4ddbc9ec99cf25c416688072fa1a860d6586bd77470e93d669eda85c",
+        "ui/hana-card.test.mjs": "sha256:4560dc1f7ffe057bd9d13f9a9160b280c33db45e53095946ca8798ebdd14b67b",
+        "ui/keyed-list.js": "sha256:ea7ef61b47c1980271505a8ed1949f071d2b099c979da128c85b729f5eec824f",
+        "ui/keyed-list.test.mjs": "sha256:75f990c19b4d6cae41f24a2a260c3636da27456ca605efc17c8a4d825a87bd4d",
+        "ui/preview-gallery.css": "sha256:b1cfc323eb400a3f2c8d67e08c1800b5706607d848962747e24bcbfb61b94d7b",
+        "ui/quiet-scrollbar.css": "sha256:b209ae7d14d9a579a2bacbd840abfd1f9536e6fe2a2c5a5c9a420223d1067b5b",
+        "ui/quiet-scrollbar.js": "sha256:f35fb45c8d23906d2940332e3c64cfd14089e27acb3e89f944d9a58b9eb3050a",
+        "ui/quiet-scrollbar.test.mjs": "sha256:88cae8552d81f9f08ffb95f34490c5b4548f878a415a2ec07d0d69f49c32aea7"
+      },
+      "snapshot": true,
+      "bundle": {
+        "dir": "vendor/hana-toolkit",
+        "entry": "README.md",
+        "digest": "sha256:c54805b24eb4fd69e26815273d570ecb39e3983e53ef166066c33b2a72e434ce",
+        "file_count": 64,
+        "excluded": [],
+        "renames": {},
+        "rewrites": 1
+      }
+    },
+    {
       "name": "wf-design",
       "mode": "reference",
       "source": {
@@ -76,23 +164,25 @@
         "root": "library",
         "rel": "wf-github-ops"
       },
-      "recorded": "2026-12-04",
-      "uses": "阶段 7：上传仓库、发 Release、维护远端",
-      "digest": "sha256:9c50c0a6ef5f2278640ea211d9899d01d899e453e6104f4ea4b8d8db6683a40d",
+      "recorded": "2026-12-06",
+      "uses": "",
+      "digest": "sha256:194ff93a0e85d72162e10d173286c67fca1732b68f27b4e63e18f3cdd80abc0f",
       "files": {
-        "assets/readme/hero.svg": "sha256:c4017ab8a3169c75efe78a09103921272cb41899e1e2e5fd486dea36c33d8c1f",
-        "references/constraints.md": "sha256:00b0525400a3703d3718c9ebafe2771aaed5373e4fb5c13269c2713594bd7d60",
+        "assets/readme/hero.svg": "sha256:f1704d67b27ef2d4a212261cd1f5534533ecda10457bbba4d0120f3da2d39eff",
+        "references/constraints.md": "sha256:5a35118c7eaf09361df8fc7727cc39856fb787c1af796d028dd383535831cc77",
         "references/environment.md": "sha256:9cef8a2c2281e2af0f102413316b9d56af141891da67ab73aebea7166fe8cdf4",
-        "references/habits.md": "sha256:bf59f1388c3cdda1f941e5d401fc1097ee304f8198cc453144bf49d02bad2560",
-        "references/playbook.md": "sha256:3c2434d1f6f62264da6057a826a96d3ba445d988d55af5893bfff874833970aa",
+        "references/habits.md": "sha256:4a09690e0340d3e07f3d988cea55b0953ea4e052591535eef1722ca87bbbfd96",
+        "references/hero.md": "sha256:e0eaf72887661838ed77b6ecce762e36eb2a7ba7fc03a4876cc6fb31e61da8d9",
+        "references/playbook.md": "sha256:d0d9bc68c37261c43fd513d129196078e2fb0caafc2e486fb7cc4bc79310e713",
+        "scripts/check_hero_svg.py": "sha256:e095ce92172937bf945729696fa949bcaacc6eefcb22303d035f8611325fe93a",
         "scripts/gh_api.py": "sha256:ed9c74e8bb856ecda2fba80ed8ed7867825037306c4588a7460e6841fd2bea0c",
         "scripts/gh_cli.py": "sha256:6cc199090e88d8ba82f4c9a874f853a3b075d57fbf90cc161e01f2c581e7d50e",
         "scripts/repo_scan.py": "sha256:f366214db8e8990f44dddf37cdca862cdc455f3e0df9f0e0c50237b910622176",
-        "SKILL.md": "sha256:f69172e97a1c88ac0ca0ec3194b6c858221b9d2b575434649f17134cffea3ef6"
+        "SKILL.md": "sha256:3c0c24811e2613d45d8fa511ced7f44b707d6044277a45d3079ff4e09b28ccc2"
       }
     }
   ],
-  "env_digest": "0ea83a2165ea19bd4300f023d81729f6b9cdc138769d4cd20ade4fcc07f634fa",
+  "env_digest": "93516579c90e6c3c2a3b9eb5170252c9dd2c5f8b6f5aabaaaf27956a77ea2419",
   "system": [
     {
       "name": "Node.js",
@@ -185,9 +275,34 @@
       "date": "2026-12-05",
       "version": "0.0.3",
       "reason": "补卡片沙箱确认、防旧 state 覆盖与流式 TTS 能力边界；同步 toolkit 组件"
+    },
+    {
+      "date": "2026-12-05",
+      "version": "0.0.4",
+      "reason": "补移植外部项目的上游跟随阶段：基线、检查更新、自动重放与机制人工适配；同步 toolkit 0.0.9"
+    },
+    {
+      "date": "2026-12-06",
+      "version": "0.0.5",
+      "reason": "移植外部项目先映射宿主等价能力；补充 codemode / tool_call_mode 与派生底板同步顺序"
+    },
+    {
+      "date": "2026-12-06",
+      "version": "0.0.6",
+      "reason": "补宿主等价段与基线状态：内省清洗保留交付纪律、等价段不写 baseKey、离线重建覆盖层与长任务分段"
+    },
+    {
+      "date": "2026-12-06",
+      "version": "0.0.7",
+      "reason": "补入口与界面推荐：默认卡片中心入口 + E 区功能面板，不再重复设置中心入口"
+    },
+    {
+      "date": "2026-12-06",
+      "version": "0.0.8",
+      "reason": "内置 hana-toolkit 到 vendor/hana-toolkit；工作流改为自包含，外部路径全部换成内置路径"
     }
   ],
   "schema": 2,
   "maker": "0.0.1",
-  "reviewed": "2026-12-04"
+  "reviewed": "2026-12-06"
 }

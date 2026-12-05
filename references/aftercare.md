@@ -32,20 +32,27 @@
 
 不沉淀：一次性业务数据、具体用户内容、只对某个 App 成立的配置。
 
-## 4. 落位到 `toast/HANA`
+## 4. 落位到内置 `vendor/hana-toolkit`
 
 | 类型 | 位置 |
 | --- | --- |
-| 可复用逻辑 | `lib/`，配 `.test.mjs` |
-| UI 组件与样式 | `ui/`，配测试或示例 |
-| 命令与检查 | `tools/`，先跑 `--list --json` 或 dry-run |
-| 经验与流程 | `docs/REUSABLE-PARTS.md`、`docs/DEV-NOTES.md` |
-| 新的专用流程 | `docs/` 下新文档，并从工作流链接过去 |
+| 可复用逻辑 | `vendor/hana-toolkit/lib/`，配 `.test.mjs` |
+| UI 组件与样式 | `vendor/hana-toolkit/ui/`，配测试或示例 |
+| 命令与检查 | `vendor/hana-toolkit/tools/`，先跑 `--list --json` 或 dry-run |
+| 经验与流程 | `vendor/hana-toolkit/docs/REUSABLE-PARTS.md`、`docs/DEV-NOTES.md` |
+| 新的专用流程 | `vendor/hana-toolkit/docs/` 下新文档，并从工作流链接过去 |
+
+移植或复刻外部项目的，额外查四项：
+
+- [ ] 首次适配基线已落盘，不是每次拿「当前上游」当基线；
+- [ ] 检查更新与自动重放能在同一版本上幂等；
+- [ ] 安装目录只读，生成内容写 App 数据目录覆盖层；
+- [ ] 机制变化只标人工，并有一页升级 SOP 说明谁在什么时候改 App。
 
 ## 5. 验证
 
 ```bash
-cd toast/HANA
+cd vendor/hana-toolkit
 npm test
 ```
 
@@ -62,7 +69,7 @@ npm test
 如果这次改变了「先做什么、怎么判断、哪里停」，同步改：
 
 - `SKILL.md` 的阶段表与红线；
-- `references/playbook.md` 的判据与停点；
+- `references/playbook.md` 的阶段索引与停点；
 - `references/habits.md` 的踩坑结论；
 - `references/sdk-capability-table.md` 的能力与缺口。
 
@@ -71,11 +78,11 @@ npm test
 ## 8. 提交并回读
 
 ```bash
-git -C toast/HANA status --short
 git -C <wf-hana-app> status --short
 ```
 
-两个仓库分别提交、推送，再 `ls-remote` 回读确认远端就是本地 HEAD。
+内置工具箱随 `wf-hana-app` 一起提交、推送，再 `ls-remote` 回读确认远端就是本地 HEAD；
+不再单独提交上游工具箱仓库。
 
 ## 9. 没有可回沉项也要留痕
 

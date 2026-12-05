@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>详情与布局示例</title>
+    <link rel="stylesheet" href="./detail-layout.css" />
+    <style>
+      body { margin: 0; padding: 24px; color: #2c302d; background: #f6f2e9; font: 13px/1.6 "Segoe UI", "Microsoft YaHei", sans-serif; }
+      :root { --vi-bg: #f6f2e9; --vi-surface: #fffdfa; --vi-text: #2c302d; --vi-muted: #747b73; --vi-border: #d8dcd4; --vi-accent: #557477; --vi-accent-soft: #edf2ee; --vi-mono: Consolas, monospace; }
+      .demo { position: relative; min-height: 360px; }
+      .dl-settings { position: absolute; top: 8px; right: 0; }
+      .demo-card { width: min(480px, 60vw); padding: 24px; border: 1px solid var(--vi-border); border-radius: 14px; background: var(--vi-surface); }
+      .dl-detail-layer { display: none; }
+    </style>
+  </head>
+  <body>
+    <section class="demo">
+      <div class="demo-card">
+        <h1>详情与布局</h1>
+        <p>右侧设置面板只保留浮窗和右侧钉住两种查看方式。</p>
+      </div>
+      <section class="dl-settings" aria-label="详情与布局设置">
+        <header class="dl-head"><strong>详情与布局</strong></header>
+        <div id="settingsPreview" class="dl-preview" data-mode="float" aria-hidden="true">
+          <span class="dl-preview-page"></span>
+          <span class="dl-preview-detail"></span>
+        </div>
+        <label class="dl-row">
+          <span>配方详情</span>
+          <select id="detailMode">
+            <option value="float">浮窗</option>
+            <option value="right">钉在右侧</option>
+          </select>
+        </label>
+        <label id="floatWidthRow" class="dl-row dl-range">
+          <span>浮窗宽度</span>
+          <input id="floatWidth" type="range" min="560" max="1200" step="20" value="820" />
+          <output id="floatWidthValue">820px</output>
+        </label>
+        <label id="floatHeightRow" class="dl-row dl-range">
+          <span>浮窗高度</span>
+          <input id="floatHeight" type="range" min="56" max="96" step="2" value="86" />
+          <output id="floatHeightValue">86vh</output>
+        </label>
+        <p id="notice" class="dl-note">右侧钉住会把详情贴在页面右边；窄窗口自动切回浮窗。</p>
+      </section>
+    </section>
+    <script type="module">
+      import {
+        applyDetailLayout,
+        detailLayoutNotice,
+        readDetailLayout,
+        saveDetailLayout,
+        updateDetailLayoutPreview,
+      } from "./detail-layout.js";
+
+      const key = "detail-layout-example";
+      const settings = readDetailLayout(localStorage, key);
+      const select = document.getElementById("detailMode");
+      const width = document.getElementById("floatWidth");
+      const height = document.getElementById("floatHeight");
+      const preview = document.getElementById("settingsPreview");
+
+      function render() {
+        applyDetailLayout(document.documentElement, settings);
+        updateDetailLayoutPreview(preview, settings);
+        select.value = settings.detailMode;
+        width.value = String(settings.floatWidth);
+        height.value = String(settings.floatHeight);
+        document.getElementById("floatWidthValue").textContent = `${settings.floatWidth}px`;
+        document.getElementById("floatHeightValue").textContent = `${settings.floatHeight}vh`;
+        document.getElementById("floatWidthRow").hidden = settings.detailMode !== "float";
+        document.getElementById("floatHeightRow").hidden = settings.detailMode !== "float";
+      }
+
+      function persist() {
+        saveDetailLayout(localStorage, key, settings);
+        render();
+        document.getElementById("notice").textContent = detailLayoutNotice(settings);
+      }
+
+      select.addEventListener("change", () => {
+        settings.detailMode = select.value;
+        persist();
+      });
+      width.addEventListener("input", () => {
+        settings.floatWidth = Number(width.value);
+        persist();
+      });
+      height.addEventListener("input", () => {
+        settings.floatHeight = Number(height.value);
+        persist();
+      });
+
+      render();
+    </script>
+  </body>
+</html>

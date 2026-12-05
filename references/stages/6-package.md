@@ -1,10 +1,17 @@
 # 阶段 6 · 打包并验证能装能用（详细步骤）
 
-接手、交出、判据、停点见 [playbook.md](../playbook.md)。
+**接手**：功能完整、用户试用过的 App。
+
+**交出**：一个可安装的 zip，加一份验证记录（装在哪、什么版本、验证了哪几件事）。
+
+**判据**：zip 干净；装进 Hana 能加载、能打开卡片；版本号和 `manifest.json` 一致；
+记录写了具体验证项，不是只写「已验证」。
+
+**停点**：请用户实际点一遍核心功能，确认后再发版。
 
 ```bash
-node toast/HANA/tools/pack-app.mjs --app <app-dir> --list --json
-node toast/HANA/tools/pack-app.mjs --app <app-dir> --out <dist-dir>
+node <技能目录>/vendor/hana-toolkit/tools/pack-app.mjs --app <app-dir> --list --json
+node <技能目录>/vendor/hana-toolkit/tools/pack-app.mjs --app <app-dir> --out <dist-dir>
 ```
 
 `--list --json` 不写盘，先看会进 zip 的文件、数量和是否有 `.preview-audit`、
@@ -13,7 +20,7 @@ node toast/HANA/tools/pack-app.mjs --app <app-dir> --out <dist-dir>
 
 打包前同时核对：
 
-- 先跑 `node toast/HANA/tools/check-app-icons.mjs --app <app-dir>`，确认
+- 先跑 `node <技能目录>/vendor/hana-toolkit/tools/check-app-icons.mjs --app <app-dir>`，确认
   `icon`、`pageIcon`、`face.image`、`inputStatus.icon` 与 `messageActions.icon`
   的声明文件都存在；
 - `manifest.json`、`package.json`、页面资源版本号和 README 中的版本一致；
@@ -24,7 +31,7 @@ node toast/HANA/tools/pack-app.mjs --app <app-dir> --out <dist-dir>
 带本地服务的 App 需要额外带依赖：
 
 ```bash
-node toast/HANA/tools/pack-app.mjs --app <app-dir> --out <dist-dir> --keep-node-modules service
+node <技能目录>/vendor/hana-toolkit/tools/pack-app.mjs --app <app-dir> --out <dist-dir> --keep-node-modules service
 ```
 
 打包成功后**必须真装一次**。打包成功只说明压缩没报错，不说明能装能用。
@@ -58,5 +65,5 @@ node <HANA_SERVER>/scripts/extension-pack.mjs \
 装完再跑一次自检，确认补丁也在（界面改造路线才有这一步）：
 
 ```bash
-node toast/HANA/tools/verify-inject.mjs --check <app-id>=data-hana-<app-id>-ui
+node <技能目录>/vendor/hana-toolkit/tools/verify-inject.mjs --check <app-id>=data-hana-<app-id>-ui
 ```
