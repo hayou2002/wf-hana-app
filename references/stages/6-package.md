@@ -46,6 +46,8 @@ node <HANA_SERVER>/scripts/extension-pack.mjs \
   干净目录，不要把 `.git`、`dist`、`test-output`、测试和旧发布包带进去。
 - 产物是 `<kind>-<id>-<version>.zip` 和同名 `.entry.json`；登记的 `sha256`
   抄 entry 里的 `archive.sha256`，不要自己算。
+- 自己打本地安装包时，zip 条目分隔符必须是 `/`，不要用 Windows 的 `\`；
+  发 Release 同时带 zip 与 `.entry.json`，entry 里的 `sha256`、`size` 要按最终 zip 重算。
 - 打包前确认 App 目录里没有 `skills/`。有就先拆成独立技能包：Windows 下
   宿主监听该目录，会让 App 升级时报 `EPERM ... rename`。
 - 官方打包器与 `pack-app.mjs` 的 zip 内容可能不同；上商店以官方产物为准，

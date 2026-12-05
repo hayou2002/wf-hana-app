@@ -3,7 +3,7 @@ name: wf-hana-app
 description: "开发 Hana 扩展应用时先走这条：从想清楚做什么、搭骨架、写卡片与后端，到改宿主界面、打包、发版、上商店。触发场景：做个 Hana 扩展、给 Hana 加个卡片/小喇叭/麦克风按钮、把本地脚本做成 Hana App、Hana 插件打包上架。不用于只改已有 App 的一行文案或一个样式。"
 license: MIT
 metadata:
-  version: "0.0.2"
+  version: "0.0.3"
 ---
 
 # Hana 扩展应用开发
@@ -90,17 +90,17 @@ metadata:
 
 ## 我的习惯与红线
 
-见 [habits.md](references/habits.md)。最要紧的四条：
+见 [habits.md](references/habits.md)。最要紧的六条：
 
 1. **补丁只插入，不改写宿主代码。** 改宿主 JS 会在 Hana 升级后白屏。
 2. **一个扩展一套自己的标识。** 注入标记、脚本名、状态文件、端口都不能和别的扩展共用。
 3. **没真装过就不算做完。** 打包成功、测试通过都不等于用户那边能用。
 4. **技能不塞进 App 包。** Windows 下宿主会监听 App 自带的 `skills/`，升级时目录改名报 `EPERM`；技能单独成包，App 才能正常覆盖更新。
-
-补丁碰到宿主输入框按钮时，再读 `toast/HANA/docs/SMART-PATCH.md`：先分 `voice / send / stop` 角色，
-只隐藏 `voice`；一个可见性只留一个设置项；补丁要能通过 `status()` 报出双话筒和失效。
-同一状态内的计时/实时字数不要交给 `ensure()` 重绘；宿主流式模型列表按 `protocolId` 判定，
-要进列表就用 `openai-realtime-transcription` 或 `volcengine-sauc-streaming` 并实现对应 WebSocket。
+5. **卡片破坏操作不用原生对话框。** 用两次点击确认，细节见 `habits-patching.md`。
+6. **先判能力边界。** 宿主过滤的列表补丁改不了；见 `docs/STREAMING-TTS.md`。
+补丁碰到宿主输入框按钮时，读 `toast/HANA/docs/SMART-PATCH.md`：按 `voice / send / stop`
+分角色，只隐藏 `voice`；同一个可见性只留一个设置项；`status()` 要能报双话筒和失效。
+计时/实时字数不要交给 `ensure()` 重绘；流式模型按 `protocolId` 判定。
 
 ## 依赖与环境
 
@@ -116,7 +116,7 @@ metadata:
 | 需要什么 | 用什么 |
 | --- | --- |
 | 管理卡片的样子 | `ui/hana-card.css` + `ui/DESIGN.md` |
-| 调 App 路由、按钮忙碌态、提示条 | `ui/hana-card.js` |
+| 调 App 路由、忙碌态、提示条、两次点击确认、按 id 合并列表 | `ui/hana-card.js` |
 | 列表或画廊重渲染时保留节点与 iframe | `ui/keyed-list.js` |
 | 缩略预览的缩放、居中与 fallback | `ui/preview-gallery.css` |
 | 同类卡片/缩略图叠层，边缘不发毛 | `ui/clean-stack.js` + `ui/clean-stack.css` |
