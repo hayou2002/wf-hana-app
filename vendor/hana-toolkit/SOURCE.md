@@ -1,7 +1,6 @@
 # 内置来源
 
-- 上游：`hayou2002/hana-toolkit`
-- 快照提交：`0654d7daca1b887ed350885357c90a71b8d228ec`
-- 快照日期：2026-12-06
-- 说明：本目录是 `wf-hana-app` 的内置工具箱快照，随工作流一起提交；
-  不单独发版，更新时从上游重新取并刷新 `sources.json`。
+- 定位：`wf-hana-app` 的内置工具箱，是唯一源；修改直接落在这里。
+- 公开镜像：`hayou2002/hana-toolkit`（只读，由 GitHub Actions 每天自动同步）。
+- 同步流程：镜像仓库内的 `.github/workflows/sync-from-wf-hana-app.yml`。
+- 说明：本目录随工作流一起提交，不单独发版；镜像仓库只做备份与展示，不反向修改。
