@@ -26,6 +26,7 @@
 | 输入面板 | `ctx.userInteraction` / `sdk.inputPanel` | 向用户提问、收集结构化回答 |
 | 会话读写 / 发送 | `ctx.bus.request("session:*")` / `sdk.sessions` | 读写会话、发送消息、读历史 |
 | 生命周期钩子 | `ctx.hooks.on("agent/settled", ...)` | 回复结束后做自动处理 |
+| 模型行为提示注入 | `sdk.hooks.onDecision("agent/before-start")` + `app/hooks.agent-before-start` | 在每轮系统提示追加规则，让主模型知道何时调用某个工具；工具描述不够时用这个 |
 | TTS / 语音合成 | `ctx.media.registerAdapter` / `registerCapabilitySource` / `contributes.providers` | 图片、视频、语音合成、音频生成 Provider；可声明静态 Provider |
 | 宿主已有 ASR 转写 | `ctx.media.transcribeAudio` / `listSpeechRecognitionProviders` | 用宿主已有 ASR 模型目录和转写管线 |
 | 模型目录补记录 | `ctx.media.addModel(providerId, "speech_recognition", ...)` | 给已有供应商补模型记录；执行仍要求宿主已有对应 adapter |
@@ -48,7 +49,7 @@
 
 `contributes.cards`、`ctx.routes`、`sdk.storage`、`sdk.network.fetch`、
 `process.spawn`、`messageActions`、`inputStatus`、`keybindings`、`inputBanner`、
-`companions`、`inputPanel`、`session:*`、`agent/settled`、`registerAdapter`、
+`companions`、`inputPanel`、`session:*`、`agent/settled`、`agent/before-start`、`registerAdapter`、
 `registerCapabilitySource`、`transcribeAudio`、`listSpeechRecognitionProviders`、
 `addModel`、`provider:credentials`。
 
