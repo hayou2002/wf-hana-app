@@ -4,21 +4,29 @@
 
 更新时间：2026-12-06
 
+## 开工前自检
+
+第一次用，先跑一次全量探测；以后不用每次扫，真正用到时再按需补：
+
+- 首次使用：`py -3 scripts/check_deps.py --bootstrap`；缺的会提醒，确认后安装（要直接自动装加 `--yes`）。
+- 后续使用：不主动全量检查；某个步骤真正用到某依赖却发现没有时，跑 `py -3 scripts/check_deps.py --need 依赖名`。
+- 只有 wf-maker 时，把上面的 `check_deps.py` 换成 `wf.py deps <工作流>`。
+- 分享给其他人前跑一次 `deps --portable`，确保没有「来源缺失」。
+
 ## 技能依赖
 
-| 技能 | 版本 | 关系 | 来源 | 安装方式 |
-| --- | --- | --- | --- | --- |
-| hana-app-creator | — | 内置 | 本机目录 | 随本机技能目录同步（无上游仓库） |
-| hana-toolkit | — | 内置 | 本机目录 | 随本机技能目录同步（无上游仓库） |
-| wf-design | 0.0.1 | 引用 | GitHub hayou2002/wf-design | npx skills add hayou2002/wf-design |
-| wf-github-ops | 0.0.2 | 引用 | GitHub hayou2002/wf-github-ops | npx skills add hayou2002/wf-github-ops |
+| 技能 | 版本 | 关系 | 来源 | 安装方式 | 用途 |
+| --- | --- | --- | --- | --- | --- |
+| hana-app-creator | — | 内置 | 内置副本 | 随工作流内置（vendor/hana-app-creator） | 阶段 1/2：脚手架、SDK 与打包校验 |
+| hana-toolkit | — | 内置 | 内置副本 | 随工作流内置（vendor/hana-toolkit） | 阶段 4/5/6/9：卡片、补丁、打包、回沉与上游跟随 |
+| wf-design | 0.0.1 | 引用 | GitHub hayou2002/wf-design | npx --yes skills add hayou2002/wf-design | 阶段 3：卡片界面需要视觉判断时走设计流程 |
+| wf-github-ops | 0.0.2 | 引用 | GitHub hayou2002/wf-github-ops | npx --yes skills add hayou2002/wf-github-ops | — |
 
 ## 系统依赖
 
-| 依赖 | 用途 | 安装 / 检查 |
-| --- | --- | --- |
-| Node.js | 跑补丁注入、打包、自检与单元测试 | 安装：winget install --id OpenJS.NodeJS.LTS -e；检查：node --version |
-| Hana 桌面版 | 安装、运行与验证扩展 App | 安装：从官方渠道安装 Hana；检查：确认 <HANA_HOME>/artifacts/renderer 存在 |
+| 依赖 | 版本 | 用途 | 来源 | 安装 / 检查 |
+| --- | --- | --- | --- | --- |
+| Hana 桌面版 | — | 安装、运行与验证扩展 App | ⚠ 未登记来源 | 安装：从官方渠道安装 Hana；检查：确认 <HANA_HOME>/artifacts/renderer 存在 |
 
 ## 自定义配置
 
@@ -39,7 +47,8 @@
 
 ## 恢复步骤
 
-1. 按上表逐项安装或确认技能已就位。
-2. 用 `wf.py check <工作流>` 核对每个技能的版本是否和登记时一致。
-3. 按「自定义配置」逐项确认；待配置的先问用户，不要替用户选。
-4. 凭据按「凭据与配置」一节自行准备，不要写进本目录。
+1. 先跑自检：`py -3 scripts/check_deps.py`（若存在）或 `wf.py deps <工作流>`。
+2. 缺的按上表安装；可自动补装的用 `wf.py deps <工作流> --fix`，逐项确认后执行。
+3. 用 `wf.py check <工作流>` 核对每个技能的版本是否和登记时一致。
+4. 按「自定义配置」逐项确认；待配置的先问用户，不要替用户选。
+5. 凭据按「凭据与配置」一节自行准备，不要写进本目录。

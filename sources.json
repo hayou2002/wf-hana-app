@@ -10,10 +10,12 @@
       "name": "hana-app-creator",
       "mode": "bundle",
       "source": {
-        "kind": "library",
+        "kind": "url",
         "label": "magpie 库",
         "root": "library",
-        "rel": "hana-app-creator"
+        "rel": "hana-app-creator",
+        "url": "https://github.com/liliMozi/openhanako",
+        "install": "随 Hana 桌面版安装（<HANA_HOME>/skills/hana-app-creator）"
       },
       "recorded": "2026-12-04",
       "uses": "阶段 1/2：脚手架、SDK 与打包校验",
@@ -50,11 +52,16 @@
     {
       "name": "hana-toolkit",
       "mode": "bundle",
+      "snapshot": true,
       "source": {
-        "kind": "local",
+        "kind": "github",
         "label": "内置",
         "root": "library",
-        "rel": "wf-hana-app/vendor/hana-toolkit"
+        "rel": "wf-hana-app/vendor/hana-toolkit",
+        "repo": "hayou2002/wf-hana-app",
+        "subpath": "vendor/hana-toolkit",
+        "url": "https://github.com/hayou2002/wf-hana-app",
+        "install": "随 wf-hana-app 仓库提供（vendor/hana-toolkit）"
       },
       "recorded": "2026-12-06",
       "uses": "阶段 4/5/6/9：卡片、补丁、打包、回沉与上游跟随",
@@ -145,7 +152,8 @@
         "commit": "",
         "label": "magpie 库",
         "root": "library",
-        "rel": "wf-design"
+        "rel": "wf-design",
+        "version": "0.0.1"
       },
       "recorded": "2026-12-04",
       "uses": "阶段 3：卡片界面需要视觉判断时走设计流程",
@@ -162,7 +170,8 @@
         "commit": "",
         "label": "magpie 库",
         "root": "library",
-        "rel": "wf-github-ops"
+        "rel": "wf-github-ops",
+        "version": "0.0.2"
       },
       "recorded": "2026-12-06",
       "uses": "",
@@ -182,14 +191,8 @@
       }
     }
   ],
-  "env_digest": "93516579c90e6c3c2a3b9eb5170252c9dd2c5f8b6f5aabaaaf27956a77ea2419",
+  "env_digest": "ad29e1ad2f6569d82bb171a17a5b9b10bab36b963aec74617e5030d3a1d75c46",
   "system": [
-    {
-      "name": "Node.js",
-      "purpose": "跑补丁注入、打包、自检与单元测试",
-      "install": "winget install --id OpenJS.NodeJS.LTS -e",
-      "check": "node --version"
-    },
     {
       "name": "Hana 桌面版",
       "purpose": "安装、运行与验证扩展 App",
@@ -233,6 +236,16 @@
       "owner": "hana-app-creator",
       "contract": "legacy",
       "last_verified": "2026-12-02"
+    },
+    {
+      "name": "check_deps",
+      "purpose": "开工前检查技能路径、系统依赖和来源完整性；可随工作流分发",
+      "kind": "detector",
+      "lang": "python",
+      "entry": "scripts/check_deps.py",
+      "test": "",
+      "target": "",
+      "last_verified": "2026-12-06"
     }
   ],
   "history": [
