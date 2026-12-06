@@ -325,6 +325,11 @@
       "date": "2026-12-06",
       "version": "0.0.12",
       "reason": "hero 交付必须按 wf-github-ops C6 收口（圆角+透明边+检查脚本）"
+    },
+    {
+      "date": "2026-12-06",
+      "version": "0.0.13",
+      "reason": "README 与 hero 重做：公开门面只讲机制，重画路线分岔图"
     }
   ],
   "schema": 2,

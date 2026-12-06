@@ -1,105 +1,108 @@
 # wf-hana-app
 
-> 当前版本：`0.0.8`（2026-12-06）
+> 当前版本：`0.0.13`（2026-12-06）
 
-![wf-hana-app 工作流：九阶段从想法到上架，卡片路线与界面改造路线分岔](assets/readme/hero.svg)
+<p align="center">
+  <img src="assets/readme/hero.svg" width="100%"
+       alt="wf-hana-app：Hana 扩展应用开发工作流，先判断卡片路线或界面改造路线，再经打包验证、发版与回沉推进">
+</p>
 
-做 Hana 扩展应用时先走这条。从「想给 Hana 加个东西」到「别人能在商店装上」，
-一条完整的路；工作流本身决定先做哪一步、这一步算不算完、什么时候必须停下来问。
+做 Hana 扩展应用时先走这条。它不教你 SDK 的每个 API，而是替你判断：
+**现在该做哪一步、这一步算不算完、什么时候必须停下来问。**
 
-它是选路层，不重复具体技能的内容。写 SDK 细节交给 `hana-app-creator`，
-做视觉交给 `wf-design`，发版交给 `wf-github-ops`。
+它是工作流，不是组件库。写 SDK 细节交给 `hana-app-creator`，做视觉交给
+`wf-design`，整理仓库与发版交给 `wf-github-ops`。脚手架、补丁、卡片样式、
+打包和自检工具已经内置在 `vendor/`；后两个技能不装也能走，只是对应阶段要你自己找工具。
 
-## 两条路线
+## 先选路线
 
-扩展分成卡片路线和界面改造路线两种形态。判断标准、阶段归属和各自的结束位置，
-以 [SKILL.md 的「两条路线，先判断走哪条」](SKILL.md#两条路线先判断走哪条) 为准，
-这里不重复。
+| 路线 | 什么时候走 | 最后落在哪 |
+| --- | --- | --- |
+| 卡片路线 | 功能离开对话界面也能用：用户在画布上打开卡片操作 | 卡片能打开、功能能跑、可打包发版 |
+| 界面改造路线 | 必须把按钮或开关嵌进聊天界面才成立 | 按钮出现、点击有效、重启还在、升级后可恢复 |
 
-一句话：功能离开对话界面也能用，走卡片路线；必须嵌进聊天界面才走界面改造路线。
+判断只看一句话：**功能离开 Hana 对话界面还能不能用？** 能用就走卡片路线；
+只有「用户必须在聊天时顺手点到」才改宿主界面。默认入口是卡片中心，详细操作放
+E 区功能面板，不再往设置中心加第二个同功能入口。
 
-## 入口与界面
+## 按阶段推进
 
-默认搭配：卡片中心放入口卡片，详细操作走 E 区功能面板（`functionPanel`）。
-不要再往 `contributes.settings` 加同功能设置页。纯自动工具可以没有入口，
-只读展示用卡片本身，必须嵌进聊天才走界面改造。方案阶段就和功能一起推荐。
+工作流按阶段走，不按文件走。每个阶段都有明确产出和停点：目标、空壳和结构要先给你看，
+打包后必须真装一次，发版前先看文件清单。
 
-## SDK 能力表
+| 阶段 | 你拿到什么 | 什么时候停 |
+| --- | --- | --- |
+| 想清楚 | 一句话目标、能力清单、路线与入口推荐 | 目标给你确认 |
+| 搭骨架 | 能装进 Hana、能打开的空壳 | 空壳给你看 |
+| 定设计 | 承载形式、区块、窄画布与状态方案 | 结构给你确认 |
+| 写功能 | 路由、卡片、配置持久化都能跑通 | 你试用一次 |
+| 打包验证 | 干净 zip + 运行页确认新版本 | 你实际装一遍 |
+| 发版 / 上商店 | Release 附件一致；可选市场登记 PR | 推送前看清单 |
+| 回沉 | 组件、脚本、经验进工具箱 | 没回沉也要留痕 |
 
-开发时先查 [`references/sdk-capability-table.md`](references/sdk-capability-table.md)：
-有公开入口就直接用；表里没有或不够用，再考虑自建子进程或补丁，并写清生命周期。
+移植或复刻外部项目时，在「写功能」后加一段「移植项目」：先映射宿主等价能力，
+再留基线、检查更新、自动重放。只有必须改聊天界面时才加「改宿主界面」：
+按钮出现、点击有效、重启还在、升级后可恢复。
 
-## 技能与更新
+阶段细节、每步用哪个技能、失败怎么处理，见
+[`SKILL.md`](SKILL.md) 和 [`references/playbook.md`](references/playbook.md)。
 
-技能不放进 App 包。Windows 下宿主会监听 App 自带的 `skills/`，升级时目录改名报
-`EPERM`，停用也不会释放；技能单独发 `.skill` 包，App 里只做首次使用提示。
-细节见 [`references/habits.md`](references/habits.md) 与
-`vendor/hana-toolkit/docs/APP-UPDATE-SAFETY.md`。
+## 它替你守住几条红线
 
-## 上商店
+- **补丁只插入，不改写宿主。** 改宿主 JS 会在 Hana 升级后白屏；界面改造只在运行时注入。
+- **一个扩展一套标识。** 注入标记、脚本名、状态文件、端口都不和别的扩展共用。
+- **没真装过就不算做完。** 打包成功、测试通过、文件已替换，都不等于用户那边加载了新版本。
+- **技能不塞进 App 包。** Windows 下宿主会锁住 App 自带的 `skills/`，升级时报 `EPERM`；
+  技能单独发 `.skill` 包，App 里只做首次使用提示。
+- **入口不重复。** 卡片中心做入口，E 区做操作界面，设置中心不再加同功能入口。
+- **移植必须能跟随上游。** 内容自动覆盖、机制变化只标人工、App 代码单独发版；
+  首次留基线，不写死安装目录。
 
-市场是审核制：Release 同时上传官方打包器生成的 `.entry.json` 与同名 zip，
-再向 `liliMozi/hana-marketplace` 提交登记 PR。字段与常见失败见
-[`vendor/hana-toolkit/docs/MARKET.md`](vendor/hana-toolkit/docs/MARKET.md)。
+完整清单见 [`references/habits.md`](references/habits.md)。
 
-## 开发之后
+## 内置工具箱
 
-每轮结束走阶段 9：按
-[`vendor/hana-toolkit/docs/HARVEST.md`](vendor/hana-toolkit/docs/HARVEST.md)
-盘点这一轮的可复用项，泛化后放进工具箱，并反哺本工作流。
-市场版本只收三段式语义版本；四段版本本机能装，但会被同步器拒绝。
-提交分支每次都从市场最新 `upstream/main` 重放两条登记记录，不基于旧 fork 的
-`main`，也不写死条目数或 base SHA。
+`vendor/hana-toolkit` 是这套工作流的共用组件库，重复造轮子之前先看它：
 
-## 九个阶段
+| 你要做什么 | 直接用什么 |
+| --- | --- |
+| 卡片外壳、区块、开关、按钮 | `ui/hana-card.css` + `ui/DESIGN.md` |
+| 路由、忙碌态、提示条、两次点击确认 | `ui/hana-card.js` |
+| 往聊天界面插按钮、隐藏原生话筒、模式同步 | `patch/` + `docs/SMART-PATCH.md` |
+| 检查补丁还在不在 | `tools/verify-inject.mjs` |
+| 打安装包、预检清单、检查图标槽位 | `tools/pack-app.mjs` + `tools/check-app-icons.mjs` |
+| 上商店与 `.entry.json` | `docs/MARKET.md` |
+| 跟随外部项目的版本与内容更新 | `lib/upstream-sync.mjs` + `docs/UPSTREAM-SYNC.md` |
+| 开发结束回沉经验与组件 | `docs/HARVEST.md` |
 
-1. 想清楚要做什么
-2. 搭骨架，先能装上打开
-3. 定设计契约
-4. 写后端与卡片
-5. 改宿主界面（仅界面改造路线）
-6. 打包并验证能装能用
-7. 上传仓库并发版
-8. 上商店（可选）
-9. 回沉复用资产（每轮必做）
+完整索引见 [`vendor/hana-toolkit/README.md`](vendor/hana-toolkit/README.md)。
 
-移植或复刻外部项目时，在阶段 4 后加走 4a：先映射宿主等价能力，再内置上游版本检测与升级。
-
-每阶段用哪个技能、产出什么、在哪里停，见
-[SKILL.md 的阶段表](SKILL.md#阶段)。
-
-每阶段的一句话判据与细节跳转写在
-[`references/playbook.md`](references/playbook.md)，停点与红线以
-[`SKILL.md`](SKILL.md) 和 [`references/habits.md`](references/habits.md) 为准。
-
-## 不绑定具体 App
-
-流程里没有写死任何 App 的目录、端口、模型或仓库名。下次做完全不同的扩展，
-用的是同一套阶段和判断。具体的值留在各 App 自己的文档里。
-
-## 共用组件
-
-重复造轮子之前先看内置的 [`vendor/hana-toolkit`](vendor/hana-toolkit/README.md)，
-里面有卡片样式、前端工具、预览画廊、干净叠卡、卡片中心种子、只读子进程协议、智能补丁、注入自检和打包预检。对应关系见
-[SKILL.md 的「共用组件」](SKILL.md#共用组件) 一节。
-
-移植或复刻外部项目时，阶段 4a 要求同时交付宿主能力映射、上游基线、检查/更新路由和自动重放；
-例如 `run_code` / `tools.*` 先找 Hana `codemode`。上游专属内省换成宿主等价段；面板区分
-“本地基线”和“已同步上游”，网络失败时能从基线离线重建覆盖层。内容自动、机制人工、App 代码单独发版。边界与验收见
-[`vendor/hana-toolkit/docs/UPSTREAM-SYNC.md`](vendor/hana-toolkit/docs/UPSTREAM-SYNC.md)。
-
-## 安装
+## 装上
 
 ```bash
 npx skills add hayou2002/wf-hana-app
 ```
 
-也可以直接把整个目录放进你的技能目录（如 `~/.agents/skills/`）。
+也可以把整个目录放进技能目录（如 `~/.agents/skills/`）。第一次用可以直接说：
 
-## 依赖
+> 用 wf-hana-app 帮我把这个本地脚本做成 Hana 扩展。先别写代码，先判断走卡片路线
+> 还是界面改造路线，再给我阶段计划和每步的停点。
 
-引用 `hana-app-creator`、`wf-design`、`wf-github-ops` 三个技能。没装也能用，
-只是对应阶段要你自己找工具。工作流自己的组件库依赖 Node.js 20+。
+## 什么时候不用
+
+- 只改已有 App 的一行文案、一个颜色、一个间距——直接改。
+- 只查 Hana SDK 的某个 API——读 `hana-app-creator`。
+- 只做界面视觉设计，不涉及 Hana 打包与上架——走 `wf-design`。
+- 只整理 Git 或只发 Release——走 `wf-github-ops`。
+
+## 依赖与环境
+
+内置 `hana-app-creator` 与 `hana-toolkit`；`wf-design`、`wf-github-ops` 是可选引用。
+打包验证阶段需要 Hana 桌面版，工具箱测试需要 Node.js 20+：
+
+```bash
+cd vendor/hana-toolkit && npm test
+```
 
 ## 同系列
 
@@ -108,3 +111,7 @@ npx skills add hayou2002/wf-hana-app
 - [wf-maker](https://github.com/hayou2002/wf-maker)：创建工作流 Skill
 - [wf-dsh-to-hana](https://github.com/hayou2002/wf-dsh-to-hana)：把 DSH 插件移植成 Hana 扩展应用
 - 内置 `vendor/hana-toolkit`：Hana 扩展共用组件库（上游 <https://github.com/hayou2002/hana-toolkit>）
+
+## 许可
+
+[MIT](LICENSE)

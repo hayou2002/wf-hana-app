@@ -3,7 +3,7 @@ name: wf-hana-app
 description: "开发 Hana 扩展应用时先走这条：从想清楚做什么、搭骨架、写卡片与后端，到改宿主界面、打包、发版、上商店。触发场景：做个 Hana 扩展、给 Hana 加个卡片/小喇叭/麦克风按钮、把本地脚本做成 Hana App、Hana 插件打包上架。不用于只改已有 App 的一行文案或一个样式。"
 license: MIT
 metadata:
-  version: "0.0.12"
+  version: "0.0.13"
 ---
 
 # Hana 扩展应用开发
