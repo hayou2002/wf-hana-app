@@ -54,6 +54,8 @@
 违反的后果：用户会误以为 App 内置这些配方，换一台机器后内容与宣传不一致。
 `0.0.4` 的 hero 曾写「已选 3 项」「3 CARDS · 1 LABEL」和具体卡片名，重绘成无计数、无卡名的
 「散落 → 收纳」示意图后才合规；数量说给截图，hero 只讲机制。
+hero 交付前按 `wf-github-ops` 的 C6 收口：外层背景给 `rx`、装饰包进同一 `clipPath`、
+四角 alpha 为 0，并跑它目录下的 `scripts/check_hero_svg.py`；直角图在仓库首页像贴了张纸。
 
 **A/B 区图标用 `pageIcon`，不是应用 `icon`。** 清单写
 `contributes.cards[].pageIcon = "assets/foo.svg"` 时，文件要在
