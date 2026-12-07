@@ -9,6 +9,15 @@
 
 **停点**：请用户实际点一遍核心功能，确认后再发版。
 
+打包前先跑市场预检；有 FAIL 不打包：
+
+```bash
+py -3 <技能目录>/scripts/check_market_ready.py --app <app-dir>
+```
+
+要投稿时再按 [市场自检](../market-self-check.md) 过六节。预检只做静态检查，
+不执行 App 代码，也不代替维护者审核。
+
 ```bash
 node <技能目录>/vendor/hana-toolkit/tools/pack-app.mjs --app <app-dir> --list --json
 node <技能目录>/vendor/hana-toolkit/tools/pack-app.mjs --app <app-dir> --out <dist-dir>
@@ -59,13 +68,21 @@ node <HANA_SERVER>/scripts/extension-pack.mjs \
   发 Release 同时带 zip 与 `.entry.json`，entry 里的 `sha256`、`size` 要按最终 zip 重算。
 - 打包前确认 App 目录里没有 `skills/`。有就先拆成独立技能包：Windows 下
   宿主监听该目录，会让 App 升级时报 `EPERM ... rename`。
+- 如果确实要随包 `skills/`，先按 [技能打包](../skills-packaging.md) 做 Windows
+  覆盖更新测试；测试通过后跑预检加 `--allow-skills`，测试不过就拆成独立技能包。
 - 官方打包器与 `pack-app.mjs` 的 zip 内容可能不同；上商店以官方产物为准，
   本地安装测试也用同一份。
 
 替换 App 资源或注入脚本后，验收必须**完全退出 Hana 再重开**；只重开卡片中心、
 普通刷新页面都可能继续用旧缓存。先看服务端资源或运行页版本，再让用户确认。
 
-装完再跑一次自检，确认补丁也在（界面改造路线才有这一步）：
+市场轨道装完再跑一次市场预检和自检：
+
+```bash
+py -3 <技能目录>/scripts/check_market_ready.py --app <app-dir> --dist <dist-dir>
+```
+
+补丁试验轨道才检查注入；补丁包不得投市场：
 
 ```bash
 node <技能目录>/vendor/hana-toolkit/tools/verify-inject.mjs --check <app-id>=data-hana-<app-id>-ui

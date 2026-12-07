@@ -1,66 +1,96 @@
 # Hana v2 App SDK 能力表
 
-> 开发时先在这里搜能力名或 API 名：有公开入口就直接用；表里没有、或公开入口
-> 不够用，就用补丁补足。具体用法回 `hana-app-creator`，本表只做索引。
->
-> 快照：Hana 1.6.7（2026-12-01），依据随宿主分发的 `APPS.md` 与 App 侧
-> `sdk/` 公开类型。Hana 升级后先复核，再按新版本改表。
+> 先查这张表，再读本机 `<HANA_HOME>/artifacts/server/<版本>/APPS.md` 和 SDK 类型。
+> 表只做索引；与 APPS.md 冲突时，以 APPS.md 和当前安装版本为准。
+> 快照：Hana 1.6.30（2026-12-07）。Hana 升级后先复核，再使用。
 
-## 公开能力
+## 官方能力（优先用）
 
-| 能力 | 公开入口 | 说明 |
+| 需要 | 官方入口 | capability 词 | 说明 |
+| --- | --- | --- | --- |
+| 卡片界面 | `contributes.cards` + `ui/*.html` | — | App 主界面；卡片内可录音、展示结果、配置 |
+| App 路由 | `ctx.routes.register()` | — | App 自己的后端 API、任务、配置、转发 |
+| App 存储 | `ctx.storage.global` / `storage.agent()` | — | 保存方案、密钥、设置 |
+| 出站请求 | `ctx.network.fetch` + `manifest.network.allowedHosts` | — | 调云端 ASR/TTS；域名写进白名单 |
+| 子进程 | `ctx.process.resolveExecutable` + `app/process.spawn` | `app/process.spawn` | 高权限；默认关，授权后下次启动生效 |
+| 消息操作按钮 | `contributes.ui.messageActions` | — | AI/用户消息下方按钮，至多 2 条 |
+| 输入栏状态/按钮 | `contributes.ui.inputStatus` + `ctx.inputStatus.set/remove` | `app/input.status` | 输入栏下方状态或按钮；宿主负责布局 |
+| 输入框上方精灵 | `contributes.ui.companions` | — | 锚点 `hana/composer`，至多 2 条 |
+| 全局快捷键 | `contributes.ui.keybindings` | — | 命中后走 ui-actions 调工具 |
+| 右键菜单 | `contributes.ui.contextMenus` | — | 只能挂已开放 surface |
+| 卡片外框按钮 | `contributes.ui.cardChrome` | — | 至多 4 条 |
+| 卡片槽 | `contributes.ui.slots` / `slotContributions` | — | `slots` 至多 8，`slotContributions` 至多 16 |
+| 卡片内录音 | `app/ui.microphone` | `app/ui.microphone` | 授权后宿主给 iframe 开 `allow="microphone"` |
+| 填输入框 | `ctx.composer.insertText` | `app/session.composer-write` | 只填文本，不触发发送；上限 64 KiB |
+| 播放音频 | `ctx.audio.enqueue` / `stop` | `app/audio.play` | 朗读消息时按钮自动切停止态 |
+| 发消息 | `ctx.bus.request("session:send")` / `sdk.sessions` | `app/session.post-message` | 会进模型，按会话权限检查 |
+| 读选中文字 | ui-actions `selectionText` | `app/session.read-selection` | 首次携带会弹授权 |
+| 读写资源 | `ctx.resources.*` | `app/resources.read` / `app/resources.write` | 文件打开、选择、保存 |
+| 打开外链/剪贴板 | `hana.external.open` / `hana.clipboard.writeText` | `app/ui.open-external` / `app/ui.clipboard-write` | 卡片 iframe 宿主能力 |
+| 媒体 Provider | `contributes.providers` + `ctx.media.registerAdapter` | `app/media.provide` | 图片/视频/语音/音频生成 |
+| 媒体生成 | `ctx.media.*` | `app/media.generate` | 调宿主媒体管线 |
+| 模型目录/推理 | `ctx.media` / `ctx.bus.request("model:list")` | `app/models.read` / `app/models.infer` | 只给公开元数据；推理要显式授权 |
+| 供应商凭据 | `ctx.credentials` / `provider:credentials` | 新代码优先 `ctx.credentials` | 只给自己的 Provider |
+| 通知 | `ctx.notifications.show` | `app/notifications.show` | 桌面系统通知，默认关 |
+| 用量 | `ctx.bus.request("usage:list")` | `app/usage.read` | 只给归一化 token/费用 |
+| 生命周期钩子 | `ctx.hooks.on("agent/settled", ...)` | — | 回复结束后自动处理 |
+| 模型行为提示 | `sdk.hooks.onDecision("agent/before-start")` | `app/hooks.agent-before-start` | 每轮系统提示追加规则 |
+
+## 官方 UI 入口边界
+
+| 入口 | 限制 |
+| --- | --- |
+| `messageActions` | 至多 2 条；`messages` 只认 assistant/user/all；`toolName` 必须已注册 |
+| `inputStatus` | 不接受 HTML、任意样式或 iframe；图标只认宿主名或 `ui/` 下静态图片 |
+| `companions` | 至多 2 条；锚点由宿主定，不要自己找 DOM |
+| `cardChrome` | 至多 4 条；目标二选一，不能同时写两种 |
+| `slots` / `slotContributions` | 槽位位置由宿主定；`slot` 不能以 `hana/` 开头 |
+| `contextMenus` | 只能挂已开放 surface；非法 surface 丢条并警告 |
+
+## 当前没有官方入口
+
+| 能力 | 现状 | 市场轨道怎么做 |
 | --- | --- | --- |
-| 卡片界面 | `manifest.contributes.cards` + `ui/*.html` | App 主界面；卡片内可录音、展示结果、配置 |
-| App 路由 | `ctx.routes.register()` | App 自己的后端 API、任务、配置、转写 |
-| App 存储 | `sdk.storage.global` / `storage.agent()` | 保存方案、密钥、设置 |
-| App 自带技能目录 | `skills/<id>/SKILL.md`（随包） | 宿主自动注册为 `app:<appId>`，对普通列表隐藏。**Windows 下会为该目录挂监听，升级时目录改名报 `EPERM`，停用也不释放**；默认改用独立技能包 |
-| App 可写范围 | 沙箱只放行 `app-data/<appId>` | 不能写 `~/.hanako/skills`，也就不能静默装技能；首次使用提示用户安装，别伪造安装成功 |
-| 扩展市场登记 | `liliMozi/hana-marketplace` 的 `registry.json` / `approvals.json` + 官方 `.entry.json` | 审核制，不是 SDK API；Release 必须带 entry 与同名 zip |
-| 出站请求 | `sdk.network.fetch` + `manifest.network.allowedHosts` | 调云端 ASR / TTS；域名写进清单 |
-| 子进程 | `ctx.process.resolveExecutable` + `app/process.spawn` | 用户点按后播放音频、运行本地工具 |
-| App 自建本机服务 | App 自己起 HTTP / WebSocket | 只给卡片和 App 后端用；鉴权与来源由 App 自己做 |
-| 消息操作按钮 | `contributes.ui.messageActions` | AI 消息下方按钮，点击调用本 App 工具 |
-| 输入栏状态/按钮 | `contributes.ui.inputStatus` | 输入栏旁显示状态或按钮，点击调用工具 |
-| 快捷键 | `contributes.ui.keybindings` | 全局快捷键调用工具 |
-| 输入框上方提示 | `ctx.inputBanner` / `contributes.ui.companions` | 提示条、精灵图、点击调用工具；companion 锚点为 `hana/composer` |
-| 输入面板 | `ctx.userInteraction` / `sdk.inputPanel` | 向用户提问、收集结构化回答 |
-| 会话读写 / 发送 | `ctx.bus.request("session:*")` / `sdk.sessions` | 读写会话、发送消息、读历史 |
-| 生命周期钩子 | `ctx.hooks.on("agent/settled", ...)` | 回复结束后做自动处理 |
-| 模型行为提示注入 | `sdk.hooks.onDecision("agent/before-start")` + `app/hooks.agent-before-start` | 在每轮系统提示追加规则，让主模型知道何时调用某个工具；工具描述不够时用这个 |
-| TTS / 语音合成 | `ctx.media.registerAdapter` / `registerCapabilitySource` / `contributes.providers` | 图片、视频、语音合成、音频生成 Provider；可声明静态 Provider |
-| 宿主已有 ASR 转写 | `ctx.media.transcribeAudio` / `listSpeechRecognitionProviders` | 用宿主已有 ASR 模型目录和转写管线 |
-| 模型目录补记录 | `ctx.media.addModel(providerId, "speech_recognition", ...)` | 给已有供应商补模型记录；执行仍要求宿主已有对应 adapter |
-| 宿主供应商凭据 | `ctx.credentials` / `provider:credentials` | 在 Provider adapter 或后端内部使用；请求绑定供应商的 `baseUrl` |
-| 音频播放 | 子进程或宿主播放能力 | 播放本地音频、TTS 生成音频 |
-| 自动朗读 | `agent/settled` + 语音合成 + 本地播放 | 回复结束后自动合成并播放；会有一拍延迟 |
+| 顶栏按钮 | 没有公开 `topbarActions` | 用 `inputStatus` / `messageActions` / `companions` 替代；确实需要就提 issue |
+| 替换宿主原生话筒按钮 | 没有官方替换入口 | 用 `app/ui.microphone` + 自己的卡片/输入栏 UI；不要改宿主 |
+| 改宿主输入框结构 | 不属于公开 SDK | 不做；用 `ctx.composer.insertText` 写入 |
+| 自定义 ASR Provider | 公开 adapter 类型不含 `speechRecognition` | 用宿主已有 ASR，或提 issue；不要伪造 adapter |
+| 静默安装技能/扩展 | 没有安装 API，沙箱只写 `app-data` | 随包 `skills/` 或提示用户安装；见 `skills-packaging.md` |
+| 修改宿主渲染层 | 不属于公开 SDK | 市场包禁止；补丁只用于试验/本地 |
 
-## 当前没有公开入口
+## 官方开发中（关注更新）
 
-| 能力 | 现状 | 常见补足方式 |
+| 能力 | 状态 | 现在怎么做 |
 | --- | --- | --- |
-| 顶栏按钮 | 没有公开的 `topbarActions` | 渲染层补丁，或等宿主扩展点 |
-| 输入框旁原生话筒 | 没有公开录音入口；`Mod+Shift+M` 是宿主保留键 | 渲染层补丁，或等宿主扩展点 |
-| 写当前输入框草稿 | 没有公开 composer API | 渲染层补丁，或等宿主扩展点 |
-| 自定义 ASR Provider | 公开 adapter 类型不含 `speechRecognition`；`addModel` 只补目录 | `provider-plugins/` 或补丁，或等宿主扩展点 |
-| 修改宿主渲染层 | 不属于公开 SDK | 补丁 |
-| 让 App 静默安装技能或扩展 | 没有安装 API，且沙箱只写 `app-data` | 首次使用提示 + 用户走 Hana 技能安装入口 |
+| `contributes.providers[].icon` | 官方正在补：包内 `ui/` 相对路径静态图标 | 先不用；关注 Hana / App SDK 更新，更新后切正式写法 |
+| `contributes.providers[].capabilities.media.speechRecognition` | 官方正在补：静态声明语音识别能力 | 先用宿主已有 ASR；不要伪造 adapter 或绕路 |
+
+这两项来自 2026-12-06 的 PR #219 / #220 审核反馈；官方说会随近期宿主与 SDK
+更新开放。开放后删掉绕路实现，按 `APPS.md` 的正式字段接入。
+
+## 高权限词（申请前先想清）
+
+- `app/process.spawn`：能跑任意本机命令；市场 PR 要逐项说明用途。
+- `app/ui.microphone`：会打开 iframe 麦克风；README 要写录音用途和数据去向。
+- `app/session.composer-write`：能写用户输入框；不要静默覆盖用户草稿。
+- `app/session.post-message`：会触发模型回合；不要自动发送用户没确认的内容。
+- `app/models.infer`：会消耗模型额度；要显式用户动作。
+- `app/resources.read` / `app/resources.write`：文件读写；只申请实际需要的。
 
 ## 常用搜索词
 
 `contributes.cards`、`ctx.routes`、`sdk.storage`、`sdk.network.fetch`、
-`process.spawn`、`messageActions`、`inputStatus`、`keybindings`、`inputBanner`、
-`companions`、`inputPanel`、`session:*`、`agent/settled`、`agent/before-start`、`registerAdapter`、
+`process.spawn`、`messageActions`、`inputStatus`、`keybindings`、`companions`、
+`contextMenus`、`cardChrome`、`slots`、`slotContributions`、`inputPanel`、
+`session:*`、`agent/settled`、`agent/before-start`、`registerAdapter`、
 `registerCapabilitySource`、`transcribeAudio`、`listSpeechRecognitionProviders`、
-`addModel`、`provider:credentials`。
+`addModel`、`provider:credentials`、`ctx.composer.insertText`、`ctx.audio`、
+`app/ui.microphone`、`app/session.composer-write`、`app/audio.play`。
 
 ## 怎么用
 
-1. 开发前按功能或 API 名搜这张表。
-2. 有公开入口，就直接按 `hana-app-creator` 的样例接。
-3. 没有公开入口，或公开入口不够用，就用补丁补足；补丁实现和边界按项目现有方式处理。
-
-## 复核
-
-1. Hana 升级后先读随宿主分发的 `APPS.md`，再对 `sdk/` 的公开类型。
-2. 用 `hana-app-creator` 的实际样例确认入口还在，不只凭表里的名字判断。
-3. 上游新增 composer、原生录音或 ASR Provider 扩展点后，先更新本表再使用。
+1. 按功能或 API 名搜这张表。
+2. 有官方入口：直接按 `hana-app-creator` 的样例接，并声明对应 capability 词。
+3. 没有官方入口：先试组合现有入口；仍不够就按 [能力缺口流程](capability-gaps.md)
+   记录并提 issue；市场包不要用补丁绕过。
+4. Hana 升级后：先读新 `APPS.md`，再更新本表和 `market-self-check.md`。

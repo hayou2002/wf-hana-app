@@ -4,7 +4,7 @@
   "route": "Hana 扩展应用开发、卡片界面、给 Hana 加按钮、打包上架",
   "status": "active",
   "created": "2026-11-29",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "sources": [
     {
       "name": "hana-app-creator",
@@ -74,7 +74,7 @@
         "docs/HARVEST.md": "sha256:557d4cd8c5e43961f6ae0c1b9730c9aceac6744d96458bcdbe017f1bf0b66214",
         "docs/ICON-SLOTS.md": "sha256:a6a417afa9eb531829f49f4dd2f2c6e3e58586e9602edaf4697493c92c865d95",
         "docs/LAYOUT-MODEL.md": "sha256:6f04dff3f1077bf99c4ca48c3386c61610d5b12bda048c37ece02902f124ee50",
-        "docs/MARKET.md": "sha256:607340f5920eb92c856db58af9d5d9743d51f2dd2161574caff4f843663c3e78",
+        "docs/MARKET.md": "sha256:62040fad47cf1381ea52ddbbc1697cc7e0b80ff3e689b559e582f334a04ef68f",
         "docs/REUSABLE-PARTS.md": "sha256:96aeb07515df7d8003e93754196b3feea150cad5eb09abe16ca6f14bc071e7c2",
         "docs/RUNTIME-NOTES.md": "sha256:e63ce12da0da0b2411df86dd72246a43d4250eec4e0b4c93893eb66da8db537d",
         "docs/SMART-PATCH.md": "sha256:25fde6ea33d702d69cd526e1cef1b8a783a94c299d2249576d9a74ab6509787d",
@@ -135,7 +135,7 @@
       "bundle": {
         "dir": "vendor/hana-toolkit",
         "entry": "README.md",
-        "digest": "sha256:3a23ac0d4f1f701d9a58791a417db697f45fb427b9cd2390a8973473eb0a668d",
+        "digest": "sha256:21349d0ea3d39dddaa1aba3e6cdbca556769e9a58283a77ae0a55bf3a5cd0fd5",
         "file_count": 64,
         "excluded": [],
         "renames": {},
@@ -189,6 +189,30 @@
         "scripts/repo_scan.py": "sha256:f366214db8e8990f44dddf37cdca862cdc455f3e0df9f0e0c50237b910622176",
         "SKILL.md": "sha256:3c0c24811e2613d45d8fa511ced7f44b707d6044277a45d3079ff4e09b28ccc2"
       }
+    },
+    {
+      "name": "market-self-check",
+      "mode": "inline",
+      "source": {
+        "kind": "url",
+        "label": "官方市场自检",
+        "url": "https://github.com/liliMozi/hana-marketplace/blob/main/skills/market-self-check/SKILL.md",
+        "install": "在线读取；与官方冲突时以官方为准"
+      },
+      "recorded": "2026-12-07",
+      "uses": "阶段 6/8：投稿前市场自检"
+    },
+    {
+      "name": "openhanako-issue-rules",
+      "mode": "inline",
+      "source": {
+        "kind": "url",
+        "label": "官方 Issue 规则",
+        "url": "https://github.com/liliMozi/openhanako/blob/main/CONTRIBUTING.md",
+        "install": "在线读取；Feature 只写 Spec，不写实现"
+      },
+      "recorded": "2026-12-07",
+      "uses": "阶段 5b：能力缺口 issue 与升级路径"
     }
   ],
   "env_digest": "ad29e1ad2f6569d82bb171a17a5b9b10bab36b963aec74617e5030d3a1d75c46",
@@ -246,6 +270,56 @@
       "test": "",
       "target": "",
       "last_verified": "2026-12-06"
+    },
+    {
+      "name": "check_market_ready",
+      "purpose": "市场投稿静态预检：manifest、补丁/越界标记、危险模式、包体、README、entry/zip 一致性",
+      "kind": "detector",
+      "lang": "python",
+      "entry": "scripts/check_market_ready.py",
+      "test": "scripts/test_check_market_ready.py",
+      "target": "",
+      "last_verified": "2026-12-07"
+    },
+    {
+      "name": "fetch_review_mail",
+      "purpose": "只读拉取并筛选审核反馈邮件；凭据只从本机配置读取",
+      "kind": "helper",
+      "lang": "python",
+      "entry": "scripts/fetch_review_mail.py",
+      "test": "scripts/test_mail_tools.py",
+      "target": "",
+      "last_verified": "2026-12-07"
+    },
+    {
+      "name": "setup_mail",
+      "purpose": "写入本机 QQ 邮箱 IMAP 配置，支持从 WPS 知识库 JSON 提取授权码",
+      "kind": "helper",
+      "lang": "python",
+      "entry": "scripts/setup_mail.py",
+      "test": "scripts/test_mail_tools.py",
+      "target": "",
+      "last_verified": "2026-12-07"
+    },
+    {
+      "name": "test_check_market_ready",
+      "purpose": "check_market_ready 的单元测试；覆盖补丁、版本、entry、zip 路径",
+      "kind": "test",
+      "lang": "python",
+      "entry": "scripts/test_check_market_ready.py",
+      "test": "",
+      "target": "",
+      "last_verified": "2026-12-07"
+    },
+    {
+      "name": "test_mail_tools",
+      "purpose": "邮件配置与筛选工具的单元测试；不联网",
+      "kind": "test",
+      "lang": "python",
+      "entry": "scripts/test_mail_tools.py",
+      "test": "",
+      "target": "",
+      "last_verified": "2026-12-07"
     }
   ],
   "history": [
@@ -353,6 +427,11 @@
       "date": "2026-12-06",
       "version": "0.0.15",
       "reason": "补充模型行为型 App 的提示注入规则"
+    },
+    {
+      "date": "2026-12-07",
+      "version": "0.0.16",
+      "reason": "市场轨道/补丁试验轨道、能力缺口 issue、市场自检、审核邮件与本机 IMAP 工具"
     }
   ],
   "schema": 2,

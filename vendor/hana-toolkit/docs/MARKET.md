@@ -3,6 +3,11 @@
 市场是审核制：作者发 Release，然后向 `liliMozi/hana-marketplace` 提 PR 登记。
 市场仓库不接收源码或安装包上传，只记录「哪个仓库、哪个 tag、哪个 sha256」。
 
+> 投稿前先跑 [market-self-check.md](../../../references/market-self-check.md) 和
+> `py -3 scripts/check_market_ready.py --app <app-dir> --dist <dist-dir>`。
+> `liliMozi/openhanako` 不接受 PR；能力缺口 issue 只写 Spec，不写实现、代码或补丁。
+> 同一 App 的开放 PR 未合并时，在原分支更新 tag/sha256/readme，不重复开 PR。
+
 ## 1. 用官方打包器
 
 ```bash
@@ -70,6 +75,8 @@ git push --force-with-lease -u origin enroll/<app-id>-<version>
 - `readme` 是审核版介绍；发布后不再从作者 URL 活取，改介绍也要走 PR。
 - 一个 PR 只登记一个扩展。
 - 不要改 `index.v2.json`，也不要改市场工作流。
+- 原 PR 还没合并时，后续版本直接在同一分支更新 `tag`、`sha256`、`readme`；
+  已合并或维护者要求时再开新 PR。
 
 ## 4. PR 正文
 
@@ -83,6 +90,8 @@ git push --force-with-lease -u origin enroll/<app-id>-<version>
 ## 5. 校验与合并
 
 - 市场 CI 会跑 `validate-pr`：下载 Release、核对身份、大小与 SHA-256。
+- 投稿前按市场仓库的 `skills/market-self-check/SKILL.md` 自检；本工作流用
+  `scripts/check_market_ready.py` 做静态预检。
 - 只读本地检查可跑市场仓库的 `scripts/extension-market-sync.mjs --check`。
 - 本地检查要带 `GITHUB_TOKEN`（只读即可）；不带时常被 GitHub API 限流成 403，
   看起来像包有问题。输出 `index would change` 且没有具体失败项才算通过。
@@ -102,3 +111,4 @@ git push --force-with-lease -u origin enroll/<app-id>-<version>
 | 条目找不到 | `id` 与 entry、zip、registry 有一处不一致 |
 | 同版本装不上 | 同版本资产被替换；升版本重发 |
 | 包体异常大 | 官方打包器把 `.git`、`dist`、测试目录一起收进去了；先复制干净目录再打包 |
+| 审核要求删静默 skills 写入 | 改用包根 `skills/`，删启动时复制到 `<HANA_HOME>/skills/` 的逻辑 |

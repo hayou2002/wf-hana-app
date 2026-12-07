@@ -3,6 +3,9 @@ __pycache__/
 .env
 .env.*
 !.env.example
+mail.local.json
+mail.json
+work/
 *.log
 .DS_Store
 Thumbs.db

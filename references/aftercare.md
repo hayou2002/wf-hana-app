@@ -7,6 +7,9 @@
 - 本地 `dist` 只留当前版本，旧包移进归档；`dist-market` 不提交。
 - 一次性调试脚本移出仓库，或加进 `.gitignore`。
 - 更新 App 的 README：装什么、怎么配、有什么限制、怎么更新。
+- 补丁试验轨道：更新 `docs/CAPABILITY-GAPS.md`，写清 issue、迁移条件和是否已迁回官方入口。
+- 审核反馈：更新 `docs/REVIEW-FEEDBACK.md`，逐条状态和对应 Release。
+- 市场投稿：保存 `check_market_ready.py` 与六节自检结果；自检通过也要注明“不等于审核通过”。
 
 ## 2. 盘点可回沉项
 
@@ -62,6 +65,7 @@ npm test
 
 - `docs/REUSABLE-PARTS.md` 加一行：能力 / 位置 / 适合解决什么 / 使用边界。
 - `docs/DEV-NOTES.md` 追加编号条目：现象、根因、修法、验证。
+- 同一类审核反馈第二次出现，写进 `habits.md` 或 `market-self-check.md`，不要只留在邮件里。
 - 工具箱有实质变化就升 `package.json` 版本；只改错别字不升。
 
 ## 7. 反哺工作流
