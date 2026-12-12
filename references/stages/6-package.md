@@ -18,6 +18,26 @@ py -3 <技能目录>/scripts/check_market_ready.py --app <app-dir>
 要投稿时再按 [市场自检](../market-self-check.md) 过六节。预检只做静态检查，
 不执行 App 代码，也不代替维护者审核。
 
+当前 Hana 1.6.66 的官方校验与打包入口（与 HANA 同版本，优先用这一套）：
+
+```bash
+node <技能目录>/vendor/hana-app-creator/scripts/check_env.mjs --capability scaffold --capability tools
+node <技能目录>/vendor/hana-app-creator/scripts/validate_app.mjs --dir <app-dir> --json
+node <技能目录>/vendor/hana-app-creator/scripts/validate_app.mjs --dir <app-dir> --smoke --json
+node <技能目录>/vendor/hana-app-creator/scripts/pack_app.mjs --dir <app-dir> --publisher "<Publisher>" --out <dist-dir>
+```
+
+在非 HANA 托管终端里跑官方工具时，先设置 `HANA_APP_TOOLS_ROOT` 指向当前 Server 目录
+（例如 `<HANA_HOME>\artifacts\server\<版本>`）；HANA 自己管理的终端已带此变量，不用手动设。
+
+静态校验通过不等于启动通过；`--smoke` 会真正启动 AppHost，UI App 还会走真实资源路由。
+没有测试到的能力要在交付记录里写明，不能拿静态通过冒充全量验收。
+卡片交互、真实会话、文档预览和 HostSurface 工作区再按官方
+`vendor/hana-app-creator/references/builder.md` 在 Hana Builder 里过一遍；`--smoke` 不等于完整交互验收。
+
+本地快速包仍可用工具箱的命令；要上市场时以官方 `pack_app.mjs` 生成的 zip 与
+`.entry.json` 为准。
+
 ```bash
 node <技能目录>/vendor/hana-toolkit/tools/pack-app.mjs --app <app-dir> --list --json
 node <技能目录>/vendor/hana-toolkit/tools/pack-app.mjs --app <app-dir> --out <dist-dir>

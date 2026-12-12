@@ -8,8 +8,9 @@
 1. 读本机 `<HANA_HOME>/artifacts/server/<版本>/APPS.md`，以当前安装版本为准。
 2. 查 [SDK 能力表](sdk-capability-table.md) 和官方 SDK 类型。
 3. 搜 `liliMozi/openhanako` 现有 issue，避免重复。
-4. 先尝试组合官方入口：卡片、`contributes.ui.*`、`ctx.composer.insertText`、
-   `ctx.audio`、`ctx.inputStatus`、`ctx.media`、`contributes.providers`。
+4. 先尝试组合官方入口：卡片、`contributes.ui.*`、`sdk.routes`、`sdk.network.fetch`、
+   `sdk.tasks`、`sdk.runtime`、`sdk.media`、`sdk.publicData`、`sdk.casualDriver`、
+   `sdk.composer.insertText`、`sdk.audio`、`sdk.inputStatus`、`contributes.providers`。
 5. 仍不够，才记录缺口；需要先验证时再做最小补丁。
 
 ## 补丁试验的边界
@@ -20,14 +21,15 @@
 - 市场自检的「v2 宿主边界」「工程安全」「权限与网络最小化」三节，
   就是补丁审计表。
 
-## 官方计划中的能力
+## 已落地能力（1.6.66）
 
-有些缺口官方已经在补，不要急着做长期绕路：
+下面两项已经不是缺口，直接用正式字段，不要再写绕路：
 
 - `contributes.providers[].icon`：包内 `ui/` 相对路径静态图标；
 - `contributes.providers[].capabilities.media.speechRecognition`：静态声明语音识别能力。
 
-先留最小实现或暂缓，关注 Hana / App SDK 更新；开放后删绕路、改正式声明。
+背景任务、托管运行时、跨 App 数据也已经有官方入口：分别查
+`sdk.tasks`、`sdk.runtime`、`sdk.publicData`，不要再自建守护进程或私有 IPC。
 
 ## 记录到 App 的 `docs/CAPABILITY-GAPS.md`
 
@@ -35,8 +37,10 @@
 | --- | --- | --- | --- | --- | --- |
 | 输入框旁加按钮 | 渲染层 DOM 注入 | `contributes.ui.inputStatus` 或 `messageActions`；顶栏入口暂无 | `inputStatus` 可放输入栏下方 | #2309（相关） | 官方开放顶栏/输入栏扩展点 |
 | 隐藏原生话筒 | DOM 隐藏 + 状态同步 | `app/ui.microphone` + 自有录音 UI | 用官方麦克风权限 + 卡片录音 | 无 | 用官方入口替代 |
-| 写入输入框 | DOM 操作 | `app/session.composer-write` | `ctx.composer.insertText` | 无 | 已官方，直接迁移 |
-| 播放音频 | 自建播放器 | `app/audio.play` | `ctx.audio.enqueue` / `stop` | 无 | 已官方，直接迁移 |
+| 写入输入框 | DOM 操作 | `app/session.composer-write` | `sdk.composer.insertText` | 无 | 已官方，直接迁移 |
+| 播放音频 | 自建播放器 | `app/audio.play` | `sdk.audio.enqueue` / `stop` | 无 | 已官方，直接迁移 |
+| 后台常驻任务 | 自建守护进程 | `app/tasks.manage` | `sdk.tasks` | 无 | 已官方，直接迁移 |
+| 跨 App 共享数据 | 自建文件/端口 | `app/public-data.publish` / `.read` | `sdk.publicData` | 无 | 已官方，直接迁移 |
 
 表里每行都要能回答：**补丁碰了宿主什么、官方应该提供什么、现在有没有替代、
 issue 在哪、什么条件下删补丁。**

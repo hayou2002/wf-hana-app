@@ -12,7 +12,8 @@
 后端按 Hana App 的约定写路由。卡片前端用共用工具，不要自己再写一遍：
 
 写功能前先在 [SDK 能力表](../sdk-capability-table.md) 搜一次能力名或 API 名：
-有公开入口就直接用；没有或不够用，就用补丁补足，不要因为表里没有就停住。
+有公开入口就直接用；没有或不够用，先记录缺口并判断是否走补丁试验轨道，市场轨道不要用补丁绕过。
+新代码用 `defineApp(async sdk => ...)` 和 `sdk.*` 领域方法；`apply(ctx)` / `HanaPluginContextV2` 只用于兼容旧代码。
 
 ```js
 import { createCardKit } from "./hana-card.js";
@@ -28,7 +29,13 @@ const kit = createCardKit({
 它给到：`get/post/put/del` 调路由（自动把业务错误抛成 Error）、
 `setBusy` 按钮忙碌态、`notify` 顶部提示、`setHint` 字段校验、`formatBytes` 等格式化。
 
-三条容易返工的规则：
+新版 SDK 常用域：`sdk.tools`、`sdk.routes`、`sdk.network.fetch`、`sdk.config`、`sdk.storage`、
+`sdk.sessions`、`sdk.agents`、`sdk.tasks`、`sdk.runtime`、`sdk.media`、`sdk.publicData`、
+`sdk.documents`、`sdk.windows`、`sdk.environments`、`sdk.instances`、`sdk.surfaces`。
+具体签名查能力表，不要猜；要做原生窗口、隔离环境或 HostSurface 工作区，先读官方
+`vendor/hana-app-creator/references/builder.md`，不要自建桥。
+
+四条容易返工的规则：
 
 1. `hana.api.fetch(path)` 里的 path 是**相对 App 路由**的，写 `/state`，
    不要带 `/api/apps/...` 前缀。
@@ -52,6 +59,7 @@ const kit = createCardKit({
 
 如果 App 要扫描大量外部文件或生成很多 HTML 预览：
 
+- 优先用 `sdk.runtime` 托管 Node/命令运行；需要原始执行时才申请 `app/process.spawn`；
 - 把扫描和解析放进只读子进程，目录结果与解析结果在子进程内缓存；
 - 一个模板只读一次，解析、健康检查和体积统计共用同一份内容；
 - 列表重渲染按稳定 id 复用 DOM，已加载的 iframe 不要跟着重建；

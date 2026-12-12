@@ -163,6 +163,62 @@ class CheckerTests(unittest.TestCase):
             self.assertIn("ZIP_PATH", codes(findings))
 
 
+    def test_sdk_network_fetch_counts_as_network(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            app = make_app(Path(tmp), network={"allowedHosts": ["api.example.com"]})
+            (app / "index.js").write_text(
+                "await sdk.network.fetch('https://api.example.com');\n",
+                encoding="utf-8",
+            )
+            findings = MODULE.Checker(app).run()
+            self.assertNotIn("UNUSED_NETWORK", codes(findings))
+
+    def test_provider_icon_is_supported(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            app = make_app(Path(tmp))
+            (app / "ui" / "providers").mkdir(parents=True)
+            (app / "ui" / "providers" / "icon.png").write_bytes(b"png")
+            manifest = json.loads((app / "manifest.json").read_text(encoding="utf-8"))
+            manifest["contributes"]["providers"] = [
+                {
+                    "id": "demo",
+                    "displayName": "Demo",
+                    "authType": "none",
+                    "capabilities": {"chat": {}},
+                    "icon": "providers/icon.png",
+                }
+            ]
+            (app / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            findings = MODULE.Checker(app).run()
+            self.assertNotIn("PROVIDER_ICON_PENDING", codes(findings))
+            self.assertNotIn("PROVIDER_ICON_FILE", codes(findings))
+
+    def test_provider_icon_missing_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            app = make_app(Path(tmp))
+            manifest = json.loads((app / "manifest.json").read_text(encoding="utf-8"))
+            manifest["contributes"]["providers"] = [
+                {
+                    "id": "demo",
+                    "displayName": "Demo",
+                    "authType": "none",
+                    "capabilities": {"chat": {}},
+                    "icon": "providers/missing.png",
+                }
+            ]
+            (app / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            findings = MODULE.Checker(app).run()
+            self.assertIn("PROVIDER_ICON_FILE", {item.code for item in levels(findings, "FAIL")})
+
+    def test_scaffold_sdk_copy_is_not_warned(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            app = make_app(Path(tmp))
+            sdk = app / "sdk" / "app-contract"
+            sdk.mkdir(parents=True)
+            (sdk / "server-client.js").write_text("export const x = 1;\n", encoding="utf-8")
+            findings = MODULE.Checker(app).run()
+            self.assertNotIn("SDK_COPY", codes(findings))
+
 if __name__ == "__main__":
     program = unittest.main(exit=False)
     code = 0 if program.result.wasSuccessful() else 1

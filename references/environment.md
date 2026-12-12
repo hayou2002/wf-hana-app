@@ -2,7 +2,7 @@
 
 > 由 wf-maker 生成，请勿手改；要改就改 `sources.json` 后重跑 `wf.py env`。
 
-更新时间：2026-12-06
+更新时间：2026-12-12
 
 ## 开工前自检
 
@@ -17,16 +17,18 @@
 
 | 技能 | 版本 | 关系 | 来源 | 安装方式 | 用途 |
 | --- | --- | --- | --- | --- | --- |
-| hana-app-creator | — | 内置 | 内置副本 | 随工作流内置（vendor/hana-app-creator） | 阶段 1/2：脚手架、SDK 与打包校验 |
-| hana-toolkit | — | 内置 | 内置副本 | 随工作流内置（vendor/hana-toolkit） | 阶段 4/5/6/9：卡片、补丁、打包、回沉与上游跟随 |
-| wf-design | 0.0.1 | 引用 | GitHub hayou2002/wf-design | npx --yes skills add hayou2002/wf-design | 阶段 3：卡片界面需要视觉判断时走设计流程 |
-| wf-github-ops | 0.0.2 | 引用 | GitHub hayou2002/wf-github-ops | npx --yes skills add hayou2002/wf-github-ops | — |
+| hana-app-creator | 1.6.66-beta | 内置 | 内置副本 | 随工作流内置（vendor/hana-app-creator） | 阶段 1/2：脚手架、SDK、官方参考与打包校验（随 HANA 1.6.66 更新） |
+| hana-toolkit | 0.0.11 | 内置 | 内置副本 | 随工作流内置（vendor/hana-toolkit） | 阶段 4/5/6/9：卡片、补丁、打包、回沉与上游跟随 |
+| market-self-check | — | 只写步骤 | https://github.com/liliMozi/hana-marketplace/blob/main/skills/market-self-check/SKILL.md | 在线读取；与官方冲突时以官方为准 | 阶段 6/8：投稿前市场自检 |
+| openhanako-issue-rules | — | 只写步骤 | https://github.com/liliMozi/openhanako/blob/main/CONTRIBUTING.md | 在线读取；Feature 只写 Spec，不写实现 | 阶段 5b：能力缺口 issue 与升级路径 |
+| wf-design | 0.1.3 | 引用 | GitHub hayou2002/wf-design | npx --yes skills add hayou2002/wf-design | 阶段 3：卡片界面需要视觉判断时走设计流程 |
+| wf-github-ops | 0.0.3 | 引用 | GitHub hayou2002/wf-github-ops | npx --yes skills add hayou2002/wf-github-ops | 阶段 7：上传仓库并发版 |
 
 ## 系统依赖
 
 | 依赖 | 版本 | 用途 | 来源 | 安装 / 检查 |
 | --- | --- | --- | --- | --- |
-| Hana 桌面版 | — | 安装、运行与验证扩展 App | ⚠ 未登记来源 | 安装：从官方渠道安装 Hana；检查：确认 <HANA_HOME>/artifacts/renderer 存在 |
+| Hana 桌面版 | 1.6.66-beta | 安装、运行与验证扩展 App；当前适配 1.6.66-beta | ⚠ 未登记来源 | 安装：从官方渠道安装 Hana；检查：确认 <HANA_HOME>/artifacts/renderer 存在 |
 
 ## 自定义配置
 
@@ -42,7 +44,7 @@
 
 ## 内置副本
 
-- `vendor/hana-app-creator`（入口 ENTRY.md）：排除 0 个凭据文件，改写 0 处本机绝对路径
+- `vendor/hana-app-creator`（入口 ENTRY.md）：排除 1 个凭据文件，改写 0 处本机绝对路径
 - `vendor/hana-toolkit`（入口 README.md）：排除 0 个凭据文件，改写 1 处本机绝对路径
 
 ## 恢复步骤

@@ -1,8 +1,8 @@
 # 市场投稿自检（Market Self-Check）
 
 > 官方来源：`liliMozi/hana-marketplace` 的 `skills/market-self-check/SKILL.md`
-> （2026-12-07 上线，Apache-2.0）。本文件是工作流内的执行版；与官方原文或
-> `CONTRIBUTING.md` 冲突时，以官方为准。自检通过不等于审核通过，也不等于已经上架。
+> （Apache-2.0；2026-12-12 按 Hana 1.6.66 复核）。本文件是工作流内的执行版；与
+> 官方原文或 `CONTRIBUTING.md` 冲突时，以官方为准。自检通过不等于审核通过，也不等于已经上架。
 
 ## 什么时候跑
 
@@ -44,9 +44,14 @@
 - 禁止静默写入全局 `<HANA_HOME>/skills/`、宿主配置或系统自启动项。
 - App 需要自带技能时，用包根 `skills/`；不要启动时复制到全局技能目录。
 - 禁止 v1 插件目录结构或兼容写法；新 App 必须 `manifestVersion: 2`。
-- 官方入口优先：`contributes.ui.*`、`contributes.cards`、`ctx.routes`、
-  `ctx.composer.insertText`、`ctx.audio`、`ctx.inputStatus`、`ctx.media`、
-  `contributes.providers` 等。
+- 官方入口优先：`contributes.cards`、`contributes.ui.*`、`sdk.routes`、
+  `sdk.network.fetch`、`sdk.inputStatus`、`sdk.tasks`、`sdk.runtime`、
+  `sdk.media`、`sdk.notifications`、`sdk.composer`、`sdk.audio`、
+  `sdk.windows`、`sdk.environments`、`sdk.surfaces` 等；新代码用 `defineApp` + `sdk.*`。
+- 跨 App 共享数据用 `sdk.publicData`；外部聊天桥接用 `sdk.casualDriver`；
+  MCP 管理用 `sdk.mcp`；不要自建 IPC 或绕过宿主。
+- `contributes.providers[].icon` 与 `capabilities.media.speechRecognition`
+  已经是 1.6.66 的正式字段，不要再按“官方计划中”绕路。
 - 宿主没开放的能力：收敛到现有官方入口，或按
   [能力缺口流程](capability-gaps.md) 提 issue；不要补丁绕过。
 

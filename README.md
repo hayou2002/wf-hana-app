@@ -1,6 +1,6 @@
 # wf-hana-app
 
-> 当前版本：`0.0.16`（2026-12-07）
+> 当前版本：`0.0.17`（2026-12-12）
 
 <p align="center">
   <img src="assets/readme/hero.svg" width="100%"
@@ -13,6 +13,11 @@
 它是工作流，不是组件库。写 SDK 细节交给 `hana-app-creator`，做视觉交给
 `wf-design`，整理仓库与发版交给 `wf-github-ops`。脚手架、补丁、卡片样式、
 打包和自检工具已经内置在 `vendor/`；后两个技能不装也能走，只是对应阶段要你自己找工具。
+
+> 当前适配 Hana `1.6.66-beta` / App SDK `1.6.66`。内置 `hana-app-creator` 已同步
+> 官方最新分层参考，覆盖 `sdk.tasks`、`sdk.runtime`、`sdk.publicData`、
+> `sdk.notifications`、`sdk.windows`、`sdk.environments`、输入面板、托管服务卡、
+> HostSurface 工作区与预览文档等新版能力；交互验收可走 Hana Builder。
 
 ## 先选轨道
 
@@ -35,8 +40,8 @@
 | 想清楚 | 一句话目标、能力清单、路线与入口推荐 | 目标给你确认 |
 | 搭骨架 | 能装进 Hana、能打开的空壳 | 空壳给你看 |
 | 定设计 | 承载形式、区块、窄画布与状态方案 | 结构给你确认 |
-| 写功能 | 路由、卡片、配置持久化都能跑通 | 你试用一次 |
-| 接入宿主界面 | 官方按钮/状态/麦克风/输入框/音频，或标记清楚的补丁原型 | 官方入口真实点一次 |
+| 写功能 | 官方 SDK + 卡片工具库；路由、卡片、配置持久化都能跑通 | 你试用一次 |
+| 接入宿主界面 | 官方按钮/状态/麦克风/输入框/音频/通知/输入面板，或标记清楚的补丁原型 | 官方入口真实点一次 |
 | 打包验证 | 干净 zip + 市场自检无 FAIL + 运行页确认新版本 | 你实际装一遍 |
 | 发版 / 上商店 | Release 附件一致；市场登记 PR；开放 PR 直接更新 | 推送前看清单 |
 | 审核反馈 | 用户粘贴审核邮件，逐条拆解、修改、重新发版 | 回复前给你看 |
@@ -75,6 +80,11 @@
 | 补丁试验（仅本地，不可投稿） | `patch/` + `docs/SMART-PATCH.md` |
 | 检查补丁还在不在（仅补丁轨道） | `tools/verify-inject.mjs` |
 | 打安装包、预检清单、检查图标槽位 | `tools/pack-app.mjs` + `tools/check-app-icons.mjs` |
+| 查新版 SDK 能力与 capability 词 | [`references/sdk-capability-table.md`](references/sdk-capability-table.md) |
+| 官方脚手架与分层 SDK 参考 | `vendor/hana-app-creator/ENTRY.md` + `vendor/hana-app-creator/references/` |
+| 官方参考按需路由 | `references/official-references.md`（只读当前任务需要的一份） |
+| 后台任务、托管运行时、跨 App 数据 | `sdk.tasks`、`sdk.runtime`、`sdk.publicData`（先查能力表） |
+| 原生窗口、隔离实例、HostSurface 工作区 | `sdk.windows`、`sdk.environments`、`sdk.instances`、`sdk.surfaces`（先查能力表 + `builder.md`） |
 | 市场投稿自检 | `scripts/check_market_ready.py` + `references/market-self-check.md` |
 | 能力缺口与 issue | `references/capability-gaps.md` |
 | 审核反馈邮件 | `references/review-feedback.md` + `references/review-mail-intake.md` |
@@ -105,8 +115,8 @@ npx skills add hayou2002/wf-hana-app
 ## 依赖与环境
 
 内置 `hana-app-creator` 与 `hana-toolkit`；`wf-design`、`wf-github-ops` 是可选引用。
-打包验证阶段需要 Hana 桌面版；工具箱测试需要 Node.js 20+；市场自检建议 Node 26.13.1；
-静态检查和邮件工具需要 Python 3.10+：
+打包验证阶段需要 Hana 桌面版（当前适配 1.6.66-beta）；工具箱测试需要 Node.js 20+，
+Hana 1.6.66 服务端自带运行 Node；市场自检建议 Node 26.13.1；静态检查和邮件工具需要 Python 3.10+：
 
 ```bash
 cd vendor/hana-toolkit && npm test

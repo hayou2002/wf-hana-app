@@ -1,10 +1,10 @@
 {
   "workflow": "wf-hana-app",
   "title": "Hana 扩展应用开发",
-  "route": "Hana 扩展应用开发、卡片界面、给 Hana 加按钮、打包上架",
+  "route": "Hana 扩展应用开发、卡片界面、给 Hana 加按钮、后台任务、托管运行时、打包上架",
   "status": "active",
   "created": "2026-11-29",
-  "updated": "2026-12-07",
+  "updated": "2026-12-12",
   "sources": [
     {
       "name": "hana-app-creator",
@@ -15,38 +15,25 @@
         "root": "library",
         "rel": "hana-app-creator",
         "url": "https://github.com/liliMozi/openhanako",
-        "install": "随 Hana 桌面版安装（<HANA_HOME>/skills/hana-app-creator）"
+        "install": "随 Hana 桌面版安装（<HANA_HOME>/skills/hana-app-creator）",
+        "version": "1.6.66-beta"
       },
-      "recorded": "2026-12-04",
-      "uses": "阶段 1/2：脚手架、SDK 与打包校验",
-      "digest": "sha256:1307d79cdbddae242282dbe85e6ecf5574bedb3cf654e52644ae842f28ade7c2",
-      "files": {
-        "agents/openai.yaml": "sha256:240c3c3d2734c50fa7a13efc71feaa4ed43a5867ff7bded63ee82e5260da45ae",
-        "assets/icon.png": "sha256:6af726d6b7724726ae67dfb8e905e17fdb054cd92bb3a9a52b8ca2ef8e7a30fc",
-        "assets/sdk/hana-app-sdk.tgz": "sha256:3798c21f0a79051e5ceac02c3fcbef43295ee85d5fcb4e0e29cd9bd45a909afd",
-        "assets/sdk/hana-plugin-components-0.0.0.tgz": "sha256:4bd6e5a77e54a66de98dfe14a7d6e5e8a409df5fb81016bfa4475655a7517169",
-        "assets/sdk/hana-plugin-protocol-0.0.0.tgz": "sha256:b23927f0523647b5f9c4e21df7fa860842364ff9a982f5b3c1e600d4c04c8935",
-        "assets/sdk/hana-plugin-sdk-0.0.0.tgz": "sha256:33de3cab52013ffce4081e19340e9ad0f284810ef62bf531e4789276722fdbb9",
-        "assets/sdk/source-manifest.json": "sha256:6e774ba084f5c570542dd8bab38fd3be7a5098b253a078f04b5e8b2b4879c2d1",
-        "references/builder.md": "sha256:9b88bb1742d6bd860b03b75632731b2312df8f900b8ede2f1dd6b563d7c11050",
-        "scripts/author_tools.mjs": "sha256:e8f38c2347bb5fa557184bb66ddebd3d22d9be8e3606620145b4161799f1bb29",
-        "scripts/build_index.mjs": "sha256:0d78fa3b5ec87c751349a2db35caff365510284a645f53241f31f64821cdec0c",
-        "scripts/check_env.mjs": "sha256:1364dc38c1a096d1f52b2ce6c5d63c3778f8c89063aa645d98d75db1c066b0bb",
-        "scripts/create_hana_app.py": "sha256:19f34a07586b9ec124a1a2da59b8b8792861501e3c76a79dcbbdcdc28682c5b7",
-        "scripts/pack_app.mjs": "sha256:913f316f5e4744702aa6b6f7badb6bb869e4810daf08a1336e21b987436f37c2",
-        "scripts/validate_app.mjs": "sha256:5a819e815cf877659a827a0aeee363ef8cca1fbce59b96bbffbbd5c8a92cca1c",
-        "SKILL.md": "sha256:2035cf0d896742a81f446f4228aba42b7a08caa1460990e48f5e83ab1ea714a8"
-      },
+      "recorded": "2026-12-12",
+      "uses": "阶段 1/2：脚手架、SDK、官方参考与打包校验（随 HANA 1.6.66 更新）",
+      "digest": "sha256:5cde19f05e175c59a2268b0545b2e37e04d278e554425bba1fb79f0cb5701bf4",
       "bundle": {
         "dir": "vendor/hana-app-creator",
         "entry": "ENTRY.md",
-        "digest": "sha256:e9ece7489d9ada6bdd8fcd7189bcc8cb0d62e9df62c06ce6d6e5f898acdd630d",
-        "file_count": 15,
-        "excluded": [],
+        "digest": "sha256:0a6e971a03dd4c704e7d123e226399c69f53326d4b133909bcd5074677859336",
+        "file_count": 20,
+        "excluded": [
+          "agents/openai.yaml"
+        ],
         "renames": {
           "SKILL.md": "ENTRY.md"
         },
-        "rewrites": 0
+        "rewrites": 0,
+        "excluded_reason": "宿主适配器，不属于 Hana 工作流通用包；避免宿主品牌路径校验失败"
       }
     },
     {
@@ -61,25 +48,26 @@
         "repo": "hayou2002/wf-hana-app",
         "subpath": "vendor/hana-toolkit",
         "url": "https://github.com/hayou2002/wf-hana-app",
-        "install": "随 wf-hana-app 仓库提供（vendor/hana-toolkit）"
+        "install": "随 wf-hana-app 仓库提供（vendor/hana-toolkit）",
+        "version": "0.0.11"
       },
-      "recorded": "2026-12-06",
+      "recorded": "2026-12-12",
       "uses": "阶段 4/5/6/9：卡片、补丁、打包、回沉与上游跟随",
-      "digest": "sha256:3a23ac0d4f1f701d9a58791a417db697f45fb427b9cd2390a8973473eb0a668d",
+      "digest": "sha256:2e42234f2ff3d89d51173ba21238be626a594ee363572605d9d8d3774c35853e",
       "files": {
         "assets/readme/hero.svg": "sha256:239f10cba2e25c11975229d3703c5dd2c4e398c71f7292d45c2ee3f0d2894064",
         "docs/APP-UPDATE-SAFETY.md": "sha256:32167c513486c29ebf87efe372a5d2a3a048d2c956d479c49c0f86cbd16d0c99",
         "docs/assets/layout-model.svg": "sha256:627403d127049614b56c6421c4b3ab547ab754ea212bce81fcd3ab66c1d4a341",
         "docs/DEV-NOTES.md": "sha256:3a1a5ef7ec19ae951fd582e7b8a6fe1080082c8523c32198fcbc19cfc20f25b2",
-        "docs/HARVEST.md": "sha256:557d4cd8c5e43961f6ae0c1b9730c9aceac6744d96458bcdbe017f1bf0b66214",
-        "docs/ICON-SLOTS.md": "sha256:a6a417afa9eb531829f49f4dd2f2c6e3e58586e9602edaf4697493c92c865d95",
+        "docs/HARVEST.md": "sha256:8fa8551c283fc103aa34a60c1acbd76c3148e0ed7eb03866595a75f7b6a95043",
+        "docs/ICON-SLOTS.md": "sha256:169b5b217a1d5dbd4c154ffc5485c10339c0d198f25b22b9857e6706378ff3d2",
         "docs/LAYOUT-MODEL.md": "sha256:6f04dff3f1077bf99c4ca48c3386c61610d5b12bda048c37ece02902f124ee50",
         "docs/MARKET.md": "sha256:62040fad47cf1381ea52ddbbc1697cc7e0b80ff3e689b559e582f334a04ef68f",
         "docs/REUSABLE-PARTS.md": "sha256:96aeb07515df7d8003e93754196b3feea150cad5eb09abe16ca6f14bc071e7c2",
         "docs/RUNTIME-NOTES.md": "sha256:e63ce12da0da0b2411df86dd72246a43d4250eec4e0b4c93893eb66da8db537d",
-        "docs/SMART-PATCH.md": "sha256:25fde6ea33d702d69cd526e1cef1b8a783a94c299d2249576d9a74ab6509787d",
+        "docs/SMART-PATCH.md": "sha256:80e7befee906b8d97236d71afaf6ec3ce7653d5ef804b23df29027ad536d884d",
         "docs/STREAMING-ASR.md": "sha256:2db1ff8c2e357008622b6f3a45a59917fea35917bb6a632e30236bc05e21aa0a",
-        "docs/STREAMING-TTS.md": "sha256:ecee658650228ccbc14e2b01d5db98078bf5e4232896346d7e4edeaccdc6fa57",
+        "docs/STREAMING-TTS.md": "sha256:23ee4da2ca88ba9da4778b664bcde899f23cbc3d89ffef6985ffaa73f9e9de63",
         "docs/UI-NOTES.md": "sha256:5c6a4653802330751297c2a4a1283a46b063cce1a8ae064927eee1f6d49d81b9",
         "docs/UPSTREAM-SYNC.md": "sha256:9b654d7cf971218888df838425830e3efdf3f6939d3e51eb8e33987b15ff1b7d",
         "lib/card-center-seed.mjs": "sha256:f4c14a8d987ac7f4588ae5c7569886aae858a2e4a19ce06947bbae11cb75fd75",
@@ -104,10 +92,10 @@
         "patch/test/fake-dom.mjs": "sha256:1d0dbaa418d3acc30c63283fc19b5a4092516473a5fff3f34238a5cb4a9a09d4",
         "patch/test/hana-patch.test.mjs": "sha256:f65a2f3331121344fc78bc53eaf7026287f813388c9aaa3a0fcd4204de37dbb9",
         "patch/test/smart-patch.test.mjs": "sha256:06673342db944d6d1621746f0281b6830bfa1223b4d2dbe24fe676b340f9515a",
-        "patch/test/sync.test.mjs": "sha256:55ef3e0b0adedd33c6dc97417a9cb225c8c8d20e4a1d78d954db76f31af8565c",
+        "patch/test/sync.test.mjs": "sha256:853955a3357a001160ca8e37c57fb6f78d9e74c80d9998626e4658e9f40165eb",
         "patch/test/version-bundle.test.mjs": "sha256:c451cd3f7007355e17bfae412e027aed4ab6c3ae0b90353fd58fafe6528033c0",
         "patch/version.mjs": "sha256:a47e2152ebeefedf9475c807225b450ddc5820b68f6cf72e168014aa6947d50a",
-        "SOURCE.md": "sha256:4fa8221efbcc614140722057db1d73f2e01208eabd02e75270e7651074e5f15f",
+        "SOURCE.md": "sha256:9f3d6a1a0aad66760b4210657da3fb461cb643d1b48187982262d3502fe01425",
         "tools/check-app-icons.mjs": "sha256:99ec902c619dc3bac076450aa59b9f5f7d51f359e6475da7b59b7ee305aa306c",
         "tools/check-app-icons.test.mjs": "sha256:b57238d372f2295281bd8ee7ce59d8e93693b657843db0d7fc44171913a41bc2",
         "tools/pack-app.mjs": "sha256:b287299dac24735d39cd3939b06020f6446e1034fe6c70095a8b25908bbefe69",
@@ -122,7 +110,7 @@
         "ui/detail-layout/detail-layout.js": "sha256:056c3d0d5d85d6bb114ee9c44b8915de5550f663c0795c8ae3333fbbb38106ff",
         "ui/detail-layout/example.html": "sha256:adf1df98f4beb85052ac6a9c0ef315e512f706718d979c3415d0d700da444607",
         "ui/detail-layout/README.md": "sha256:fbd5084dd497b367bc77e1ad8ff5ba86de1b9ae2e261f401d057ab13742082ed",
-        "ui/hana-card.css": "sha256:82d7287e0b5454992fc66dd80ef1bbbb3188632ba7cf3ae539974c557a5fb877",
+        "ui/hana-card.css": "sha256:f2d26f7183e5991cf2a04fbcdcd0ae3513b35f0c13432fd64f05e7ab086918c9",
         "ui/hana-card.js": "sha256:14a112dc4ddbc9ec99cf25c416688072fa1a860d6586bd77470e93d669eda85c",
         "ui/hana-card.test.mjs": "sha256:4560dc1f7ffe057bd9d13f9a9160b280c33db45e53095946ca8798ebdd14b67b",
         "ui/keyed-list.js": "sha256:ea7ef61b47c1980271505a8ed1949f071d2b099c979da128c85b729f5eec824f",
@@ -135,59 +123,11 @@
       "bundle": {
         "dir": "vendor/hana-toolkit",
         "entry": "README.md",
-        "digest": "sha256:21349d0ea3d39dddaa1aba3e6cdbca556769e9a58283a77ae0a55bf3a5cd0fd5",
+        "digest": "sha256:2e42234f2ff3d89d51173ba21238be626a594ee363572605d9d8d3774c35853e",
         "file_count": 64,
         "excluded": [],
         "renames": {},
         "rewrites": 1
-      }
-    },
-    {
-      "name": "wf-design",
-      "mode": "reference",
-      "source": {
-        "kind": "github",
-        "repo": "hayou2002/wf-design",
-        "subpath": "",
-        "commit": "",
-        "label": "magpie 库",
-        "root": "library",
-        "rel": "wf-design",
-        "version": "0.0.1"
-      },
-      "recorded": "2026-12-04",
-      "uses": "阶段 3：卡片界面需要视觉判断时走设计流程",
-      "digest": "sha256:6b06dc7b29c1473f34f7394789a6a74729712cb1a4689bd349566cf53ac3584e",
-      "file_count": 76
-    },
-    {
-      "name": "wf-github-ops",
-      "mode": "reference",
-      "source": {
-        "kind": "github",
-        "repo": "hayou2002/wf-github-ops",
-        "subpath": "",
-        "commit": "",
-        "label": "magpie 库",
-        "root": "library",
-        "rel": "wf-github-ops",
-        "version": "0.0.2"
-      },
-      "recorded": "2026-12-06",
-      "uses": "",
-      "digest": "sha256:194ff93a0e85d72162e10d173286c67fca1732b68f27b4e63e18f3cdd80abc0f",
-      "files": {
-        "assets/readme/hero.svg": "sha256:f1704d67b27ef2d4a212261cd1f5534533ecda10457bbba4d0120f3da2d39eff",
-        "references/constraints.md": "sha256:5a35118c7eaf09361df8fc7727cc39856fb787c1af796d028dd383535831cc77",
-        "references/environment.md": "sha256:9cef8a2c2281e2af0f102413316b9d56af141891da67ab73aebea7166fe8cdf4",
-        "references/habits.md": "sha256:4a09690e0340d3e07f3d988cea55b0953ea4e052591535eef1722ca87bbbfd96",
-        "references/hero.md": "sha256:e0eaf72887661838ed77b6ecce762e36eb2a7ba7fc03a4876cc6fb31e61da8d9",
-        "references/playbook.md": "sha256:d0d9bc68c37261c43fd513d129196078e2fb0caafc2e486fb7cc4bc79310e713",
-        "scripts/check_hero_svg.py": "sha256:e095ce92172937bf945729696fa949bcaacc6eefcb22303d035f8611325fe93a",
-        "scripts/gh_api.py": "sha256:ed9c74e8bb856ecda2fba80ed8ed7867825037306c4588a7460e6841fd2bea0c",
-        "scripts/gh_cli.py": "sha256:6cc199090e88d8ba82f4c9a874f853a3b075d57fbf90cc161e01f2c581e7d50e",
-        "scripts/repo_scan.py": "sha256:f366214db8e8990f44dddf37cdca862cdc455f3e0df9f0e0c50237b910622176",
-        "SKILL.md": "sha256:3c0c24811e2613d45d8fa511ced7f44b707d6044277a45d3079ff4e09b28ccc2"
       }
     },
     {
@@ -213,15 +153,67 @@
       },
       "recorded": "2026-12-07",
       "uses": "阶段 5b：能力缺口 issue 与升级路径"
+    },
+    {
+      "name": "wf-design",
+      "mode": "reference",
+      "source": {
+        "kind": "github",
+        "repo": "hayou2002/wf-design",
+        "subpath": "",
+        "commit": "",
+        "label": "magpie 库",
+        "root": "library",
+        "rel": "wf-design",
+        "version": "0.1.3"
+      },
+      "recorded": "2026-12-12",
+      "uses": "阶段 3：卡片界面需要视觉判断时走设计流程",
+      "digest": "sha256:694137f0b17d708e266d986be7c671b482631afb1f0d4d52ee6f724c0bb13145",
+      "file_count": 115
+    },
+    {
+      "name": "wf-github-ops",
+      "mode": "reference",
+      "source": {
+        "kind": "github",
+        "repo": "hayou2002/wf-github-ops",
+        "subpath": "",
+        "commit": "",
+        "label": "magpie 库",
+        "root": "library",
+        "rel": "wf-github-ops",
+        "version": "0.0.3"
+      },
+      "recorded": "2026-12-12",
+      "uses": "阶段 7：上传仓库并发版",
+      "digest": "sha256:65d65d64610a05837aced131ce13a900865cb3c18dc71961b4f97532168fccf0",
+      "files": {
+        "assets/readme/hero.svg": "sha256:66ace250ceaa266bdfababa716a6ad9da52db0f56765ba156d452c6a8287aba6",
+        "references/constraints.md": "sha256:e5c8047d9712969a8b58a43e622e41e80223d75afcad4378e222d8f09512df05",
+        "references/daily-git.md": "sha256:28b94df2a5a623963cbf621bf706d20aea37893fa1d20826dbc3550c56b31c46",
+        "references/environment.md": "sha256:0d839a31c24faecf7edeb8d7b1d7e34972bd9ba01957910780dbd139f5e95e40",
+        "references/habits.md": "sha256:c45f04176fe0ab843f5874deb39bf9b524a795c4ac539ec3504dbbd0b1fd48f4",
+        "references/hero.md": "sha256:1f19f158dbb4769447cf4a6b21799ddfddfb4e29d84223d8e9be73147dfd3e0e",
+        "references/playbook.md": "sha256:6da3d1c4acb2646b7045915eef9d6d4bdbe49895b1189cdbe50b3c6a8e81d5b7",
+        "scripts/check_deps.py": "sha256:5c9b1b08bcf2bd808bf182730395d19361fcb7ce7f9134ea4d9b0d0a55b88bb2",
+        "scripts/check_hero_svg.py": "sha256:e095ce92172937bf945729696fa949bcaacc6eefcb22303d035f8611325fe93a",
+        "scripts/gh_api.py": "sha256:ed9c74e8bb856ecda2fba80ed8ed7867825037306c4588a7460e6841fd2bea0c",
+        "scripts/gh_cli.py": "sha256:6cc199090e88d8ba82f4c9a874f853a3b075d57fbf90cc161e01f2c581e7d50e",
+        "scripts/repo_scan.py": "sha256:a5c6be7f9bb2f754e10e3f84464cd124f8546df20b9175ebc8bd57119f818716",
+        "SKILL.md": "sha256:cf187cb1223403dd00ccc26df1595371a9ea24c64617d04f9ea26308de276a81",
+        "tests/test_repo_scan.py": "sha256:044cff82300132c57ac3880b1ec58f17f0b2bf84eed02813e34e675478429ec7"
+      }
     }
   ],
-  "env_digest": "ad29e1ad2f6569d82bb171a17a5b9b10bab36b963aec74617e5030d3a1d75c46",
+  "env_digest": "3cdc3a0efeb84213c2144438e3ebe3bbe5e6045ba959c8e582c39b56cc6cc033",
   "system": [
     {
       "name": "Hana 桌面版",
-      "purpose": "安装、运行与验证扩展 App",
+      "purpose": "安装、运行与验证扩展 App；当前适配 1.6.66-beta",
       "install": "从官方渠道安装 Hana",
-      "check": "确认 <HANA_HOME>/artifacts/renderer 存在"
+      "check": "确认 <HANA_HOME>/artifacts/renderer 存在",
+      "version": "1.6.66-beta"
     }
   ],
   "scripts": [
@@ -432,9 +424,19 @@
       "date": "2026-12-07",
       "version": "0.0.16",
       "reason": "市场轨道/补丁试验轨道、能力缺口 issue、市场自检、审核邮件与本机 IMAP 工具"
+    },
+    {
+      "date": "2026-12-12",
+      "version": "0.0.17",
+      "reason": "适配 HANA 1.6.66-beta：同步官方 hana-app-creator 与分层参考；能力表改为 defineApp + sdk.* 新入口；补任务、运行时、窗口/实例/环境、公共数据、通知、输入面板与托管服务卡；新增官方参考路由；修正市场检查器 provider icon / sdk.network.fetch / scaffold SDK 判断"
+    },
+    {
+      "date": "2026-12-12",
+      "version": "0.0.17",
+      "reason": "审阅盖章：2026-12-12 按 Hana 1.6.66-beta 复核：官方 Creator 参考同步一致；defineApp + sdk.* 能力表、窗口/实例/环境、通知/输入面板、官方参考路由与阶段 6 环境变量说明已核对；validate/check/deps 与工作流测试通过"
     }
   ],
   "schema": 2,
-  "maker": "0.0.3",
-  "reviewed": "2026-12-06"
+  "maker": "0.0.6",
+  "reviewed": "2026-12-12"
 }

@@ -3,7 +3,7 @@ name: wf-hana-app
 description: "开发 Hana 扩展应用时先走这条：先判定市场轨道或补丁试验轨道，再查官方能力、搭骨架、写卡片与后端、接入官方界面、打包自检、发版上商店。触发场景：做个 Hana 扩展、给 Hana 加个卡片/小喇叭/麦克风按钮、把本地脚本做成 Hana App、Hana 插件打包上架。不用于只改已有 App 的一行文案或一个样式。"
 license: MIT
 metadata:
-  version: "0.0.16"
+  version: "0.0.17"
 ---
 
 # Hana 扩展应用开发
@@ -12,6 +12,7 @@ metadata:
 
 工作流不写 SDK 用法细节，也不写某一类 App 的专用做法。它决定**先做哪一步、这一步算不算完、什么时候必须停下来问**。能力入口查 [SDK 能力表](references/sdk-capability-table.md)，具体写法交给 `hana-app-creator` 和共用组件库。
 
+> 当前基线：Hana `1.6.66-beta`，App SDK `packedVersion 1.6.66-beta`。Hana 升级后先读本机 `<HANA_HOME>/artifacts/server/<版本>/APPS.md` 和 `hana-app-creator/assets/sdk/source-manifest.json`，再复核能力表；不要拿旧版 SDK 文档硬套。
 > 开工先跑 `py -3 scripts/check_deps.py --bootstrap`：齐全只回一行，缺项按提示装；之后不重复全量检查，真正缺依赖时跑 `--need 名字`。
 
 ## 什么时候用
@@ -21,7 +22,7 @@ metadata:
 - 做一个新的 Hana 扩展应用（有卡片界面、要装进 Hana、可能上市场）。
 - 把已有本地脚本或小工具改造成 Hana 扩展。
 - 移植或复刻外部项目，需要持续跟随它的规则包更新。
-- 给 Hana 自己的界面加东西：回复下面的按钮、顶栏开关、输入框旁的按钮。
+- 给 Hana 自己的界面加东西：回复下面的按钮、输入栏状态、输入框旁的按钮。
 - 已有扩展要发新版本、要上架、要处理审核反馈。
 
 不走这里，直接找对应技能：只改文案/颜色/间距直接改；只查 SDK API 读 `hana-app-creator`；只做视觉设计走 `wf-design`；只整理 Git 或只发 Release 走 `wf-github-ops`。
@@ -42,8 +43,9 @@ metadata:
 1. 读本机 `<HANA_HOME>/artifacts/server/<版本>/APPS.md`，以当前安装版本为准；Hana 升级后先复核。
 2. 查 [SDK 能力表](references/sdk-capability-table.md)，按功能或 API 名搜索。
 3. 搜 `liliMozi/openhanako` 现有 issue，避免重复提缺口。
-4. 先尝试组合官方入口：卡片、`contributes.ui.*`、`ctx.composer.insertText`、`ctx.audio`、`ctx.inputStatus`、`ctx.media`、`contributes.providers`。
-5. 仍不够：按 [能力缺口流程](references/capability-gaps.md) 记录、提 issue；市场包不得用补丁绕过。
+4. 先按功能域找官方入口：工具/命令/Hooks；卡片/整页/Function Panel；消息按钮/输入栏/companions/输入面板/横幅/通知；会话/Agent/角色/MCP；模型/媒体/Provider；后台任务/托管运行时；资源/文档/跨 App 数据；原生窗口/隔离实例/工作区。
+5. 新代码默认 `defineApp(async sdk => ...)` + `sdk.*` 领域方法；`ctx.*` 只用于兼容层或尚未封装的公开接口。
+6. 仍不够：按 [能力缺口流程](references/capability-gaps.md) 记录、提 issue；市场包不得用补丁绕过。官方 Creator 的分层参考按需读，路由见 [官方参考路由](references/official-references.md)；窗口/实例/Builder 看 `builder.md`，不要整本加载。
 
 ## 阶段
 
@@ -51,17 +53,17 @@ metadata:
 
 | 阶段 | 做什么 | 用哪个技能 | 产出 |
 | --- | --- | --- | --- |
-| 1 | 想清楚要做什么 | `hana-app-creator` | 一句话目标 + 能力清单 + 轨道判断 |
+| 1 | 想清楚要做什么 | `hana-app-creator` | 一句话目标 + 能力映射表（入口/capability/缺口）+ 轨道判断 |
 | 2 | 搭骨架，先能装上打开 | `hana-app-creator` | 可安装的空壳 App |
 | 3 | 定设计契约与承载形式 | `wf-design` + 卡片设计规范 | 界面结构、A1/B1/E/浮窗选择与窄画布方案 |
-| 4 | 写后端与卡片 | 直接写，用卡片工具库 | 能跑通的完整功能 |
+| 4 | 写后端与卡片 | 直接写，用官方 SDK + 卡片工具库 | 能跑通的完整功能 |
 | 4a | 移植项目：先映射等价能力，再内置上游跟随 | `upstream-sync.mjs` + `UPSTREAM-SYNC.md` | 基线、更新路由、重放、升级 SOP |
 
 **交付阶段**
 
 | 阶段 | 做什么 | 用哪个技能 | 产出 |
 | --- | --- | --- | --- |
-| 5 | 接入宿主界面：市场轨道只用官方入口；补丁试验仅在例外时做 | [阶段 5](references/stages/5-host-ui.md) | 官方按钮/状态/麦克风/输入框/音频，或标记清楚的补丁原型 |
+| 5 | 接入宿主界面：市场轨道只用官方入口；补丁试验仅在例外时做 | [阶段 5](references/stages/5-host-ui.md) | 官方按钮/状态/麦克风/输入框/音频/通知/输入面板，或标记清楚的补丁原型 |
 | 5b | 补丁轨道：把补丁碰到的宿主能力反向映射成 issue | [能力缺口流程](references/capability-gaps.md) | `docs/CAPABILITY-GAPS.md` + issue 链接 + 迁移条件 |
 | 6 | 打包并验证能装能用 | 打包与自检工具 | 可安装 zip + 运行页确认新版本 + 市场自检记录（商店包另带 `.entry.json`） |
 | 7 | 上传仓库并发版 | `wf-github-ops` | GitHub 仓库 + 正式 Release |
@@ -69,9 +71,7 @@ metadata:
 | 8b | 处理审核反馈邮件（用户粘贴；可选 IMAP 只读拉取），改完仍走 PR | [审核反馈](references/review-feedback.md) | 逐条修改记录 + 新 Release + PR 更新/回复 |
 | 9 | 回沉复用资产（每轮必做） | `HARVEST.md` | 库/组件/脚本/文档更新或结论 |
 
-阶段 1、2、3 结束都要停下来给用户看。阶段 6 必须真装一次并确认运行页加载新版本，不能只看打包成功。
-阶段 4a 只在移植时走；阶段 5 的补丁分支只在阶段 1 记录缺口并经用户同意后使用。
-
+阶段 1、2、3 结束都要停下来给用户看；阶段 6 必须真装一次并确认运行页加载新版本，不能只看打包成功；阶段 4a 只在移植时走，阶段 5 的补丁分支只在阶段 1 记录缺口并经用户同意后使用。
 ## 补丁轨道闭环
 
 - **允许**：官方确实没有入口，先做最小补丁验证功能；补丁只在本机/试验环境使用。

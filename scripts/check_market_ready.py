@@ -193,8 +193,14 @@ class Checker:
                 self.warn("权限与网络", "ALLOWED_HOST_WILDCARD", f"allowedHosts 用了宽泛通配：{host}", path)
             if host in {"0.0.0.0", "127.0.0.1", "localhost"}:
                 self.warn("权限与网络", "ALLOWED_HOST_LOOPBACK", f"allowedHosts 不应列本机地址：{host}", path)
-        if hosts and not self.has_code("ctx.network"):
-            self.warn("权限与网络", "UNUSED_NETWORK", "声明了 allowedHosts，但代码里没看到 ctx.network", path)
+        network_entry = any(self.has_code(token) for token in ("sdk.network.fetch", "ctx.network"))
+        if hosts and not network_entry:
+            self.warn(
+                "权限与网络",
+                "UNUSED_NETWORK",
+                "声明了 allowedHosts，但代码里没看到 sdk.network.fetch / ctx.network",
+                path,
+            )
 
     def check_contributes(self, manifest: dict, path: Path) -> None:
         contributes = manifest.get("contributes")
@@ -250,13 +256,28 @@ class Checker:
                 for key in ("id", "displayName", "authType", "capabilities"):
                     if not provider.get(key):
                         self.fail("打包与登记", "PROVIDER_FIELD", f"provider 缺少 {key}", path)
-                if provider.get("icon"):
-                    self.warn(
-                        "权限与网络",
-                        "PROVIDER_ICON_PENDING",
-                        "contributes.providers[].icon 官方仍在补；确认当前 Hana 版本支持后再用",
-                        path,
-                    )
+                icon = provider.get("icon")
+                if icon:
+                    if (
+                        not isinstance(icon, str)
+                        or icon.startswith(("/", "\\"))
+                        or ".." in Path(icon).parts
+                    ):
+                        self.fail(
+                            "打包与登记",
+                            "PROVIDER_ICON_PATH",
+                            "provider.icon 必须是 App ui/ 下的相对图片路径",
+                            path,
+                        )
+                    else:
+                        icon_path = (self.app_dir / "ui" / icon).resolve()
+                        if not icon_path.is_file():
+                            self.fail(
+                                "打包与登记",
+                                "PROVIDER_ICON_FILE",
+                                f"provider.icon 文件不存在：ui/{icon}",
+                                path,
+                            )
         settings = contributes.get("settings")
         if isinstance(settings, dict) and not settings.get("schema") and not settings.get("ui"):
             self.warn("打包与登记", "SETTINGS_EMPTY", "settings 既没有 schema 也没有 ui", path)
@@ -332,8 +353,13 @@ class Checker:
                 self.warn("打包与登记", "PACKAGE_HYGIENE", f"包内不建议包含 {name}/", self.app_dir / name)
         if (self.app_dir / "node_modules").exists():
             self.warn("打包与登记", "NODE_MODULES", "包含 node_modules；确认只保留运行时需要的 service 依赖")
-        if (self.app_dir / "sdk").is_dir():
-            self.warn("打包与登记", "SDK_COPY", "包含 sdk/；确认运行时需要，冗余 SDK 拷贝应删除")
+        sdk_dir = self.app_dir / "sdk"
+        if sdk_dir.is_dir() and not (sdk_dir / "app-contract").is_dir():
+            self.warn(
+                "打包与登记",
+                "SDK_COPY",
+                "包含 sdk/ 但不是脚手架自带的 app-contract；确认真实需要，冗余 SDK 拷贝应删除",
+            )
         for path in self.app_dir.rglob("*"):
             try:
                 relative_parts = path.relative_to(self.app_dir).parts

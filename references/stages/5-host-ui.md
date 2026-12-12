@@ -24,19 +24,24 @@
 | 需要 | 官方入口 | 边界 |
 | --- | --- | --- |
 | 消息操作行按钮 | `contributes.ui.messageActions` | 每个 App 至多 2 条；`messages` 只认 assistant/user/all |
-| 输入栏状态或按钮 | `contributes.ui.inputStatus` + `ctx.inputStatus.set/remove` | 宿主负责布局与主题；不接受 HTML / 任意样式 / iframe |
+| 输入栏状态或按钮 | `contributes.ui.inputStatus` + `sdk.inputStatus.set/remove`，能力 `app/input.status` | 宿主负责布局与主题；不接受 HTML / 任意样式 / iframe；数量不固定，不要依赖某项一直内联 |
 | 输入框上方精灵 | `contributes.ui.companions` | 每个 App 至多 2 条；锚点 `hana/composer` |
-| 全局快捷键 | `contributes.ui.keybindings` | 命中后走同一条 ui-actions 通道 |
+| 全局快捷键 | `contributes.ui.keybindings` 或 `sdk.shortcuts.register` | 命中后走同一条 ui-actions 通道 |
 | 右键菜单 | `contributes.ui.contextMenus` | 只能挂宿主已开放的 surface |
 | 卡片外框按钮 | `contributes.ui.cardChrome` | 每个 App 至多 4 条 |
 | 自己卡片上的槽 | `contributes.ui.slots` / `slotContributions` | `slots` 至多 8 条，`slotContributions` 至多 16 条 |
 | 卡片内录音 | `app/ui.microphone` | 授权后宿主才给 iframe 开 `allow="microphone"` |
-| 把听写/草稿填入输入框 | `ctx.composer.insertText` + `app/session.composer-write` | 只填文本，不触发发送；文本上限 64 KiB |
-| 播放语音/音频 | `ctx.audio.enqueue` / `stop` + `app/audio.play` | 消息按钮朗读时会自动切停止态 |
+| 把听写/草稿填入输入框 | `sdk.composer.insertText` + `app/session.composer-write` | 只填文本，不触发发送；文本上限 64 KiB |
+| 播放语音/音频 | `sdk.audio.enqueue` / `stop` + `app/audio.play` | 消息按钮朗读时会自动切停止态 |
+| 自定义输入面板 | `app/input.panels` + `sdk.userInteraction.ask/show` | 页面从 App 的 `ui/` 路由加载；宿主管确认/拒绝 |
+| 输入框上方提示条 | `sdk.inputBanner.set/dismiss` | 不阻塞；每会话每 App 一条 |
+| 桌面通知 | `sdk.notifications.show` + `app/notifications.show` | 默认关闭，只支持已连接桌面 |
+| 首页动作 | `contributes.homeActions` | 最多 4 项；只调用本 App 的工具，参数静态声明 |
 | 设置页 | `contributes.settings.schema` 或 `contributes.settings.ui` | 基础开关优先用 schema，不要为开关单开路由 |
 
 实现要点：
 
+- 新代码用 `sdk.inputStatus` / `sdk.notifications` / `sdk.userInteraction` / `sdk.composer` / `sdk.audio`；`ctx.*` 旧写法只用于兼容层。
 - 声明了能力词才调用对应 API；被拒时显示“缺少哪个权限、去哪里开”，不要静默失败。
 - 入口文案、图标、禁用态和权限态都要有；不要只做 happy path。
 - 同一功能不要同时放输入栏、消息按钮和设置页三个入口；默认卡片中心 + E 区。
@@ -70,7 +75,7 @@
 官方入口落地后：
 
 1. 删除补丁注入、状态文件和相关启动逻辑。
-2. 改用官方 `contributes.ui.*`、`ctx.composer`、`ctx.audio`、`ctx.inputStatus`。
+2. 改用官方 `contributes.ui.*`、`sdk.composer.insertText`、`sdk.audio`、`sdk.inputStatus`、`sdk.notifications`。
 3. 重跑 [市场自检](../market-self-check.md) 和 `check_market_ready.py`。
 4. 更新 `docs/CAPABILITY-GAPS.md` 的状态和 issue 链接，再发新版本。
 
