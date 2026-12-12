@@ -127,7 +127,6 @@ cd vendor/hana-toolkit && npm test
 - [wf-github-ops](https://github.com/hayou2002/wf-github-ops)：本地 Git 整理与 GitHub 上传
 - [wf-design](https://github.com/hayou2002/wf-design)：网页、界面、交互与视觉设计
 - [wf-maker](https://github.com/hayou2002/wf-maker)：创建工作流 Skill
-- [wf-dsh-to-hana](https://github.com/hayou2002/wf-dsh-to-hana)：把 DSH 插件移植成 Hana 扩展应用
 - 内置 `vendor/hana-toolkit`：Hana 扩展共用组件库（只读镜像 <https://github.com/hayou2002/hana-toolkit>，由 Actions 自动同步）
 
 ## 许可
