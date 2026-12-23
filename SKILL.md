@@ -13,7 +13,7 @@ metadata:
 工作流不写 SDK 用法细节，也不写某一类 App 的专用做法。它决定**先做哪一步、这一步算不算完、什么时候必须停下来问**。能力入口查 [SDK 能力表](references/sdk-capability-table.md)，具体写法交给 `hana-app-creator` 和共用组件库。
 
 > 当前基线：Hana `1.6.66-beta`，App SDK `packedVersion 1.6.66-beta`。Hana 升级后先读本机 `<HANA_HOME>/artifacts/server/<版本>/APPS.md` 和 `hana-app-creator/assets/sdk/source-manifest.json`，再复核能力表；不要拿旧版 SDK 文档硬套。
-> 开工先跑 `py -3 scripts/check_deps.py --bootstrap`：齐全只回一行，缺项按提示装；之后不重复全量检查，真正缺依赖时跑 `--need 名字`。
+> 首次使用本工作流时可跑一次 `py -3 scripts/check_deps.py --bootstrap`；之后按命中的阶段检查缺失依赖，不重复全量扫描，真正缺依赖时跑 `--need 名字`。
 
 ## 什么时候用
 
@@ -71,7 +71,7 @@ metadata:
 | 8b | 处理审核反馈邮件（用户粘贴；可选 IMAP 只读拉取），改完仍走 PR | [审核反馈](references/review-feedback.md) | 逐条修改记录 + 新 Release + PR 更新/回复 |
 | 9 | 回沉复用资产（每轮必做） | `HARVEST.md` | 库/组件/脚本/文档更新或结论 |
 
-阶段 1、2、3 结束都要停下来给用户看；阶段 6 必须真装一次并确认运行页加载新版本，不能只看打包成功；阶段 4a 只在移植时走，阶段 5 的补丁分支只在阶段 1 记录缺口并经用户同意后使用。
+阶段 1、2、3 在目标、轨道或界面方向仍未定时分别停下来给用户看；用户已经明确这些决定时可以合并阶段，不重复停顿。阶段 6 必须真装一次并确认运行页加载新版本，不能只看打包成功；阶段 4a 只在移植时走，阶段 5 的补丁分支只在阶段 1 记录缺口并经用户同意后使用。
 ## 补丁轨道闭环
 
 - **允许**：官方确实没有入口，先做最小补丁验证功能；补丁只在本机/试验环境使用。
